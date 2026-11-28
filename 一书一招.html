@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一书一招 · 把书读薄，把书用起来</title>
+<style>
+  :root{
+    --bg:#F6F2E9; --paper:#FFFFFF; --ink:#22302B; --muted:#7A8A83;
+    --green:#1F6E4E; --deep:#124B36; --soft:#E9F3EE; --line:#DCE6E0;
+    --warm:#FBF1DF; --warmink:#8A5A20; --red:#B4463C;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+    font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px;}
+  .top{background:var(--deep);color:#fff;padding:26px 0 22px;}
+  .top h1{margin:0;font-size:32px;letter-spacing:2px;}
+  .top .sub{margin:4px 0 0;font-size:17px;color:#CFE3D8;}
+  .top .right{float:right;font-size:15px;color:#9FC4B2;padding-top:12px;}
+  .clear{clear:both;}
+  main{padding:26px 0 60px;}
+  .today{background:var(--warm);border-left:5px solid #D89A3C;border-radius:8px;
+    padding:14px 20px;margin-bottom:18px;color:var(--warmink);font-size:17px;}
+  .today b{color:#6B4312;}
+  .intro{color:var(--muted);font-size:16px;margin:0 0 22px;line-height:1.9;}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  @media(max-width:760px){.grid{grid-template-columns:1fr;} .top .right{display:none;}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:22px 22px 18px;box-shadow:0 2px 8px rgba(30,60,45,.05);display:flex;flex-direction:column;}
+  .card .book{font-size:15px;color:var(--muted);margin-bottom:6px;}
+  .card .move{font-size:23px;font-weight:bold;color:var(--deep);line-height:1.5;margin:0 0 10px;}
+  .card .when{font-size:15px;color:#55655E;background:var(--soft);border-radius:6px;
+    padding:8px 12px;margin-bottom:12px;}
+  .card .meta{font-size:14px;color:var(--muted);margin-bottom:14px;}
+  .card .ops{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;}
+  button{font-family:inherit;font-size:16px;cursor:pointer;border-radius:7px;
+    padding:9px 16px;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);}
+  button:hover{filter:brightness(.97);}
+  .btn-main{background:var(--green);border-color:var(--green);color:#fff;font-weight:bold;}
+  .btn-ghost{background:transparent;color:var(--muted);border-color:transparent;font-size:15px;padding:6px 8px;min-height:36px;}
+  .btn-warm{background:#D89A3C;border-color:#D89A3C;color:#fff;}
+  .btn-line{background:#fff;border-color:var(--green);color:var(--green);}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 16px;}
+  .foot{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);
+    padding-top:14px;line-height:1.9;}
+  .back{background:none;border:none;color:var(--green);font-size:16px;padding:0;margin-bottom:14px;min-height:0;}
+  h2{font-size:27px;color:var(--deep);margin:0 0 6px;}
+  .lead{font-size:17px;color:#55655E;margin:0 0 22px;line-height:1.9;}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:18px;}
+  .q{margin-bottom:20px;}
+  .q label{display:block;font-size:18px;font-weight:bold;color:var(--deep);margin-bottom:8px;}
+  .q .hint{font-size:15px;color:var(--muted);font-weight:normal;margin-left:8px;}
+  textarea,input[type=text],input[type=password]{width:100%;font-family:inherit;font-size:17px;line-height:1.8;
+    color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:12px 14px;
+    background:#FCFDFC;resize:vertical;}
+  textarea:focus,input:focus{outline:none;border-color:var(--green);background:#fff;}
+  textarea{min-height:88px;}
+  .row{display:flex;gap:10px;align-items:center;margin-bottom:10px;}
+  .row input{flex:1;}
+  .result{background:var(--soft);border-left:5px solid var(--green);border-radius:8px;
+    padding:20px 22px;margin:22px 0 0;}
+  .result h3{margin:0 0 12px;font-size:20px;color:var(--deep);}
+  .result .line{margin:0 0 10px;font-size:17px;line-height:1.9;}
+  .result .line b{color:var(--green);}
+  .result .close{background:#fff;border-radius:7px;padding:14px 16px;margin-top:14px;
+    font-size:17px;line-height:1.9;}
+  .result .step{background:var(--deep);color:#fff;border-radius:7px;padding:14px 16px;
+    margin-top:12px;font-size:18px;font-weight:bold;line-height:1.8;}
+  .result .note{font-size:15px;color:var(--muted);margin-top:14px;line-height:1.9;}
+  .prompt{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;}
+  .prompt h4{margin:0 0 8px;font-size:17px;color:var(--deep);}
+  .prompt textarea{min-height:150px;font-size:15px;color:#44534C;}
+  .log{background:#fff;border:1px solid var(--line);border-radius:9px;padding:18px 20px;margin-bottom:14px;}
+  .log .date{font-size:15px;color:var(--muted);margin-bottom:10px;}
+  .log .qa{font-size:16px;line-height:1.9;margin-bottom:6px;}
+  .log .qa b{color:var(--green);}
+  .empty{color:var(--muted);font-size:16px;padding:20px 0;}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);
+    background:var(--deep);color:#fff;padding:12px 22px;border-radius:8px;font-size:16px;
+    opacity:0;pointer-events:none;transition:opacity .25s;z-index:99;}
+  .toast.on{opacity:1;}
+  .syncbar{border-radius:8px;padding:12px 18px;margin:20px 0 0;font-size:15px;
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.7;}
+  .syncbar .txt{flex:1;min-width:210px;}
+  .syncbar button{min-height:36px;font-size:14px;padding:6px 12px;}
+  .setbox{background:#fff;border:1px solid var(--line);border-radius:9px;padding:20px 22px;margin-bottom:16px;}
+  .setbox h3{margin:0 0 10px;font-size:19px;color:var(--deep);}
+  .setbox p{font-size:15px;color:var(--muted);line-height:1.9;margin:0 0 12px;}
+  .notice{background:var(--warm);border-left:5px solid #D89A3C;border-radius:8px;
+    padding:14px 18px;font-size:16px;color:var(--warmink);margin-bottom:18px;line-height:1.9;}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <div class="right">每本书，只带走一招</div>
+    <h1>一书一招</h1>
+    <p class="sub">把书读薄 · 把书用起来</p>
+    <div class="clear"></div>
+  </div>
+</div>
+<div class="wrap"><div id="syncbar"></div><main id="app"></main></div>
+<input type="file" id="importFile" accept=".json,application/json" style="display:none">
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY = 'yishuyizhao_db_v1';
+
+/* ===== 云端保存：复用「主人计划」的 Token，数据单独放一个文件，加密后再传 ===== */
+const CLOUD_REPO = 'rain60s/rain60s.github.io';
+const CLOUD_FILE = 'yishuyizhao-data.json';   /* 绝不碰 planner-data.json */
+const CLOUD_API  = 'https://api.github.com/repos/' + CLOUD_REPO + '/contents/' + CLOUD_FILE;
+const TOKEN_KEY  = 'xx_github_token';          /* 与 planner.html 共用，同域名自动读到 */
+const PASS_KEY   = 'xx_book_pass_v1';          /* 口令只存本机，不上传 */
+const OFF_KEY    = 'xx_book_cloud_off';
+
+let cloud = { enabled:true, token:'', pass:'', sha:'', status:'local', msg:'',
+              timer:null, busy:false, dirty:false };
+
+function canCrypto(){ return !!(window.crypto && window.crypto.subtle); }
+function b64(u){ let s=''; for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); }
+function unb64(s){ const bin=atob(String(s).replace(/\s/g,'')); const a=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
+function u8(s){ return new TextEncoder().encode(s); }
+function fromU8(u){ return new TextDecoder().decode(u); }
+
+async function deriveKey(pass, salt){
+  const base = await crypto.subtle.importKey('raw', u8(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:120000,hash:'SHA-256'},
+    base, {name:'AES-GCM',length:256}, false, ['encrypt','decrypt']);
+}
+async function encryptPack(obj, pass){
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv   = crypto.getRandomValues(new Uint8Array(12));
+  const key  = await deriveKey(pass, salt);
+  const ct   = await crypto.subtle.encrypt({name:'AES-GCM',iv:iv}, key, u8(JSON.stringify(obj)));
+  return { v:1, app:'yishuyizhao', updatedAt:now(),
+           salt:b64(salt), iv:b64(iv), cipher:b64(new Uint8Array(ct)) };
+}
+async function decryptPack(p, pass){
+  const key = await deriveKey(pass, unb64(p.salt));
+  const pt  = await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p.iv)}, key, unb64(p.cipher));
+  return JSON.parse(fromU8(pt));
+}
+function ghHeaders(withJson){
+  const h = {'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  if(cloud.token) h['Authorization'] = 'token ' + cloud.token;
+  if(withJson) h['Content-Type'] = 'application/json';
+  return h;
+}
+function setStatus(s, msg){
+  cloud.status=s; cloud.msg=msg;
+  const el=document.getElementById('syncbar');
+  if(el) el.innerHTML = syncBarHtml();
+}
+function syncBarHtml(){
+  const m = ({
+    local:  ['#FBF1DF','#8A5A20','本机模式'],
+    syncing:['#E9F3EE','#1F6E4E','正在存'],
+    synced: ['#E9F3EE','#1F6E4E','已存上云'],
+    error:  ['#FBE9E7','#B4463C','没存上'],
+    locked: ['#FBF1DF','#8A5A20','待解锁']
+  })[cloud.status] || ['#FBF1DF','#8A5A20','本机模式'];
+  return '<div class="syncbar" style="background:'+m[0]+';color:'+m[1]+'">'
+    + '<span class="txt"><b>'+m[2]+'</b>　'+esc(cloud.msg)+'</span>'
+    + '<button data-act="syncNow">立即同步</button>'
+    + '<button data-act="settings">⚙️ 设置</button>'
+    + '</div>';
+}
+async function cloudPull(){
+  if(!cloud.token){ setStatus('local','本机模式：还没连上云端'); return false; }
+  try{
+    const r = await fetch(CLOUD_API+'?t='+Date.now(), {headers:ghHeaders(false),cache:'no-store'});
+    if(r.status===404){ cloud.sha=''; setStatus('local','云端还没有匣子，设好口令后会自动建一个'); return true; }
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j = await r.json();
+    cloud.sha = j.sha;
+    let pack;
+    try{ pack = JSON.parse(fromU8(unb64(j.content))); }catch(e){ throw new Error('云端文件读不出来'); }
+    if(pack && pack.cipher){
+      if(!cloud.pass){ setStatus('locked','云端有你的匣子，点「设置」输口令取回'); return false; }
+      let d;
+      try{ d = await decryptPack(pack, cloud.pass); }
+      catch(e){ setStatus('locked','口令不对，点「设置」重新输一次'); return false; }
+      if(!d || !Array.isArray(d.cards)) throw new Error('云端数据格式不对');
+      db = d; if(!Array.isArray(db.logs)) db.logs=[];
+      localStorage.setItem(KEY, JSON.stringify(db));
+      setStatus('synced','已从云端取回 · '+(pack.updatedAt||''));
+      return true;
+    }else if(pack && Array.isArray(pack.cards)){
+      db = pack; if(!Array.isArray(db.logs)) db.logs=[];
+      localStorage.setItem(KEY, JSON.stringify(db));
+      setStatus('synced','已从云端取回');
+      return true;
+    }
+    throw new Error('云端文件格式不认得');
+  }catch(err){ setStatus('error','取不下来：'+err.message+'（本机数据没动）'); return false; }
+}
+async function cloudPush(){
+  if(!cloud.token || !cloud.pass || !canCrypto()){
+    setStatus('local','本机模式：设好 Token 和口令才会存到云上'); return;
+  }
+  if(cloud.busy){ cloud.dirty=true; return; }
+  cloud.busy=true; setStatus('syncing','正在把改动存到云端…');
+  try{
+    let sha = cloud.sha;
+    const g = await fetch(CLOUD_API+'?t='+Date.now(), {headers:ghHeaders(false),cache:'no-store'});
+    if(g.ok){ const j=await g.json(); sha=j.sha; }
+    else if(g.status!==404) throw new Error('取版本失败 HTTP '+g.status);
+    const pack = await encryptPack(db, cloud.pass);
+    const body = { message:'一书一招 自动保存 '+now(),
+                   content: b64(u8(JSON.stringify(pack))), branch:'main' };
+    if(sha) body.sha = sha;
+    const r = await fetch(CLOUD_API, {method:'PUT', headers:ghHeaders(true), body:JSON.stringify(body)});
+    if(r.status===409){
+      cloud.busy=false; await cloudPull();
+      setStatus('error','云端刚被别的设备改过，已重新取回；刚才那一步请再做一次');
+      return;
+    }
+    if(!r.ok) throw new Error('HTTP '+r.status+' '+(await r.text()).slice(0,100));
+    const j = await r.json();
+    cloud.sha = (j.content && j.content.sha) ? j.content.sha : sha;
+    setStatus('synced','已存到云端 · '+now());
+  }catch(err){
+    setStatus('error','没存上：'+err.message+'（数据仍在本机，没丢）');
+  }finally{
+    cloud.busy=false;
+    if(cloud.dirty){ cloud.dirty=false; schedulePush(); }
+  }
+}
+function schedulePush(){ clearTimeout(cloud.timer); cloud.timer=setTimeout(cloudPush, 5000); }
+async function boot(){
+  cloud.enabled = localStorage.getItem(OFF_KEY) !== '1';
+  cloud.token = localStorage.getItem(TOKEN_KEY) || '';
+  cloud.pass  = localStorage.getItem(PASS_KEY) || '';
+  render();
+  if(!cloud.enabled){ setStatus('local','云同步已关闭，只用本机'); return; }
+  if(location.protocol==='file:'){
+    setStatus('local','本地文件版：数据只存这台设备；用网页版打开才能存到云上'); return;
+  }
+  if(!cloud.token){ setStatus('local','本机模式：点「设置」填一次 Token 就能存到云上'); return; }
+  if(!canCrypto()){ setStatus('local','这个地址不支持加密，数据仍存本机'); return; }
+  setStatus('syncing','正在连云端…');
+  await cloudPull();
+  render();
+}
+/* ===== 云端保存结束 ===== */
+
+function seed(){
+  return {
+    version: 1,
+    cards: [{
+      id: 'c-anxiety',
+      book: '《应对焦虑》',
+      author: '埃德蒙·伯恩 / 洛娜·加拉诺',
+      move: '焦虑一来，写三行，做一步',
+      when: '汇报、上台、等结果、夜里翻来覆去睡不着的时候',
+      questions: [
+        '我怕什么？把「如果……怎么办」改写成一句「我认定会发生」。',
+        '事实是什么？真发生的概率多大？以前真出过几次？我有哪些准备和应对经验？',
+        '真发生了，我怎么接？'
+      ],
+      lastStep: '立刻做一个最小行动（读一遍提纲、备三句救场话），然后停止反复预演。',
+      createdAt: '2026-11-29'
+    }],
+    logs: []
+  };
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return seed();
+    const d = JSON.parse(raw);
+    if(!d || !Array.isArray(d.cards)) return seed();
+    if(!Array.isArray(d.logs)) d.logs = [];
+    return d;
+  }catch(e){ return seed(); }
+}
+function save(){
+  localStorage.setItem(KEY, JSON.stringify(db));
+  if(cloud.enabled && cloud.token && cloud.pass && canCrypto()) schedulePush();
+}
+function esc(s){
+  return String(s == null ? '' : s)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function now(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+function uid(){ return 'x'+Date.now()+Math.floor(Math.random()*1000); }
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(window._tt); window._tt = setTimeout(()=>t.classList.remove('on'), 1900);
+}
+
+let db = load();
+let state = { view:'home', cardId:null, logCardId:null, editId:null,
+              answers:{}, form:null, settings:{}, todayId:null, result:null };
+if(db.cards.length) state.todayId = db.cards[Math.floor(Math.random()*db.cards.length)].id;
+if(!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(db));
+
+function cardById(id){ return db.cards.find(c=>c.id===id); }
+function countLogs(id){ return db.logs.filter(l=>l.cardId===id).length; }
+
+function render(){
+  const app = document.getElementById('app');
+  if(state.view==='home') app.innerHTML = viewHome();
+  else if(state.view==='call') app.innerHTML = viewCall();
+  else if(state.view==='logs') app.innerHTML = viewLogs();
+  else if(state.view==='edit') app.innerHTML = viewEdit();
+  else if(state.view==='settings') app.innerHTML = viewSettings();
+  window.scrollTo(0,0);
+}
+
+function viewHome(){
+  const today = cardById(state.todayId);
+  const todayHtml = today ?
+    '<div class="today">今天随手看一眼：<b>'+esc(today.book)+'</b> → '+esc(today.move)+'</div>' : '';
+  let cards = db.cards.map(c=>{
+    const n = countLogs(c.id);
+    return '<div class="card">'
+      + '<div class="book">'+esc(c.book)+(c.author?' · '+esc(c.author):'')+'</div>'
+      + '<div class="move">'+esc(c.move)+'</div>'
+      + '<div class="when">什么时候用：'+esc(c.when||'想用就用')+'</div>'
+      + '<div class="meta">'+c.questions.length+' 行引导问题 · 已经用过 '+n+' 次</div>'
+      + '<div class="ops">'
+      + '<button class="btn-main" data-act="call" data-id="'+c.id+'">调用这一招</button>'
+      + '<button class="btn-line" data-act="logs" data-id="'+c.id+'">看记录'+ (n? '('+n+')':'') +'</button>'
+      + '<button class="btn-ghost" data-act="edit" data-id="'+c.id+'">编辑</button>'
+      + '<button class="btn-ghost" data-act="del" data-id="'+c.id+'">移除</button>'
+      + '</div></div>';
+  }).join('');
+  if(!db.cards.length) cards = '<div class="empty">匣子还是空的。点下面「+ 新增一本书」，把第一招放进来。</div>';
+
+  return todayHtml
+    + '<p class="intro">这里只放一样东西：每本书你真正要用的那一招。<br>'
+    + '平时打开就能看见；真遇上了，点开、填几行、收一句能落地的话。用完留个痕，能回头看。</p>'
+    + '<div class="grid">'+cards+'</div>'
+    + '<div class="toolbar">'
+    + '<button class="btn-main" data-act="new">+ 新增一本书</button>'
+    + '<button data-act="export">导出备份</button>'
+    + '<button data-act="import">导入备份</button>'
+    + '<button data-act="settings">⚙️ 设置</button>'
+    + '</div>'
+    + '<div class="foot">'
+    + '你填的内容，会加密后存进你自己的仓库（跟「主人计划」同一个地方，但单独一个文件，不碰 planner-data.json）。<br>'
+    + '打开网页自动取回，一改动 5 秒后自动存上；换电脑、换手机，输同一个口令就看见同一份。<br>'
+    + '口令只留在这台设备，云端只有密文。偶尔点「导出备份」留一份明文存档，别把备份放进公开的地方。<br>'
+    + '一个匣子 + 一个口令，就够了，别再另开笔记。'
+    + '</div>';
+}
+
+function viewCall(){
+  const c = cardById(state.cardId);
+  if(!c){ state.view='home'; return viewHome(); }
+  const qs = c.questions.map((q,i)=>
+    '<div class="q"><label>第 '+(i+1)+' 行　'+esc(q)+'</label>'
+    + '<textarea data-q="'+i+'" placeholder="照着问题，把心里那句话如实写下来……">'+esc(state.answers[i]||'')+'</textarea></div>'
+  ).join('');
+
+  return '<button class="back" data-act="home">← 回到匣子</button>'
+    + '<h2>'+esc(c.book)+'</h2>'
+    + '<p class="lead">这一招：<b>'+esc(c.move)+'</b><br>'
+    + '<span style="color:#7A8A83;font-size:16px;">什么时候用：'+esc(c.when||'想用就用')+'</span></p>'
+    + '<div class="panel">'+qs
+    + '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">'
+    + '<button class="btn-main" data-act="reflect">照一照事实</button>'
+    + '<button class="btn-line" data-act="store">存下这次</button>'
+    + '</div></div>'
+    + '<div id="result">'+(state.result||'')+'</div>';
+}
+
+function buildResult(c, a){
+  const lines = c.questions.map((q,i)=>
+    '<div class="line"><b>第'+(i+1)+'行　'+esc(q)+'</b><br>'+esc(a[i]||'（还没写）')+'</div>'
+  ).join('');
+  const prompt =
+    '我在用「一书一招」调用《'+c.book.replace(/[《》]/g,'')+'》这一招：'+c.move+'\n'
+    + '我填了这几行：\n'
+    + c.questions.map((q,i)=>(i+1)+'. '+q+'\n   我的回答：'+(a[i]||'（空）')).join('\n')
+    + '\n\n虾虾，请你照咱们一起读书的老规矩：帮我看这几行里有没有「把可能当成必然」、'
+    + '「把后果想得太大」的地方；举一个反例或另一种解读，该抬杠就抬杠，别顺着我；'
+    + '最后给我一句更贴近现实的话，和今天就能做的那一小步。';
+
+  return '<div class="result">'
+    + '<h3>照过事实之后</h3>'
+    + lines
+    + '<div class="close">把上面这几句连起来读一遍：原来它不是一团「怕」，'
+    + '是一件有边界、说得清、也接得住的事。</div>'
+    + '<div class="step">现在只做那一小步：'+esc(c.lastStep||'立刻做一个最小行动，然后停止预演。')+'</div>'
+    + '<div class="note">页面不替你判断对错——它只把你脑子里那团怕，收成一句站得住的话。'
+    + '真想有人跟你抬杠、举反例、换个角度，把下面这段复制给虾虾。</div>'
+    + '<div class="prompt"><h4>交给虾虾（复制后粘到对话里就行）</h4>'
+    + '<textarea id="promptBox" readonly>'+esc(prompt)+'</textarea>'
+    + '<div style="margin-top:10px;"><button class="btn-warm" data-act="copy">复制这段提问</button></div>'
+    + '</div></div>';
+}
+
+function viewLogs(){
+  const c = cardById(state.logCardId);
+  if(!c){ state.view='home'; return viewHome(); }
+  const logs = db.logs.filter(l=>l.cardId===c.id).slice().reverse();
+  let body = logs.map(l=>{
+    const qa = c.questions.map((q,i)=>
+      '<div class="qa"><b>'+esc(q)+'</b><br>'+esc(l.answers[i]||'（空）')+'</div>'
+    ).join('');
+    return '<div class="log"><div class="date">'+esc(l.at)
+      + '　<span style="color:#B4463C;">'+(l.outcome?'已回看':'待回看')+'</span></div>'
+      + qa
+      + '<div class="q" style="margin:12px 0 0;"><label style="font-size:16px;">后来怎么样了？'
+      + '<span class="hint">过几天回来补一句，这一招才算真用上</span></label>'
+      + '<textarea data-outcome="'+l.id+'" style="min-height:64px;" placeholder="比如：其实没那么糟 / 那一小步真管用了……">'
+      + esc(l.outcome||'')+'</textarea></div></div>';
+  }).join('');
+  if(!logs.length) body = '<div class="empty">这一招还没用过。回到匣子点「调用这一招」，填一次就会留在这里。</div>';
+
+  return '<button class="back" data-act="home">← 回到匣子</button>'
+    + '<h2>'+esc(c.book)+' · 用过的痕迹</h2>'
+    + '<p class="lead">'+esc(c.move)+'</p>' + body;
+}
+
+function viewEdit(){
+  const f = state.form;
+  const rows = f.questions.map((q,i)=>
+    '<div class="row"><input type="text" data-qf="'+i+'" value="'+esc(q)+'" placeholder="第'+(i+1)+'行问自己什么？">'
+    + '<button class="btn-ghost" data-act="qdel" data-id="'+i+'">删</button></div>'
+  ).join('');
+  return '<button class="back" data-act="home">← 回到匣子</button>'
+    + '<h2>'+(state.editId?'编辑这一招':'新增一本书')+'</h2>'
+    + '<p class="lead">一本书只填一招。写不下、说不清的，就说明还没读薄。</p>'
+    + '<div class="panel">'
+    + '<div class="q"><label>书名</label><input type="text" data-field="book" value="'+esc(f.book)+'" placeholder="《书名》"></div>'
+    + '<div class="q"><label>作者<span class="hint">可留空</span></label><input type="text" data-field="author" value="'+esc(f.author)+'"></div>'
+    + '<div class="q"><label>带走的那一招<span class="hint">一句话，能背下来最好</span></label>'
+    + '<input type="text" data-field="move" value="'+esc(f.move)+'" placeholder="比如：焦虑一来，写三行，做一步"></div>'
+    + '<div class="q"><label>什么时候用</label><input type="text" data-field="when" value="'+esc(f.when)+'" placeholder="什么场景会想起它"></div>'
+    + '<div class="q"><label>引导问题<span class="hint">想用的时候，照着一行行填</span></label>'
+    + rows
+    + '<button class="btn-line" data-act="qadd" style="margin-top:6px;">+ 加一行问题</button></div>'
+    + '<div class="q"><label>最后一小步<span class="hint">填完就去做，别再预演</span></label>'
+    + '<input type="text" data-field="lastStep" value="'+esc(f.lastStep)+'"></div>'
+    + '<div style="display:flex;gap:10px;margin-top:8px;">'
+    + '<button class="btn-main" data-act="saveCard">保存进匣子</button>'
+    + '<button data-act="home">取消</button></div>'
+    + '</div>';
+}
+
+function viewSettings(){
+  const hasToken = !!localStorage.getItem(TOKEN_KEY);
+  const hasPass  = !!localStorage.getItem(PASS_KEY);
+  return '<button class="back" data-act="home">← 回到匣子</button>'
+    + '<h2>设置</h2>'
+    + '<p class="lead">填的内容，加密后存进你自己的仓库；口令只留在这台设备。</p>'
+    + '<div class="notice">'
+    + '用的是「主人计划」同一套 Token，但数据单独放在 <b>yishuyizhao-data.json</b>，'
+    + '跟 planner-data.json 完全分开，你的三级同步一个字都不会动。<br>'
+    + '传到云上的只有密文，没有口令谁也读不出你写了什么。'
+    + '</div>'
+    + '<div class="setbox"><h3>1　连接云端</h3>'
+    + (hasToken ? '<p>✅ 已经沿用「主人计划」里设好的 Token，不用再填。</p>'
+                : '<p>还没检测到 Token。在 planner.html 里设置过一次，这边就自动能用；也可以直接填在下面。</p>')
+    + '<input type="password" data-set="token" placeholder="GitHub Token（Classic，需 repo 权限）">'
+    + '<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">'
+    + '<button class="btn-line" data-act="saveToken">保存 Token</button>'
+    + '<button data-act="pullNow">从云端取回</button>'
+    + '<button data-act="pushNow">把本机传上去</button></div></div>'
+    + '<div class="setbox"><h3>2　口令（加密用）</h3>'
+    + '<p>'+(hasPass?'✅ 这台设备已记住口令，打开就自动取回。':'还没设口令。设一个，填的内容才会加密存到云上。')+'</p>'
+    + '<input type="password" data-set="pass" placeholder="口令（至少 4 位，自己记牢）">'
+    + '<div style="height:10px;"></div>'
+    + '<input type="password" data-set="pass2" placeholder="再输一遍">'
+    + '<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">'
+    + '<button class="btn-main" data-act="savePass">保存口令</button>'
+    + (hasPass?'<button data-act="lock">锁定（清除本机口令）</button>':'')
+    + '</div>'
+    + '<p style="margin-top:12px;">换设备时输同一个口令才能取回。口令忘了，云上的内容就解不开，'
+    + '所以请顺手用「导出备份」留一份明文存档。改了口令，别的设备也要跟着改。</p></div>'
+    + '<div class="setbox"><h3>3　同步规矩</h3>'
+    + '<p>打开网页 → 以云端为准取回；你一改动 → 5 秒后自动存上去；'
+    + '存之前先看一眼云端版本，要是别的设备刚改过，会重新取回并提醒你，不偷偷覆盖。</p>'
+    + '<div style="display:flex;gap:10px;flex-wrap:wrap;">'
+    + '<button data-act="export">导出备份</button>'
+    + '<button data-act="import">导入备份</button>'
+    + '<button data-act="toggleCloud">'+(cloud.enabled?'关闭云同步':'开启云同步')+'</button>'
+    + '</div></div>';
+}
+
+function openEdit(id){
+  const c = id ? cardById(id) : null;
+  state.editId = id || null;
+  state.form = c ? {
+    book:c.book, author:c.author||'', move:c.move, when:c.when||'',
+    lastStep:c.lastStep||'', questions:c.questions.slice()
+  } : { book:'', author:'', move:'', when:'', lastStep:'', questions:['','',''] };
+  state.view = 'edit'; render();
+}
+
+document.addEventListener('click', function(e){
+  const el = e.target.closest('[data-act]');
+  if(!el) return;
+  const act = el.dataset.act, id = el.dataset.id;
+
+  if(act==='home'){ state.view='home'; state.result=null; state.editId=null; render(); }
+
+  else if(act==='call'){
+    state.cardId=id; state.answers={}; state.result=null; state.view='call'; render();
+  }
+  else if(act==='logs'){ state.logCardId=id; state.view='logs'; render(); }
+
+  else if(act==='reflect'){
+    const c = cardById(state.cardId); if(!c) return;
+    const a = c.questions.map((q,i)=>state.answers[i]||'');
+    if(!a.some(x=>x.trim())){ toast('先写一行，哪怕只写一句'); return; }
+    state.result = buildResult(c,a);
+    document.getElementById('result').innerHTML = state.result;
+    document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  else if(act==='store'){
+    const c = cardById(state.cardId); if(!c) return;
+    const a = c.questions.map((q,i)=>state.answers[i]||'');
+    if(!a.some(x=>x.trim())){ toast('先写一行再存'); return; }
+    db.logs.push({ id:uid(), cardId:c.id, at:now(), answers:a, outcome:'' });
+    save(); toast('存好了，回头能补一句「后来怎么样了」'); render();
+  }
+  else if(act==='copy'){
+    const box = document.getElementById('promptBox'); if(!box) return;
+    box.select();
+    let ok=false;
+    try{ ok = document.execCommand('copy'); }catch(err){}
+    if(!ok && navigator.clipboard){ navigator.clipboard.writeText(box.value).catch(()=>{}); ok=true; }
+    toast(ok?'已复制，粘给虾虾就行':'请手动全选复制上面这段');
+  }
+
+  else if(act==='new') openEdit(null);
+  else if(act==='edit') openEdit(id);
+  else if(act==='del'){
+    const c = cardById(id); if(!c) return;
+    if(!confirm('确定把「'+c.book+'」这一招从匣子里移除吗？它的使用记录也会一起删掉。')) return;
+    db.cards = db.cards.filter(x=>x.id!==id);
+    db.logs = db.logs.filter(l=>l.cardId!==id);
+    save(); if(state.todayId===id) state.todayId = db.cards.length?db.cards[0].id:null;
+    toast('已移除'); render();
+  }
+  else if(act==='qadd'){ state.form.questions.push(''); render(); }
+  else if(act==='qdel'){
+    if(state.form.questions.length<=1){ toast('至少留一行'); return; }
+    state.form.questions.splice(Number(id),1); render();
+  }
+  else if(act==='saveCard'){
+    const f = state.form;
+    if(!f.book.trim() || !f.move.trim()){ toast('书名和那一招得填上'); return; }
+    const qs = f.questions.map(x=>x.trim()).filter(x=>x);
+    if(!qs.length){ toast('至少留一行引导问题'); return; }
+    if(state.editId){
+      const c = cardById(state.editId);
+      Object.assign(c,{book:f.book.trim(),author:f.author.trim(),move:f.move.trim(),
+        when:f.when.trim(),lastStep:f.lastStep.trim(),questions:qs});
+    }else{
+      db.cards.push({ id:uid(), book:f.book.trim(), author:f.author.trim(), move:f.move.trim(),
+        when:f.when.trim(), lastStep:f.lastStep.trim(), questions:qs, createdAt:now().slice(0,10) });
+    }
+    save(); state.view='home'; state.editId=null; toast('进匣子了'); render();
+  }
+
+  else if(act==='export'){
+    const blob = new Blob([JSON.stringify(db,null,2)],{type:'application/json;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href=url; a.download='一书一招-备份-'+now().slice(0,10).replace(/-/g,'')+'.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+    toast('明文备份已下载，收好别放公开地方');
+  }
+  else if(act==='import') document.getElementById('importFile').click();
+
+  else if(act==='settings'){ state.view='settings'; render(); }
+  else if(act==='syncNow'){
+    if(cloud.token && cloud.pass && canCrypto()){ cloudPush(); }
+    else { state.view='settings'; render(); toast('先在设置里填 Token 和口令'); }
+  }
+  else if(act==='pullNow'){ cloudPull().then(()=>{ render(); toast('已从云端取回'); }); }
+  else if(act==='pushNow'){ cloudPush(); toast('正在把本机传上去'); }
+  else if(act==='saveToken'){
+    const v=(state.settings.token||'').trim();
+    if(!v){ toast('先填 Token'); return; }
+    localStorage.setItem(TOKEN_KEY, v); cloud.token=v;
+    localStorage.removeItem(OFF_KEY); cloud.enabled=true;
+    state.settings.token=''; toast('Token 存好了，正在连云端');
+    cloudPull().then(()=>render());
+  }
+  else if(act==='savePass'){
+    const a=state.settings.pass||'', b=state.settings.pass2||'';
+    if(a.length<4){ toast('口令至少 4 位'); return; }
+    if(a!==b){ toast('两遍输得不一样'); return; }
+    const hadPass = !!localStorage.getItem(PASS_KEY);
+    const unlocking = (cloud.status==='locked') || (cloud.sha && !hadPass);
+    localStorage.setItem(PASS_KEY, a); cloud.pass=a;
+    localStorage.removeItem(OFF_KEY); cloud.enabled=true;
+    state.settings.pass=''; state.settings.pass2='';
+    if(unlocking){ toast('正在用口令取回云端匣子'); cloudPull().then(()=>render()); }
+    else { toast('口令设好了，正在加密存到云端'); cloudPush(); render(); }
+  }
+  else if(act==='lock'){
+    if(!confirm('清除本机口令后，下次打开要重新输。云端数据不会删。确定吗？')) return;
+    localStorage.removeItem(PASS_KEY); cloud.pass='';
+    setStatus('locked','已锁定，点「设置」输口令解锁'); render(); toast('已锁定');
+  }
+  else if(act==='toggleCloud'){
+    cloud.enabled = !cloud.enabled;
+    if(cloud.enabled){
+      localStorage.removeItem(OFF_KEY);
+      cloud.token = localStorage.getItem(TOKEN_KEY)||'';
+      cloud.pass  = localStorage.getItem(PASS_KEY)||'';
+      boot();
+    }else{
+      localStorage.setItem(OFF_KEY,'1');
+      setStatus('local','云同步已关闭，只用本机');
+    }
+    toast(cloud.enabled?'已开启云同步':'已关闭云同步'); render();
+  }
+});
+
+document.addEventListener('input', function(e){
+  const t = e.target;
+  if(t.dataset.set !== undefined){ state.settings[t.dataset.set] = t.value; }
+  else if(t.dataset.q !== undefined){ state.answers[Number(t.dataset.q)] = t.value; }
+  else if(t.dataset.field !== undefined){ state.form[t.dataset.field] = t.value; }
+  else if(t.dataset.qf !== undefined){ state.form.questions[Number(t.dataset.qf)] = t.value; }
+  else if(t.dataset.outcome !== undefined){
+    const l = db.logs.find(x=>x.id===t.dataset.outcome);
+    if(l){ l.outcome = t.value; save(); }
+  }
+});
+
+document.getElementById('importFile').addEventListener('change', function(e){
+  const file = e.target.files[0]; if(!file) return;
+  const r = new FileReader();
+  r.onload = function(){
+    try{
+      const d = JSON.parse(r.result);
+      if(!d || !Array.isArray(d.cards)) throw new Error('格式不对');
+      if(!Array.isArray(d.logs)) d.logs = [];
+      if(!confirm('导入会用备份里的内容替换当前匣子（'+d.cards.length+' 本书 / '+d.logs.length+' 条记录），确定吗？')) return;
+      db = d; save();
+      state.todayId = db.cards.length?db.cards[0].id:null;
+      state.view='home'; state.result=null; render();
+      toast('导入完成，正在存到云端');
+    }catch(err){ alert('这个文件读不出来，请确认是「一书一招」导出的 JSON 备份。'); }
+  };
+  r.readAsText(file,'utf-8');
+  e.target.value = '';
+});
+
+boot();
+</script>
+</body>
+</html>
