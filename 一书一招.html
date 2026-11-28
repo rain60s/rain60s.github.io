@@ -108,42 +108,21 @@
 <script>
 const KEY = 'yishuyizhao_db_v1';
 
-/* ===== 云端保存：复用「主人计划」的 Token，数据单独放一个文件，加密后再传 ===== */
+/* ===== 云端保存：完全沿用「主人计划」的规矩 —— 自动同步、没有口令 ===== */
 const CLOUD_REPO = 'rain60s/rain60s.github.io';
 const CLOUD_FILE = 'yishuyizhao-data.json';   /* 绝不碰 planner-data.json */
 const CLOUD_API  = 'https://api.github.com/repos/' + CLOUD_REPO + '/contents/' + CLOUD_FILE;
 const TOKEN_KEY  = 'xx_github_token';          /* 与 planner.html 共用，同域名自动读到 */
-const PASS_KEY   = 'xx_book_pass_v1';          /* 口令只存本机，不上传 */
-const OFF_KEY    = 'xx_book_cloud_off';
 
-let cloud = { enabled:true, token:'', pass:'', sha:'', status:'local', msg:'',
+let cloud = { token:'', sha:'', status:'local', msg:'',
               timer:null, busy:false, dirty:false };
 
-function canCrypto(){ return !!(window.crypto && window.crypto.subtle); }
+/* GitHub Contents API 的 content 是 base64，这里做 UTF-8 与 base64 互转 */
 function b64(u){ let s=''; for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); }
 function unb64(s){ const bin=atob(String(s).replace(/\s/g,'')); const a=new Uint8Array(bin.length);
   for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
 function u8(s){ return new TextEncoder().encode(s); }
 function fromU8(u){ return new TextDecoder().decode(u); }
-
-async function deriveKey(pass, salt){
-  const base = await crypto.subtle.importKey('raw', u8(pass), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:120000,hash:'SHA-256'},
-    base, {name:'AES-GCM',length:256}, false, ['encrypt','decrypt']);
-}
-async function encryptPack(obj, pass){
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-  const iv   = crypto.getRandomValues(new Uint8Array(12));
-  const key  = await deriveKey(pass, salt);
-  const ct   = await crypto.subtle.encrypt({name:'AES-GCM',iv:iv}, key, u8(JSON.stringify(obj)));
-  return { v:1, app:'yishuyizhao', updatedAt:now(),
-           salt:b64(salt), iv:b64(iv), cipher:b64(new Uint8Array(ct)) };
-}
-async function decryptPack(p, pass){
-  const key = await deriveKey(pass, unb64(p.salt));
-  const pt  = await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(p.iv)}, key, unb64(p.cipher));
-  return JSON.parse(fromU8(pt));
-}
 function ghHeaders(withJson){
   const h = {'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
   if(cloud.token) h['Authorization'] = 'token ' + cloud.token;
@@ -160,8 +139,7 @@ function syncBarHtml(){
     local:  ['#FBF1DF','#8A5A20','本机模式'],
     syncing:['#E9F3EE','#1F6E4E','正在存'],
     synced: ['#E9F3EE','#1F6E4E','已存上云'],
-    error:  ['#FBE9E7','#B4463C','没存上'],
-    locked: ['#FBF1DF','#8A5A20','待解锁']
+    error:  ['#FBE9E7','#B4463C','没存上']
   })[cloud.status] || ['#FBF1DF','#8A5A20','本机模式'];
   return '<div class="syncbar" style="background:'+m[0]+';color:'+m[1]+'">'
     + '<span class="txt"><b>'+m[2]+'</b>　'+esc(cloud.msg)+'</span>'
@@ -170,37 +148,31 @@ function syncBarHtml(){
     + '</div>';
 }
 async function cloudPull(){
-  if(!cloud.token){ setStatus('local','本机模式：还没连上云端'); return false; }
+  if(!cloud.token){ setStatus('local','还没连上云端：在「主人计划」里设过 Token 就会自动连上'); return false; }
   try{
     const r = await fetch(CLOUD_API+'?t='+Date.now(), {headers:ghHeaders(false),cache:'no-store'});
-    if(r.status===404){ cloud.sha=''; setStatus('local','云端还没有匣子，设好口令后会自动建一个'); return true; }
+    if(r.status===404){ cloud.sha=''; setStatus('synced','云端还没有匣子，你一填就自动建一个'); return true; }
     if(!r.ok) throw new Error('HTTP '+r.status);
     const j = await r.json();
     cloud.sha = j.sha;
-    let pack;
-    try{ pack = JSON.parse(fromU8(unb64(j.content))); }catch(e){ throw new Error('云端文件读不出来'); }
-    if(pack && pack.cipher){
-      if(!cloud.pass){ setStatus('locked','云端有你的匣子，点「设置」输口令取回'); return false; }
-      let d;
-      try{ d = await decryptPack(pack, cloud.pass); }
-      catch(e){ setStatus('locked','口令不对，点「设置」重新输一次'); return false; }
-      if(!d || !Array.isArray(d.cards)) throw new Error('云端数据格式不对');
-      db = d; if(!Array.isArray(db.logs)) db.logs=[];
-      localStorage.setItem(KEY, JSON.stringify(db));
-      setStatus('synced','已从云端取回 · '+(pack.updatedAt||''));
-      return true;
-    }else if(pack && Array.isArray(pack.cards)){
-      db = pack; if(!Array.isArray(db.logs)) db.logs=[];
-      localStorage.setItem(KEY, JSON.stringify(db));
-      setStatus('synced','已从云端取回');
-      return true;
+    let d;
+    try{ d = JSON.parse(fromU8(unb64(j.content))); }catch(e){ throw new Error('云端文件读不出来'); }
+    if(d && d.cipher){
+      setStatus('error','云端是旧版加密存档，已跳过；你一改动就会自动换成新格式');
+      return false;
     }
-    throw new Error('云端文件格式不认得');
+    if(!d || !Array.isArray(d.cards)) throw new Error('云端数据格式不对');
+    if(!Array.isArray(d.logs)) d.logs=[];
+    db = d;
+    localStorage.setItem(KEY, JSON.stringify(db));
+    if(db.cards.length && !cardById(state.todayId)) state.todayId = db.cards[0].id;
+    setStatus('synced','已从云端取回 · '+now());
+    return true;
   }catch(err){ setStatus('error','取不下来：'+err.message+'（本机数据没动）'); return false; }
 }
 async function cloudPush(){
-  if(!cloud.token || !cloud.pass || !canCrypto()){
-    setStatus('local','本机模式：设好 Token 和口令才会存到云上'); return;
+  if(!cloud.token){
+    setStatus('local','还没连上云端，数据先存在本机，不会丢'); return;
   }
   if(cloud.busy){ cloud.dirty=true; return; }
   cloud.busy=true; setStatus('syncing','正在把改动存到云端…');
@@ -209,9 +181,8 @@ async function cloudPush(){
     const g = await fetch(CLOUD_API+'?t='+Date.now(), {headers:ghHeaders(false),cache:'no-store'});
     if(g.ok){ const j=await g.json(); sha=j.sha; }
     else if(g.status!==404) throw new Error('取版本失败 HTTP '+g.status);
-    const pack = await encryptPack(db, cloud.pass);
     const body = { message:'一书一招 自动保存 '+now(),
-                   content: b64(u8(JSON.stringify(pack))), branch:'main' };
+                   content: b64(u8(JSON.stringify(db))), branch:'main' };
     if(sha) body.sha = sha;
     const r = await fetch(CLOUD_API, {method:'PUT', headers:ghHeaders(true), body:JSON.stringify(body)});
     if(r.status===409){
@@ -232,16 +203,12 @@ async function cloudPush(){
 }
 function schedulePush(){ clearTimeout(cloud.timer); cloud.timer=setTimeout(cloudPush, 5000); }
 async function boot(){
-  cloud.enabled = localStorage.getItem(OFF_KEY) !== '1';
   cloud.token = localStorage.getItem(TOKEN_KEY) || '';
-  cloud.pass  = localStorage.getItem(PASS_KEY) || '';
   render();
-  if(!cloud.enabled){ setStatus('local','云同步已关闭，只用本机'); return; }
   if(location.protocol==='file:'){
-    setStatus('local','本地文件版：数据只存这台设备；用网页版打开才能存到云上'); return;
+    setStatus('local','本地文件版：数据只存这台设备；用网页版打开就会自动存到云上'); return;
   }
-  if(!cloud.token){ setStatus('local','本机模式：点「设置」填一次 Token 就能存到云上'); return; }
-  if(!canCrypto()){ setStatus('local','这个地址不支持加密，数据仍存本机'); return; }
+  if(!cloud.token){ setStatus('local','还没检测到 Token；在「主人计划」里设过一次，这边就自动能用'); return; }
   setStatus('syncing','正在连云端…');
   await cloudPull();
   render();
@@ -280,7 +247,7 @@ function load(){
 }
 function save(){
   localStorage.setItem(KEY, JSON.stringify(db));
-  if(cloud.enabled && cloud.token && cloud.pass && canCrypto()) schedulePush();
+  if(cloud.token && location.protocol!=='file:') schedulePush();
 }
 function esc(s){
   return String(s == null ? '' : s)
@@ -348,10 +315,9 @@ function viewHome(){
     + '<button data-act="settings">⚙️ 设置</button>'
     + '</div>'
     + '<div class="foot">'
-    + '你填的内容，会加密后存进你自己的仓库（跟「主人计划」同一个地方，但单独一个文件，不碰 planner-data.json）。<br>'
-    + '打开网页自动取回，一改动 5 秒后自动存上；换电脑、换手机，输同一个口令就看见同一份。<br>'
-    + '口令只留在这台设备，云端只有密文。偶尔点「导出备份」留一份明文存档，别把备份放进公开的地方。<br>'
-    + '一个匣子 + 一个口令，就够了，别再另开笔记。'
+    + '跟「主人计划」同一套规矩：你填的内容自动存进自己的仓库（单独一个文件，不碰 planner-data.json）。<br>'
+    + '打开网页自动取回，一改动 5 秒后自动存上；换电脑、换手机，打开就看见同一份，没有口令、不会锁死自己。<br>'
+    + '偶尔点「导出备份」留一份存档。一个匣子就够了，别再另开笔记。'
     + '</div>';
 }
 
@@ -452,14 +418,14 @@ function viewEdit(){
 
 function viewSettings(){
   const hasToken = !!localStorage.getItem(TOKEN_KEY);
-  const hasPass  = !!localStorage.getItem(PASS_KEY);
   return '<button class="back" data-act="home">← 回到匣子</button>'
     + '<h2>设置</h2>'
-    + '<p class="lead">填的内容，加密后存进你自己的仓库；口令只留在这台设备。</p>'
+    + '<p class="lead">跟「主人计划」同一套同步规矩：打开自动取回，改动自动存上，不用你操心。</p>'
     + '<div class="notice">'
-    + '用的是「主人计划」同一套 Token，但数据单独放在 <b>yishuyizhao-data.json</b>，'
+    + '用的是「主人计划」同一套 Token，数据单独放在 <b>yishuyizhao-data.json</b>，'
     + '跟 planner-data.json 完全分开，你的三级同步一个字都不会动。<br>'
-    + '传到云上的只有密文，没有口令谁也读不出你写了什么。'
+    + '传输走 HTTPS 自动加密；仓库里存的是明文，跟 planner-data.json 一样，靠你自己的仓库权限保管。<br>'
+    + '没有口令，也不会有「忘了口令进不去」这回事。'
     + '</div>'
     + '<div class="setbox"><h3>1　连接云端</h3>'
     + (hasToken ? '<p>✅ 已经沿用「主人计划」里设好的 Token，不用再填。</p>'
@@ -469,24 +435,13 @@ function viewSettings(){
     + '<button class="btn-line" data-act="saveToken">保存 Token</button>'
     + '<button data-act="pullNow">从云端取回</button>'
     + '<button data-act="pushNow">把本机传上去</button></div></div>'
-    + '<div class="setbox"><h3>2　口令（加密用）</h3>'
-    + '<p>'+(hasPass?'✅ 这台设备已记住口令，打开就自动取回。':'还没设口令。设一个，填的内容才会加密存到云上。')+'</p>'
-    + '<input type="password" data-set="pass" placeholder="口令（至少 4 位，自己记牢）">'
-    + '<div style="height:10px;"></div>'
-    + '<input type="password" data-set="pass2" placeholder="再输一遍">'
-    + '<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">'
-    + '<button class="btn-main" data-act="savePass">保存口令</button>'
-    + (hasPass?'<button data-act="lock">锁定（清除本机口令）</button>':'')
-    + '</div>'
-    + '<p style="margin-top:12px;">换设备时输同一个口令才能取回。口令忘了，云上的内容就解不开，'
-    + '所以请顺手用「导出备份」留一份明文存档。改了口令，别的设备也要跟着改。</p></div>'
-    + '<div class="setbox"><h3>3　同步规矩</h3>'
-    + '<p>打开网页 → 以云端为准取回；你一改动 → 5 秒后自动存上去；'
+    + '<div class="setbox"><h3>2　备份</h3>'
+    + '<p>云端会自动存，但偶尔导出一份留底更踏实。换设备、清缓存前点一下。</p>'
+    + '<p style="margin-top:12px;">同步规矩：打开网页 → 以云端为准取回；你一改动 → 5 秒后自动存上去；'
     + '存之前先看一眼云端版本，要是别的设备刚改过，会重新取回并提醒你，不偷偷覆盖。</p>'
     + '<div style="display:flex;gap:10px;flex-wrap:wrap;">'
     + '<button data-act="export">导出备份</button>'
     + '<button data-act="import">导入备份</button>'
-    + '<button data-act="toggleCloud">'+(cloud.enabled?'关闭云同步':'开启云同步')+'</button>'
     + '</div></div>';
 }
 
@@ -574,14 +529,14 @@ document.addEventListener('click', function(e){
     a.href=url; a.download='一书一招-备份-'+now().slice(0,10).replace(/-/g,'')+'.json';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(()=>URL.revokeObjectURL(url),1000);
-    toast('明文备份已下载，收好别放公开地方');
+    toast('备份已下载，收好');
   }
   else if(act==='import') document.getElementById('importFile').click();
 
   else if(act==='settings'){ state.view='settings'; render(); }
   else if(act==='syncNow'){
-    if(cloud.token && cloud.pass && canCrypto()){ cloudPush(); }
-    else { state.view='settings'; render(); toast('先在设置里填 Token 和口令'); }
+    if(cloud.token){ cloudPush(); }
+    else { state.view='settings'; render(); toast('先在设置里填一次 Token'); }
   }
   else if(act==='pullNow'){ cloudPull().then(()=>{ render(); toast('已从云端取回'); }); }
   else if(act==='pushNow'){ cloudPush(); toast('正在把本机传上去'); }
@@ -589,39 +544,8 @@ document.addEventListener('click', function(e){
     const v=(state.settings.token||'').trim();
     if(!v){ toast('先填 Token'); return; }
     localStorage.setItem(TOKEN_KEY, v); cloud.token=v;
-    localStorage.removeItem(OFF_KEY); cloud.enabled=true;
     state.settings.token=''; toast('Token 存好了，正在连云端');
     cloudPull().then(()=>render());
-  }
-  else if(act==='savePass'){
-    const a=state.settings.pass||'', b=state.settings.pass2||'';
-    if(a.length<4){ toast('口令至少 4 位'); return; }
-    if(a!==b){ toast('两遍输得不一样'); return; }
-    const hadPass = !!localStorage.getItem(PASS_KEY);
-    const unlocking = (cloud.status==='locked') || (cloud.sha && !hadPass);
-    localStorage.setItem(PASS_KEY, a); cloud.pass=a;
-    localStorage.removeItem(OFF_KEY); cloud.enabled=true;
-    state.settings.pass=''; state.settings.pass2='';
-    if(unlocking){ toast('正在用口令取回云端匣子'); cloudPull().then(()=>render()); }
-    else { toast('口令设好了，正在加密存到云端'); cloudPush(); render(); }
-  }
-  else if(act==='lock'){
-    if(!confirm('清除本机口令后，下次打开要重新输。云端数据不会删。确定吗？')) return;
-    localStorage.removeItem(PASS_KEY); cloud.pass='';
-    setStatus('locked','已锁定，点「设置」输口令解锁'); render(); toast('已锁定');
-  }
-  else if(act==='toggleCloud'){
-    cloud.enabled = !cloud.enabled;
-    if(cloud.enabled){
-      localStorage.removeItem(OFF_KEY);
-      cloud.token = localStorage.getItem(TOKEN_KEY)||'';
-      cloud.pass  = localStorage.getItem(PASS_KEY)||'';
-      boot();
-    }else{
-      localStorage.setItem(OFF_KEY,'1');
-      setStatus('local','云同步已关闭，只用本机');
-    }
-    toast(cloud.enabled?'已开启云同步':'已关闭云同步'); render();
   }
 });
 
