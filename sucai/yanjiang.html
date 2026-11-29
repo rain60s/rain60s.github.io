@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名篇范本速查 · 演讲素材库</title>
+<style>
+:root{--paper:#f7f1e3;--paper2:#fbf7ee;--ink:#33291d;--ink2:#6b5c47;--line:#dcceb2;--accent:#8a5a2b;--accent2:#a8743c;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:"Songti SC","STSong","SimSun","Source Han Serif SC",Georgia,serif;
+ font-size:16px;line-height:1.85;}
+.wrap{display:flex;min-height:100vh;max-width:1400px;margin:0 auto;}
+nav{width:250px;flex:0 0 250px;background:var(--paper2);border-right:1px solid var(--line);
+ padding:22px 0 40px;position:sticky;top:0;height:100vh;overflow-y:auto;}
+nav .brand{padding:0 20px 14px;border-bottom:1px solid var(--line);margin-bottom:12px;}
+nav .brand b{font-size:17px;letter-spacing:1px;display:block;}
+nav .brand span{font-size:12px;color:var(--ink2);letter-spacing:.5px;}
+nav a{display:block;padding:9px 20px;color:var(--ink);text-decoration:none;font-size:14px;
+ border-left:3px solid transparent;transition:.15s;}
+nav a small{display:block;color:var(--ink2);font-size:11.5px;margin-top:1px;}
+nav a:hover{background:#f1e8d4;}
+nav a.on{background:#efe2c8;border-left-color:var(--accent);font-weight:700;}
+nav a.on small{color:var(--accent);}
+main{flex:1;min-width:0;padding:34px 46px 90px;}
+main.docs section{display:none;}
+main.docs section.on{display:block;animation:fade .25s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font-size:26px;margin:0 0 22px;padding-bottom:12px;border-bottom:2px solid var(--accent);
+ letter-spacing:1px;}
+h2{font-size:20px;margin:34px 0 14px;padding-left:11px;border-left:4px solid var(--accent2);}
+h3{font-size:17px;margin:26px 0 10px;color:var(--accent);}
+h4{font-size:15.5px;margin:20px 0 8px;}
+p{margin:10px 0;}
+strong{color:#241c12;}
+em{color:var(--ink2);}
+blockquote{margin:14px 0;padding:11px 16px;background:#f2e8d5;border-left:3px solid var(--accent2);
+ color:var(--ink2);font-size:14.5px;border-radius:0 4px 4px 0;}
+ul,ol{margin:10px 0;padding-left:24px;}
+li{margin:5px 0;}
+hr{border:none;border-top:1px dashed var(--line);margin:26px 0;}
+code{background:#efe4cd;padding:1px 5px;border-radius:3px;font-size:13.5px;
+ font-family:Consolas,Monaco,monospace;color:#7a4a1c;}
+pre{background:#efe4cd;padding:14px;border-radius:5px;overflow-x:auto;}
+pre code{background:none;padding:0;}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(138,90,43,.35);}
+a:hover{border-bottom-color:var(--accent);}
+a.dead{color:var(--ink2);border-bottom-style:dotted;cursor:not-allowed;}
+.tw{overflow-x:auto;margin:14px 0;}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--paper2);}
+th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top;word-break:keep-all;}
+th{background:#ecdfc5;font-weight:700;white-space:nowrap;}
+td a[data-jump],td a[target]{white-space:nowrap;}
+tbody tr:nth-child(even){background:#f6efdf;}
+.top{display:none;}
+@media(max-width:860px){
+ nav{position:static;width:100%;flex:none;height:auto;border-right:none;border-bottom:1px solid var(--line);}
+ .wrap{display:block;} main{padding:22px 18px 60px;}
+}
+</style></head>
+<body><div class="wrap">
+<nav><div class="brand"><b>名篇范本速查</b><span>共 15 篇 · 按类型看</span></div>
+<a href="#total"><span>总表 · 按类型速查</span><small>一张表看全部</small></a><a href="#f1"><span>励志 · 判决反驳型</span><small>刘媛媛《寒门贵子》</small></a><a href="#f2"><span>亲情 · 问题骨架型</span><small>陈铭《父亲》</small></a><a href="#f3"><span>育儿 · 代际循环型</span><small>赖佩霞《幸福为什么那么难》</small></a><a href="#f4"><span>奉献爱国 · 海外亲历</span><small>魏畅《我心中的中国》</small></a><a href="#f5"><span>奉献爱国 · 他人典范</span><small>熊浩《万世师表》</small></a><a href="#f6"><span>自我觉醒 · 格子突围</span><small>刘媛媛《不作不会活》</small></a><a href="#f7"><span>社会现象 · 一句质问</span><small>董仲蠡《教育的意义》</small></a><a href="#f8"><span>婚姻关系 · 比喻框架</span><small>陈铭《女人永远是最佳辩手》</small></a><a href="#f9"><span>亲情 · 反哺陪伴</span><small>王帆《做一个怎样的子女》</small></a><a href="#f10"><span>奉献爱国 · 镜像对照</span><small>许吉如《国强则少年强》</small></a><a href="#f11"><span>自我觉醒 · 重新定义</span><small>房琪《我们毕业了》</small></a><a href="#f12"><span>励志 · 命运抗争</span><small>崔万志《不抱怨，靠自己》</small></a><a href="#f13"><span>生命健康 · 现身说法</span><small>周西《滚蛋吧，肿瘤君》</small></a><a href="#f14"><span>社会现象 · 个案撬动</span><small>林正疆《正义的温度》</small></a><a href="#f15"><span>励志 · 一句话复仇</span><small>张卫健《说话改变命运》</small></a></nav>
+<main class="docs"><section id="total"><h1>名篇范本总表（按类型速查）</h1>
+<blockquote><strong>怎么用</strong>：按「成稿方向」横着看 → 找到类型 → 先看视频（现场感受）→ 再看全文（构造拆解 + 原文）。<br><strong>两个分类维度</strong>：成稿方向（励志/亲情/奉献爱国/社会现象，写稿视角）+ 支类（骨架类型，挖故事视角）。<br><strong>配套文件</strong>：《教学方法-素人故事触发问题清单（大作业实证版）》——本表看「写出来什么样」，清单看「怎么问出来」，两表用「故事簇」互相对得上。<br><strong>全文链接说明</strong>：在 Obsidian 里打开本表，「全文」列可点击跳转到范本原文；WorkBuddy 预览器解析不了含《》的中文文件名（会 404），所以在预览里请看网页版 <strong><code>名篇范本速查（网页版）.html</code></strong>（同目录 / 工作区 outputs），总表与全部范本全文都在同一页面，点左侧目录直接切换。</blockquote>
+<hr>
+<h2>一、总表（一张看完）</h2>
+<div class="tw"><table><thead><tr><th>成稿方向</th><th>支类（骨架）</th><th>名篇</th><th>视频</th><th>全文</th><th>一句话特点</th></tr></thead><tbody><tr><td><strong>励志类</strong></td><td>判决反驳型</td><td>刘媛媛《寒门贵子》</td><td><a href="https://www.bilibili.com/video/BV14x411R7UK" target="_blank" rel="noopener">B站 21:51</a></td><td><a href="#f1" data-jump="f1">范本全文</a></td><td>把「励志」从「我很努力」改成「我在反驳一个判决」</td></tr><tr><td><strong>励志类</strong></td><td>命运抗争型</td><td>崔万志《不抱怨，靠自己》</td><td><a href="https://www.bilibili.com/video/BV1cG4y157DX" target="_blank" rel="noopener">B站 已验可播</a></td><td><a href="#f12" data-jump="f12">范本全文</a></td><td>把一生的苦难一件件摆上台面，再用父亲一句「抱怨没有用，一切靠自己」一次一次接住</td></tr><tr><td><strong>亲情类</strong></td><td>问题骨架型</td><td>陈铭《父亲》</td><td><a href="https://www.bilibili.com/video/BV1ot411t7gM" target="_blank" rel="noopener">B站 13:57</a></td><td><a href="#f2" data-jump="f2">范本全文</a></td><td>用「什么才算合格的父亲」一个问题当骨架，四成篇幅只讲一件事</td></tr><tr><td><strong>亲情类</strong></td><td>反哺陪伴型</td><td>王帆《做一个怎样的子女》</td><td><a href="https://www.bilibili.com/video/BV1Us411v7vT" target="_blank" rel="noopener">B站 7:33</a></td><td><a href="#f9" data-jump="f9">范本全文</a></td><td>全篇靠一句「爸爸没有妈妈了」立起来，反《目送》「不必追」，收「你养我长大，我陪你变老」</td></tr><tr><td><strong>育儿觉醒类</strong></td><td>代际循环型</td><td>赖佩霞《幸福为什么那么难》</td><td><a href="https://www.bilibili.com/video/BV1Xb411v7zq" target="_blank" rel="noopener">B站 19:31·TEDx母版</a></td><td><a href="#f3" data-jump="f3">范本全文</a></td><td>育儿稿的内核不是「孩子」，是「我身上有一代人的影子」</td></tr><tr><td><strong>自我觉醒类</strong></td><td>格子突围型（观点型）</td><td>刘媛媛《不作不会活》</td><td><a href="https://www.bilibili.com/video/BV1sx411R7ZM" target="_blank" rel="noopener">B站 15:15·含点评</a></td><td><a href="#f6" data-jump="f6">范本全文</a></td><td>把「做自己」从一个虚词，改成一个能画出来的「格子」</td></tr><tr><td><strong>自我觉醒类</strong></td><td>重新定义型</td><td>房琪《我们毕业了》</td><td><a href="https://www.bilibili.com/video/BV1vs411Y7DB" target="_blank" rel="noopener">B站 08:20</a></td><td><a href="#f11" data-jump="f11">范本全文</a></td><td>抓住「毕业」临界点，把「成功」从「赚钱出名」重写成「敢于选择想要的生活」</td></tr><tr><td><strong>奉献爱国类</strong></td><td>海外亲历支类</td><td>魏畅《我心中的中国》</td><td><a href="https://haokan.baidu.com/v?pd=wisenatural&amp;vid=2526890673931284" target="_blank" rel="noopener">好看视频</a></td><td><a href="#f4" data-jump="f4">范本全文</a></td><td>情绪线当骨架（愤怒→自豪→自信→责任），大主题全靠亲历小故事抬，零口号</td></tr><tr><td><strong>奉献爱国类</strong></td><td>他人典范型</td><td>熊浩《万世师表》</td><td><a href="https://www.bilibili.com/video/BV11i4y1u7me" target="_blank" rel="noopener">B站 10:46</a></td><td><a href="#f5" data-jump="f5">范本全文</a></td><td>主角不是自己：一个「被污染的词」+ 一个用一辈子把它撑起来的人</td></tr><tr><td><strong>奉献爱国类</strong></td><td>镜像对照型（议论型）</td><td>许吉如《国强则少年强》</td><td><a href="https://www.bilibili.com/video/BV1B441137YR" target="_blank" rel="noopener">B站 9:03</a></td><td><a href="#f10" data-jump="f10">范本全文</a></td><td>拿别人的处境当镜子：四个外部现场撑起「安全感」一个大词，结尾反打梁启超名句</td></tr><tr><td><strong>社会现象类</strong></td><td>一句质问型</td><td>董仲蠡《教育的意义》</td><td><a href="https://www.bilibili.com/video/BV1A741157mb" target="_blank" rel="noopener">B站 11:10</a></td><td><a href="#f7" data-jump="f7">范本全文</a></td><td>全篇动力来自一句当面质问「这有啥用」，他先认输「她说得对」，再反手</td></tr><tr><td><strong>励志类</strong></td><td>一句话复仇型</td><td>张卫健《说话改变命运》</td><td><a href="https://www.bilibili.com/video/BV1dx41187ED" target="_blank" rel="noopener">B站 07:57</a></td><td><a href="#f15" data-jump="f15">范本全文</a></td><td>一位制作人一句「你的脸上没毛呢，你是不值钱的」，被他记一辈子，最后用剃光回应——励志稿的对手不一定是一整个社会，一个人一句话就够</td></tr><tr><td><strong>婚姻关系类</strong></td><td>比喻框架型（幽默型）</td><td>陈铭《女人永远是最佳辩手》</td><td><a href="https://www.bilibili.com/video/BV1Mm4y1e7Cw" target="_blank" rel="noopener">B站 6:07</a></td><td><a href="#f8" data-jump="f8">范本全文</a></td><td>把夫妻吵架整套装进「辩论」框架：两次深踏一步翻转，全场爆笑落到一字「爱」</td></tr><tr><td><strong>生命健康类</strong></td><td>现身说法型</td><td>周西《滚蛋吧，肿瘤君》</td><td><a href="http://mp.weixin.qq.com/s?__biz=MzI1MTQ3NDg1NA==&amp;mid=2247494038&amp;idx=1&amp;sn=e8e52a9a881babe15362581ca08871dd&amp;chksm=e86af6f9b65d85b8af53e5e31a6dc278302a4ec09a9129018081cfd03b0825f7d22e7f5fcac6#rd" target="_blank" rel="noopener">公众号·腾讯源</a></td><td><a href="#f13" data-jump="f13">范本全文</a></td><td>把「健康」这个最容易说成口号的话题，用「凌晨三点一张写满『癌』字的化验单」的真实现场砸实，再靠「带着一个球陪你们」现身说法</td></tr><tr><td><strong>社会现象类</strong></td><td>个案撬动型</td><td>林正疆《正义的温度》</td><td><a href="https://www.bilibili.com/video/BV1ak4y1x7B5" target="_blank" rel="noopener">B站 07:15</a></td><td><a href="#f14" data-jump="f14">范本全文</a></td><td>用律师亲历的「九年三次犯罪」个案，借少年一句「脸上被刺了『不是好人』四个大字」和一个黄丝带寓言，把「正义」从法条改写成「有温度的胸襟」</td></tr></tbody></table></div>
+<hr>
+<h2>二、各篇速览（点开前先看这个）</h2>
+<h3>2.1 励志类·判决反驳型｜刘媛媛《寒门贵子》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>超级演说家 2014-07-11 冠军争夺战</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV14x411R7UK" target="_blank" rel="noopener">https://www.bilibili.com/video/BV14x411R7UK</a> （21:51，59万播放）</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-励志类-刘媛媛《寒门贵子》.md</code></td></tr><tr><td><strong>构造结构</strong></td><td><strong>立靶 → 自证 → 堵退路 → 找同类 → 压成词</strong>。两道举手题先让全场站队，再抛《寒门再难出贵子》这个判决；用「我们家都没有门」自嘲开路，到爸妈供出三个大学生；承认不平等后堵死「出身决定论」；《人生七年》尼克做第三方证据；北京大街独白上压强，收束压成四个「关于」</td></tr><tr><td><strong>关键顺序</strong></td><td>先竖靶再自证（否则自证变自夸）；先认现实再谈态度（否则站着说话不腰疼）；先铺事实再上压强（情绪留到最后）</td></tr><tr><td><strong>可学优点</strong></td><td>①给稿子找一个具体对手（一篇帖子、一句话）②开场先让全场站队，别用来自我介绍③自我材料极简，不铺垫④压强集中到最后⑤自嘲开路⑥高光句说完就走，不解释⑦结尾压成可复述的词</td></tr><tr><td><strong>结尾排比（气势）</strong></td><td>三处排比分工不同：中部三连（抱怨/感动/斗士的一生）做<strong>价值排序</strong>逼听众站队；收尾四连压成四个词；收尾对偶借古典加重。<strong>排比做价值排序才燃，只抒情只是好听</strong></td></tr><tr><td><strong>不可照抄</strong></td><td>北大、寒门的身份素人未必有；但结构完全可迁移——普通人的励志稿，先找到「谁说你不行」</td></tr><tr><td><strong>挂哪个簇 / 定稿问题</strong></td><td>②低谷逆袭簇｜<strong>6-1</strong> 有没有一句话、一个说法，是别人拿来给你判「不行」的，你到今天还在跟它较劲？</td></tr></tbody></table></div>
+<h3>2.1b 励志类·命运抗争型｜崔万志《不抱怨，靠自己》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《超级演说家》第三季（安徽卫视，2015），2015-05-16 突围赛（乐嘉战队组内六进一），崔万志凭此挺入决赛，最终获年度亚军（冠军林正疆、季军余崇正）。金星当场起立致敬</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1cG4y157DX" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1cG4y157DX</a> （B站【不要抱怨，一切靠自己】，2022-11-22 上传，3.3万播放，已验可播）。备用：优酷 安徽卫视《超级演说家》官方版（直链待补充）</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-励志类-崔万志《不抱怨，靠自己》.md</code></td></tr><tr><td><strong>构造结构</strong></td><td><strong>报苦难 → 过一坎 → 被赶 → 被拒 → 接一句 → 屡败 → 登顶 → 镜子收</strong>。出生窒息（脚先落地、抖十小时）定基调 → 过沟点出「人生没有过不去的坎」→ 被重点高中校长赶出校门、父亲下跪两小时（第一次出现「抱怨没有用」）→ 投简历上百封被拒、大哭「我要养活我自己」→ 摆地摊卖旧书卡片 → 创业屡败（书店被烧、超市被偷、网吧被拆、亏 20 万、欠 400 万）→ 旗袍做到天猫第一 → 「世界是一面镜子」升华收</td></tr><tr><td><strong>关键顺序</strong></td><td>先摆苦难再给答案（攒到最痛处才第一次给答案）；父亲那句话先听后用（高中就出现，走投无路才「想起」，第二次出现才是转折）；先到谷底再登顶（屡败清单必须排在「天猫第一」之前）</td></tr><tr><td><strong>可学优点</strong></td><td>①用一个不断回响的句子当锚 ②苦难清单式推进（不写一个完整故事，密度压人）③答案先藏后出（转折点落在「想起」上）④登顶前必先压到谷底 ⑤结尾用一个意象升维。句子层：「抱怨没有用，一切靠自己」全文锚点、「我改变不了现实，我就改变我自己」、「世界是一面镜子」</td></tr><tr><td><strong>不可照抄</strong></td><td>残疾身世、窒息出生、父亲下跪、欠债 400 万是真实极端素材，素人绝不能编；无等量级真实遭遇，照「报苦难清单」会显卖惨；「网店/网吧/天猫第一」是 2015 语境显旧；7 分钟稿压 5 分钟要砍创业段</td></tr><tr><td><strong>一句话特点</strong></td><td>把命运给的每一记重拳一件件摆上台面，再用父亲那句「抱怨没有用，一切靠自己」一次一次接住，最后落到「世界是一面镜子」</td></tr></tbody></table></div>
+<h3>2.2 亲情类·问题骨架型｜陈铭《父亲》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>超级演说家 第三季</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1ot411t7gM" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1ot411t7gM</a> （13:57，7.2万播放）</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-亲情类-陈铭《父亲》.md</code></td></tr><tr><td><strong>构造结构</strong></td><td><strong>问一句 → 追一个人 → 讲一件事 → 落一件物 → 答一句话</strong>。女儿出生那句「为什么长得这么丑」破冰 → 抛出「什么才算合格的父亲」→ 带着这个问题去问父亲 → 交代老警察身份（悬念）→ 铁山 1·2 军火案（四成篇幅只讲这一件事）→ 军功章与沉默的微笑 → 钱包里的登记照 → 结尾回答并转头对女儿说</td></tr><tr><td><strong>关键顺序</strong></td><td>先破冰再压重（开头不笑，后面沉不下去）；先讲故事再亮身份（反过来成了炫耀）；先传奇再沉默（最动人的不是枪战，是那句沉默和微笑）</td></tr><tr><td><strong>可学优点</strong></td><td>①<strong>一个问题当骨架</strong>，治「堆回忆」②只讲一个故事，别的都一句带过③结尾回答开头的问题、回到开头的人④幽默破冰⑤动作三层递进（不仅…还…）⑥把时间拉长（「人生中最漫长的两分钟」）⑦<strong>用物件代替抒情</strong></td></tr><tr><td><strong>不可照抄</strong></td><td>原稿 8-10 分钟，5 分钟毕业稿必须压主体故事，只留「进门—推枪—两分钟」三段</td></tr><tr><td><strong>挂哪个簇 / 定稿问题</strong></td><td>①沉默的亲情簇｜<strong>3-2</strong> 有没有一件你父母用过的东西，你一直留着？<strong>3-3</strong> 你第一次懂了你的父母，当时发生了什么？（先 3-2 后 3-3，不能反）</td></tr></tbody></table></div>
+<h3>2.2b 亲情类·反哺陪伴型｜王帆《做一个怎样的子女》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《我是演说家》第二季（北京卫视，2015-10-11 播出），华少战队，全国第四。导师华少当场泪目</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1Us411v7vT" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1Us411v7vT</a> （B站超清，7:33，1.2万播放，已验可播）</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-亲情类-王帆《做一个怎样的子女》.md</code></td></tr><tr><td>构造结构</td><td><strong>立身份 → 错误答案 → 错过信号 → 一句泄露衰老的话 → 观点翻转 → 行动改变 → 第二现场（命运警告）→ 小动作落地 → 反名句 → 金句收</strong>。北大博士+自嘲开场 → 独生子女证（证书两面：独享宠爱/全部责任）→ 「好女儿＝挣很多钱」（先立后破）→ 爸爸掉眼泪想女儿，我吐槽玻璃心（第一次错过）→ <strong>「爸爸没有妈妈了」</strong>（全篇核心，窗台的花+一句原话，约占 25%）→ 悲伤翻成依赖 → 推掉工作挤时间回家 → 洗浴中心阿姨：羽绒服的笑→「可惜不在了」的沉→「我怕我会离开他们」→ 拥抱亲脸、妈妈把脸送过来 → 反龙应台《目送》「不必追」→「我们就得追」→ 自造金句「你养我长大，我陪你变老」</td></tr><tr><td>关键顺序</td><td>先给错误答案再翻转；先错过再接住（没接住眼泪，才接得住那句话）；<strong>两个现场不能换序</strong>（先家内给情感，再家外给紧迫）；小动作必须放在警告之后</td></tr><tr><td>可学优点</td><td>①<strong>全篇靠一句原话立起来</strong>——素人手里几乎都有这样一句 ②错误答案开路 ③<strong>两个现场分工</strong>（只有一个现场的亲情稿要么软要么吓）④小动作可执行（结尾教观众一件今天就能做的事）⑤<strong>借名篇反打</strong>（引「不必追」再推翻）⑥自造金句（原创对偶）⑦情绪节奏笑→沉→怕→暖→燃，每次上扬有小幽默垫底</td></tr><tr><td>不可照抄</td><td>独生子女证是 80/90 后专属道具（多子女学员换自问「谁离爸妈的心最近」）；阿姨的死亡警告是巧合素材不可编造；<strong>煽情过度是最大风险</strong>——只学眼泪不学垫底（玻璃心、羽绒服）就成哭戏</td></tr><tr><td>挂哪个簇 / 定稿问题</td><td>①沉默的亲情簇（第二篇范本）｜<strong>3-4（已定稿 2026-11-19，首推·原话入口）</strong> 父母有没有说过一句话，让你突然发现他们老了？<strong>3-5</strong> 发现爸妈一件小事做不动了（观察）<strong>3-6</strong> 你给的爱是不是他们要的（反哺方式）<strong>3-7</strong> 你上一次抱父母是什么时候（行动）——A/B/C/D 四题全定，一条完整路径：话→看见→反省→动作</td></tr><tr><td>特殊提醒</td><td>与陈铭《父亲》凑成亲情稿<strong>两支类一对</strong>：懂他（回望，问题骨架）+ 陪他（前瞻，一句话骨架）。学员选「懂」走陈铭路，选「陪」走王帆路</td></tr></tbody></table></div>
+<h3>2.3 育儿觉醒类·代际循环型｜赖佩霞《幸福为什么那么难》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《我是演说家》第三季（2016，北京卫视）第 10 期，主题赛「导师」，乐嘉战队</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1Xb411v7zq" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1Xb411v7zq</a> （B站·TEDxTaipei 2012《找一条回家的路》，19:31，已验证可播）。<strong>《我是演说家》第3季第10期那一场全网无独立可播页</strong>（腾讯原链接已空壳），TEDx 版是同一内容的完整母版，三段核心全在</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-育儿觉醒类-赖佩霞《幸福为什么那么难》.md</code></td></tr><tr><td><strong>构造结构</strong></td><td><strong>立命题 → 定框架 → 亮机制 → 两个案例 → 转折（深呼吸）→ 代价 → 和解 → 给出口</strong>。不教怎么幸福，先解释「幸福为什么难」→ 警察/小偷两道题把「对错」换成「影响」→ 25 年咨询经验点出原生家庭 → 「母亲充满哀伤，你敢快乐吗」→ 案例一「有话当面说」照做却婚姻翻车 → 案例二「我骂你是因为我爱你」，孩子学会用同样的话爱父母 → 深呼吸「我骂你是因为我情绪管理不好」→ 亲密关系撞得头破血流 → 替伤害过你的人说「对不起，我真的不是故意的」→ 带着觉知，幸福可以不难</td></tr><tr><td><strong>关键顺序</strong></td><td>先问「谁是叛徒」再谈影响；先讲「我复制了我妈」再讲「我改了」；先亮伤口再给解药（顺序反了就成了说教）</td></tr><tr><td><strong>可学优点</strong></td><td>①标题即反常识（「为什么难」不是「如何幸福」）②用一道选择题定框架，之后每句话都落在框架里 ③一句反问顶一段论述 ④两个案例分工不重复（好意在错处／爱在伤人）⑤转折用「深呼吸」做成现场仪式 ⑥结尾不列方法只给「觉知」。句子层：「满口说爱，却面目狰狞」「快乐形同一种背叛」「孩子要说服自己，原来那个就是爱」「我骂你是因为我情绪管理不好」「即便你离过婚，幸福一样会坐在我肩膀上」</td></tr><tr><td><strong>不可照抄</strong></td><td>心理咨询师身份和专业术语素人没有，但「我发现我在重复我妈」人人可有；最大风险是滑向控诉父母——她做对的关键一步是替伤害者说「对不起，我真的不是故意的」；5 分钟版只留「两道题 + 母亲哀伤那一问 + 我骂你是因为我爱你 + 深呼吸 + 结尾」</td></tr><tr><td><strong>挂哪个簇 / 定稿问题</strong></td><td>④育儿觉醒簇｜<strong>9-1（已定稿 2026-11-19，"传下去"）</strong> 你对孩子说过的哪句话，是你小时候最不想听的？<strong>9-2（已定稿 2026-11-19，"接过来"）</strong> 有没有一句话，你一直以为是爱，后来才发现那是伤害？——两句原话凑成代际循环两端，提问顺序 9-2→9-1；备选 A（我身上有我妈的影子）作骨架参照物</td></tr></tbody></table></div>
+<h3>2.4 奉献爱国类·海外亲历支类｜魏畅《我心中的中国》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《我是演说家》第四季（2017-10-21 起，北京卫视），节目内题目《大国青年》</td></tr><tr><td>视频</td><td><a href="https://haokan.baidu.com/v?pd=wisenatural&amp;vid=2526890673931284" target="_blank" rel="noopener">https://haokan.baidu.com/v?pd=wisenatural&amp;vid=2526890673931284</a> （百度好看视频，主人手工提供）。备用文本源：<a href="https://www.sohu.com/a/209724138_597113" target="_blank" rel="noopener">搜狐报道页</a>、微信公众号「联合国实习生为中国新青年发声」全文页</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-爱国类-魏畅《我心中的中国》.md</code></td></tr><tr><td><strong>构造结构</strong></td><td><strong>情绪线当骨架</strong>：愤怒（国外读高中被问「中国有手机吗」）→ 自豪（联合国实习，埃塞俄比亚同事的「第一部手机」）→ 自信（哥大课堂 15 人选研究中国、企业家说「听腻了」）→ 责任（朋友在巴格达修医疗站）</td></tr><tr><td><strong>关键顺序</strong></td><td>大词换成情绪（爱国不讲道理，讲「中国带给我的情绪变化」）</td></tr><tr><td><strong>可学优点</strong></td><td>①互动简答题开场（「聊一聊你心中的中国」）②大主题全靠亲历小故事抬，零口号③对比反差做燃料（过去我们学国外 → 现在他们研究我们）④细节数字（手机用户 50 万→2000 万）⑤克制幽默（「他们听腻了，我倒是挺开心的」）⑥结尾升维到青年行动</td></tr><tr><td><strong>不可照抄</strong></td><td>联合国/哥大的身份背书素人抄不了；<strong>写法可迁移</strong>——普通人的爱国稿用「身边的变化」照样成立</td></tr><tr><td><strong>挂哪个簇 / 定稿问题</strong></td><td>③职业坚守/奉献（含爱国）簇｜7 岗位上一个具体时刻 / 8 本可以不管但你管了</td></tr></tbody></table></div>
+<h3>2.5 奉献爱国类·他人典范型｜熊浩《万世师表》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《我是演说家》第三季第 10 期，主题赛「导师」，鲁豫战队</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV11i4y1u7me" target="_blank" rel="noopener">https://www.bilibili.com/video/BV11i4y1u7me</a> （10:46 高清，1.2万播放）</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-奉献爱国类-熊浩《万世师表》.md</code></td></tr><tr><td><strong>构造结构</strong></td><td><strong>立疑 → 相遇 → 传奇 → 高潮（死亡）→ 回到我 → 闭环</strong>。童年孔庙看见「万世师表」→ 现实里「导师」这词被污染了 → 支教大别山白墙上撞见陶行知 → 生平只讲「舍与得」（四百现大洋/住牛棚 vs 一百万农村教师）→ 死在路上、百姓自发扶灵 → 2014 年进复旦「延续先生的光」→ 结尾回答开头那个问题</td></tr><tr><td><strong>关键顺序</strong></td><td>先立「现实不满」再找「历史答案」；生平只写「舍和得」不写履历；<strong>结尾从陶行知回到熊浩自己</strong>（没有这步就是历史课）</td></tr><tr><td><strong>可学优点</strong></td><td>①用「被污染的词」开场②他人故事必须有「我」的进入点③数据当对比用④<strong>高潮落在死亡上</strong>（奉献的顶点不是成就，是代价）⑤结尾回到「我」。句子层：具体动作写选择（脱下西装）、<strong>「本可以…而…」句式</strong>、引原话、借他人之口评价、「他的一辈子给我们讲一件事」收束</td></tr><tr><td><strong>不可照抄</strong></td><td>陶行知的历史素材素人用不了，骨架可迁移到「我的师傅/榜样/老领导」；最大风险是写成人物传记——熊浩只讲一件事</td></tr><tr><td><strong>挂哪个簇 / 定稿问题</strong></td><td>③职业坚守/奉献（含爱国）簇｜<strong>8-1</strong> 你生命中有没有一个「点亮你的人」？他做了什么具体的事？<strong>8-2</strong> 你有没有一个时刻，突然懂了「原来这个职业可以这样活」？（先 8-1 后 8-2，不能反）</td></tr></tbody></table></div>
+<h3>2.5b 奉献爱国类·镜像对照型（议论型）｜许吉如《国强则少年强》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《我是演说家》第三季第一期（北京卫视，2016-07-08 首播），哈佛肯尼迪学院研究生许吉如首期参赛稿；视频数日点击过 500 万，人民日报等转发</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1B441137YR" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1B441137YR</a> （B站 9:03 高清，14.8 万播放，已验可播）；备用 <a href="https://www.bilibili.com/video/BV12s411F7A1" target="_blank" rel="noopener">https://www.bilibili.com/video/BV12s411F7A1</a> （10:26 完整版）</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-奉献爱国类-许吉如《国强则少年强》.md</code></td></tr><tr><td>构造结构</td><td><strong>共识破冰 → 翻一层 → 对照现场一（以色列安检半小时／落地鼓掌）→ 承认对方强再指出他缺什么 → 对照现场二（叙利亚同学「我的身份叫难民，你的身份叫国民」）→ 概念落定 → 对照现场三（课堂「中国学生的话一定要听」）→ 反打梁启超名句 → 补「不完美」→ 责任收</strong>。全篇一个词「安全感」贯穿，从头到尾不下定义，只靠四个看得见的外部现场把它填实</td></tr><tr><td>关键顺序</td><td>先给全场一个共识（老司机「安全感是自己给的」）再翻一层；<strong>先承认对照物强、再指出他缺什么</strong>（一上来比较就成炫耀）；先四个现场再亮概念；<strong>赞美之后必须补「不完美」</strong>，否则停在宣传稿</td></tr><tr><td>可学优点</td><td>①抽象大词全靠现场解释、不下定义②对照物「比而不贬」③一词到底，议论稿不跑题最省事的办法④借名句反打当标题（库里第三例：王帆反《目送》、刘媛媛改流行语）⑤<strong>赞美型稿收在「还差一点」</strong>，把抒情翻成责任。句子层：借他人之口说最重的话、短句三连「国家太小，袭击太多，我们输不起」、把抽象权利翻成具体处境、长问句清单做压迫感</td></tr><tr><td>不可照抄</td><td><strong>身份是硬门槛</strong>（哈佛／以色列调研／叙利亚同学／美国课堂素人一样没有，绝不能编海外经历，只能换成「身边的变化」——魏畅那篇已给解法）；议论型无「我」的完整现场，素人照搬会成议论文朗读，5 分钟稿必须自己补一个「我」的场景；<strong>涉他国局势只讲亲历见闻与感受，不评价制度、不下国别优劣断言</strong>；十三五／二胎／南海是 2016 语境，照念显旧</td></tr><tr><td>挂哪个簇 / 用途</td><td>③职业坚守/奉献（含爱国）簇（按成稿方向归档）。<strong>本篇属议论／观点型，与③簇触发问题不直接对应</strong>，带班作<strong>命题稿、比赛指定题、宏大公共议题</strong>参照，可并看⑦簇《教育的意义》（一句质问型，同属观点型）。<strong>按 2026-11-20 主人调整的目的，本篇只入库拆解，不再反推触发问题</strong></td></tr><tr><td>特殊提醒</td><td><strong>奉献爱国类三篇＝三种骨架</strong>：魏畅＝情绪线（我·亲历）、熊浩＝他人典范（讲他人）、许吉如＝镜像对照（讲一个概念，议论型）。同一方向里第一次凑齐「故事型 vs 议论型」的分野。也是库里<strong>外部参照物用得最外显的一篇</strong>——直接拿另一个国家的处境当镜子，参照物越大，「我」越不用自夸</td></tr></tbody></table></div>
+<hr>
+<h3>2.6 自我觉醒类·格子突围型｜刘媛媛《不作不会活》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《超级演说家》第二季（2014），刘媛媛当季夺冠，本篇为比赛期间代表篇目（具体期次待确认）</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1sx411R7ZM" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1sx411R7ZM</a> （B站超清，15:15，含导师点评与投票，<strong>演讲本体约 4-5 分钟</strong>）</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-自我觉醒类-刘媛媛《不作不会活》.md</code></td></tr><tr><td>构造结构</td><td><strong>造反差 → 自证 → 他证 → 揭意象 → 转向听众 → 收</strong>。先播一句全场都认的「no zuo no die」，立刻改成「no life」→ 我这个人就爱「作」，哥哥骂我瞎折腾，但我来了 → 林义杰（母亲要他当医生，他跑过北极南极撒哈拉）→ <strong>格子四条线</strong>（左学业有成／右安稳工作／上三十岁结婚／下结了婚生孩子）→ 把格子套到听众身上，再自己承认「我也不知道想要什么，我只知道不想要什么」→ 「没有把百酒尝遍的人，不大懂得清水之味」回到标语</td></tr><tr><td>关键顺序</td><td>先认同再反手（流行语先让人点头，改一个字才有力）；先他证后揭格子（抽象意象得用具体的人垫着）；<strong>先承认「我也不知道」再收</strong>（省了这句就变成人生导师教书）</td></tr><tr><td>可学优点</td><td>①把一句大家都认的话当对手，改一个词翻盘②主角是「正在被骂的人」不是「已经成功的人」③<strong>把抽象概念画成一张图</strong>（格子四条线）④排比列具体名词（经济系／法律系／土木工程系）压迫感才出来⑤一句反问带全场自查⑥口语后突然来一句文气（百酒与清水）⑦结尾回到标题闭环</td></tr><tr><td>不可照抄</td><td>林义杰是当时同场选手（节目里有现场呼应），素人借不来；「no zuo no die」是 2013 年流行语，现在照搬显旧——<strong>可迁移的是「改一句大家都认的话」这个手法</strong>；它是<strong>观点型不是故事型</strong>，全篇没有一个属于「我」的完整场景，素人照它只讲观点会讲空；「作死」「瞎折腾」在体制内/家长会场合要收</td></tr><tr><td>5 分钟压缩</td><td>保留：造反差（30秒）+ 格子四条线（90秒）+ <strong>我跨出去的那一次（120秒，范本没有、学员必须自己补）</strong> + 收（30秒）；砍掉林义杰整段和「大部分年轻人不知道自己要什么」的展开</td></tr><tr><td>挂哪个簇 / 定稿问题</td><td>⑤自我觉醒/做自己簇｜<strong>11-1（已定稿）</strong> 你的人生里，有没有一个「格子」——别人都按这个格子走，你偏偏从某一步跨了出去？<strong>11-2（已定稿）</strong> 有没有一件事，别人都说「你疯了/你图什么」，你还是干了？</td></tr><tr><td>特殊提醒</td><td><strong>它缺的那一段正好是素人最富的那一段</strong>：刘媛媛 23 岁拿不出自己的现场，只能借别人；40 岁的学员手里一定有一次跨出去的完整现场。借她的格子，填自己的故事</td></tr></tbody></table></div>
+<h3>2.6b 自我觉醒类·重新定义型｜房琪《我们毕业了》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《我是演说家》第三季（北京卫视，2016-09-23 播出），房琪当时是南京传媒学院（原中国传媒大学南广学院）广播电视编导专业 2016 届毕业生</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1vs411Y7DB" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1vs411Y7DB</a> （B站【我们毕业了】房琪 2016-09-23，08:20）；备用 <a href="https://www.bilibili.com/video/BV1aE411C7zN" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1aE411C7zN</a> （08:15，7.6万播放）、<a href="https://www.bilibili.com/video/BV1uW411T7mE" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1uW411T7mE</a> （正片 08:07）</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-自我觉醒类-房琪《我们毕业了》.md</code></td></tr><tr><td><strong>构造结构</strong></td><td><strong>补假条 → 忆群像 → 压金句 → 三连问 → 重定义 → 我兑现 → 升一代 → 口号收</strong>。补一张「请假条」（返校时间永不）宣告身份转变 → 忠告四连幽默破冰 → 毕业群像四个画面（课本贱卖／联谊／全班男生女生／散伙饭，约占 25%）→「还未配妥剑，出门已是江湖」压情绪 → 十字路口三连问（家乡／大城市、恋人／天各一方、梦想／父母）→ 第一堂课「成功」旧定义翻新（赚钱出名 → 敢于选择想要的生活）→ 我「北漂」行动兑现 → 升成「90 后另一种人」→「捍卫梦想直到现实缴械投降」口号收</td></tr><tr><td><strong>关键顺序</strong></td><td>先「舍不得」再「怎么选」（先铺满情绪再抛选择）；先立旧定义再翻新（先让全场点头「成功＝赚钱出名」）；先「我」后「我们」（先讲自己北漂再升成一代人）</td></tr><tr><td><strong>可学优点</strong></td><td>①用一件「道具／仪式」开场定身份（补假条）②先群像后个人③把抽象词重新定义当发动机④二选一连问逼代入⑤个人升维成一代人。句子层：道具句式「返校时间永不」、群像金句「教室依然坐满人只是不再是我们」、压情绪金句「还未配妥剑出门已是江湖」、翻转金句「人生最遗憾的不是失败而是我本可以」、升维金句「不是另一代人而是另一种人」</td></tr><tr><td><strong>不可照抄</strong></td><td>「应届毕业生」专属视角，素人只能迁移「人生某次告别＋转身」的临界点；「垮掉的一代 90 后」「北漂」是 2016 语境照搬显旧；约 8 分钟，5 分钟稿要砍忠告段和部分群像；毕业季是重灾区，只学眼泪不学「重新定义」就成最普通的毕业稿</td></tr><tr><td><strong>一句话特点</strong></td><td>抓住「毕业」这个临界点，把「成功」从「赚钱出名」重写成「敢于选择想要的生活」，再用「北漂」行动当场兑现</td></tr></tbody></table></div>
+<hr>
+<h3>2.7 社会现象类·一句质问型｜董仲蠡《教育的意义》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《我是演说家》第三季（导师乐嘉战队，全国四强，2016）。五源比对一致，<strong>具体期次待确认</strong></td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1A741157mb" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1A741157mb</a> （B站 11:10，10.1万播放，已验可播）；备用 <a href="https://www.bilibili.com/video/BV1Yb4y1H7RV" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1Yb4y1H7RV</a> （3:37 剪辑版）</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-社会现象类-董仲蠡《教育的意义》.md</code></td></tr><tr><td>构造结构</td><td><strong>立身份 → 一个质问 → 认输再反手 → 外部压力升级 → 三层给答案 → 落回五分钟</strong>。15万学员/考研第一/「小董老师」（资格）→ 讲林语堂许渊冲王佐良手舞足蹈，女生当场质问「这有啥用？能提分吗」（发动机）→「她说得对，没用，不能提分」→「但刚才那一刻，我不是在教你考试，我是在做教育」→ 深蓝胜卡斯帕罗夫、阿尔法狗胜李世石、家长「教育还有啥用」→ 三层答案：鸟飞/戈壁段子（感受力）→ 哲学三问（认知自己）→ 以色列德国日本与中国尊师重道（民族认知自己）→ 「我会多讲五分钟的林语堂」</td></tr><tr><td>关键顺序</td><td>先立身份再曝困惑（不立身份，困惑没人信；不曝困惑，身份变炫耀）；<strong>先认输再反手</strong>（不认输的反驳是狡辩）；先升到民族再落回五分钟（只升不落是空谈，只落不升是抱怨）</td></tr><tr><td>可学优点</td><td>①先有资格再有困惑②对手是个弱者且就在现场，所以选择「认输」③认输是最高级的技术④三层递进但只有一条线（认知自己）⑤<strong>宏大命题落回一个可执行的小承诺</strong>。句子层：段子当意象（鸟飞/戈壁）、三处排比分工不同、「三长一短选一短」自嘲卸架子、反问重复一遍变全场疑问、压轴用现成名言不自造口号</td></tr><tr><td>不可照抄</td><td>15万学员/全国四强是身份背书，<strong>不能编</strong>；教育批判有边界——批现象可以，批具体机构具体人不行，落点必须是「我怎么做」；引经据典要有底，宁可只用一处；时事数据会过期（阿尔法狗是 2016 年）</td></tr><tr><td>5 分钟压缩</td><td>保①立身份+②质问（60秒，<strong>质问这段要补足细节：谁问的、在哪儿、原话、我当时什么反应</strong>）+ ③认输反手（30秒）+ ④⑤只留一层答案（150秒，段子式意象最好）+ ⑥小承诺（50秒）。<strong>②不能砍，砍了就成议论文朗读</strong></td></tr><tr><td>挂哪个簇 / 定稿问题</td><td>⑦社会议题/公共关切（原观点补充区）｜<strong>15-1（已定稿 2026-11-13）</strong> 有没有人当面问过你一句「这有什么用」，把你正在做的事一句话贬成了没用？你当时怎么答的？<strong>15-2（已定稿 2026-11-13）</strong> 你干的这行、这件事，有没有一个时刻让你怀疑「我做这个到底有什么用」？</td></tr><tr><td>特殊提醒</td><td><strong>社会议题类的病不在议题，在位置</strong>：素人一站到旁观者位置（「现在的年轻人啊」「这个社会啊」）就空。这篇能放开议论，因为他是被质疑的那个老师——<strong>他在场、他有损失、他必须给答案</strong></td></tr></tbody></table></div>
+<hr>
+<h3>2.8 婚姻关系类·比喻框架型（幽默型）｜陈铭《女人永远是最佳辩手》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《超级演说家》第一季（2013，安徽卫视），乐嘉现场评价「最会说话的年轻人」。具体期次待确认</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1Mm4y1e7Cw" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1Mm4y1e7Cw</a> （B站 6:07 正片，9.2万播放，已验可播）；备用 <a href="https://www.bilibili.com/video/BV1jt411o75J" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1jt411o75J</a> （9:35 含导师互动）</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-婚姻关系类-陈铭《女人永远是最佳辩手》.md</code></td></tr><tr><td>构造结构</td><td><strong>立反差 → 讲道理 → 买包现场 → 连环追问排比 → 小结颁奖 → 深踏一步·评委翻转 → 再深踏一步·输赢翻转 → 一字收</strong>。世界冠军自曝「永远输给老婆」（自嘲降姿态）→ 第一层原因「男人讲道理」（论点）→ 买包现场（全文唯一完整场景，占约 45%，「个十百千」数价签）→ 老婆连环五个「对不对」升key排比（笑点最密处）→ 「掏出银行卡给她颁奖」收第一层 → 深踏一步：她不是辩手，是<strong>评委</strong>（爆笑顶点）→ 再深踏一步：输即是赢（「输掉一生的比赛，赢回一颗少女心」）→ 「那只是因为，爱」一字收</td></tr><tr><td>关键顺序</td><td>先立反差再给理论（不立反差就是油腻说教）；先演完一个现场再翻转（评委梗必须建立在买包的实感上）；<strong>先笑到顶点再深情</strong>（情绪落差才有力）；两次翻转都有明示脚手架（「我往下深踏了一步」）</td></tr><tr><td>可学优点</td><td>①自嘲开头降防御②<strong>理论+现场配对</strong>（每抛一个道理立刻跟一个场景）③对手戏全用直接引语演出来④<strong>升key排比</strong>做情绪升级（五个「对不对」从讲道理升级到爱不爱）⑤翻转不怕明说⑥<strong>幽默稿的泪点紧跟笑点最大处</strong>⑦明贬实褒⑧一字结尾</td></tr><tr><td>不可照抄</td><td>「辩论框架」是陈铭的真身份，素人只能套自己真熟的领域（厨师讲火候、老师讲课、会计讲算账）；只学贫嘴没学翻转＝段子堆完是空的；<strong>性别梗有舆论风险</strong>，安全线是明贬实褒——贬的那个点翻过来必须是夸，自嘲可以贬对方不行</td></tr><tr><td>挂哪个簇 / 定稿问题</td><td>补充区婚姻关系（13 题下）｜<strong>13-1（已定稿 2026-11-16）</strong> 有没有一个你后来「选择不争」的时刻？为什么不争了？（沉默入口，适合平静型/老夫老妻关系）<strong>13-2（已定稿 2026-11-16）</strong> 有没有把职业习惯带进亲密关系，闹过笑话或碰过壁？（框架入口，配 13-1 当主场景，做开场破冰）</td></tr><tr><td>特殊提醒</td><td>与陈铭《父亲》是<strong>同一演讲者的两种稿型</strong>——深情稿用「一个问题」当骨架，幽默稿用「一套框架」当骨架，带班对照讲最清楚。<strong>框架成立三条件</strong>：自己真熟的领域、与关系有结构性相似、结尾跳出框架说人话</td></tr></tbody></table></div>
+<hr>
+<h3>2.9 生命健康类·现身说法型｜周西《滚蛋吧，肿瘤君》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>北京卫视《我是演说家》第三季（2016-07-08 开播，2016-10-14 收官）第十三期「排位争夺赛」第二集，2016-09-30 播出，鲁豫战队。周西（90 后，江苏苏州人，前互联网创业者、后转律师）。以全场最高票赢得排位赛；后因住院治疗缺赛总决赛（马丁替补进决赛，四强为许吉如、熊浩、董仲蠡、马丁）。人民日报、共青团中央转发；鲁豫乐嘉泪洒现场，谏言团团长王刚高呼「滚蛋吧，肿瘤君」</td></tr><tr><td>视频</td><td><a href="http://mp.weixin.qq.com/s?__biz=MzI1MTQ3NDg1NA==&amp;mid=2247494038&amp;idx=1&amp;sn=e8e52a9a881babe15362581ca08871dd&amp;chksm=e86af6f9b65d85b8af53e5e31a6dc278302a4ec09a9129018081cfd03b0825f7d22e7f5fcac6#rd" target="_blank" rel="noopener">公众号「北京卫视我是演说家」篇</a>（来源标注腾讯视频，含视频+全文）。备用：<a href="https://www.toutiao.com/article/6339942907877851393/" target="_blank" rel="noopener">今日头条</a>、<a href="https://www.hxnews.com/news/yl/zyjm/201610/11/1082242.shtml" target="_blank" rel="noopener">海峡网</a>。腾讯视频官方单集直链待补充；B 站被同名电影淹没、独立条目未确认</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-生命健康类-周西《滚蛋吧，肿瘤君》.md</code></td></tr><tr><td><strong>构造结构</strong></td><td><strong>痛经 120 → 查出包块 → 医生判「可能恶性」 → 凌晨三点「癌」字 → 回放（熬夜/腹胀/未复检） → 逝者名单 → 两个小人打架 → 不敢告诉妈 → 妈妈三幕（笑僵/肩膀颤/躲厕所哭） → 我拥有的（工作/朋友/父母/喜欢的人） → 一连串「我希望」排比 → 「没有如果只有后果和结果」 → 带着一个球陪你们 → 「滚蛋吧肿瘤君，永远笑嘻嘻」</strong>。开场「多喝热水」幽默破冰再翻进「人生第一次 120」→ 把病写成一个具体尺寸（9.6×6.6cm）和一句医生原话 → 一个「癌」字压场 → 回放熬夜/腹胀/未复检把病归因到自己 → 逝者名单（姚贝娜/杨先文/林涛海/金波）拉近死亡 → 两个小人打架不装坚强 → 妈妈三幕泪（笑僵→肩膀颤→躲厕所哭）把病痛转成「爱你的人的痛」 → 清点「我拥有」转调 → 一连串「我希望你…」排比把恐惧翻成祝福 → 金句「没有如果只有后果和结果」压舱 → 回到「我带着一个球陪你们」自嘲收</td></tr><tr><td><strong>关键顺序</strong></td><td>先共鸣再翻进深渊（先笑后 120，才有落差）；先立「我很惨」再立「我拥有」（怕失去才有重量）；先铺「我希望你」再落「我陪你」（先利他再自证，说教翻成陪伴）</td></tr><tr><td><strong>可学优点</strong></td><td>①用「真病」当发动机（悬念是「我可能正在死」）②开场幽默破冰再翻沉重③把抽象的病写成具体尺寸+原话④借他人之痛放大自己的痛（妈妈三幕、逝者名单）⑤把恐惧翻成祝福。句子层：「脑子里只有一个字——『癌』」「我好像永远放不下我的手机，关不掉我的电脑，丢不了我的工作」「这世间，没有如果，只有后果和结果」「带着一个球，在这儿陪着你们呢」</td></tr><tr><td><strong>不可照抄</strong></td><td><strong>身份素材门槛最硬</strong>：真查出肿瘤是极端真实经历，素人绝不能编，编病是底线大忌、穿帮即翻车；健康焦虑边界：只学「我怕死」会变贩卖焦虑，可迁移的是「珍惜当下+具体提醒」；<strong>医疗信息要谨慎</strong>：演讲中「卵巢癌」是疑似诊断，后确诊为良性巧克力囊肿（子宫内膜样囊肿），绝不能把她说成「卵巢癌患者」或传播「因癌去世」误传；语境时效：姚贝娜、金波等是 2015-2016 逝者，照搬显旧；约 12 分钟，5 分钟稿砍逝者名单和大部分「我希望」排比</td></tr><tr><td><strong>一句话特点</strong></td><td>把「健康」这个最容易被说成口号的话题，用「凌晨三点一张写满『癌』字的化验单」的真实现场砸实，再靠「带着一个球陪你们」现身说法，把健康从一个道理变成一场人人都躲不掉的自我拷问</td></tr></tbody></table></div>
+<h3>2.10 社会现象类·个案撬动型｜林正疆《正义的温度》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《超级演说家》第三季（安徽卫视，2015），总决赛冠军之夜第一轮，2015-06-13 播出。林正疆（台湾律师，1995 国际大专辩论会最佳辩手），窦文涛战队。凭此进入冠亚军争夺战，第二轮《法律的极限》夺冠（冠军林正疆、亚军崔万志、季军余崇正）。金星赞「能让人思考」；窦文涛本建议他第一轮讲《法律的极限》，他坚持先讲《正义的温度》——「想把这视频送给即将出狱的少年做礼物」</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1ak4y1x7B5" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1ak4y1x7B5</a> （B站【演讲】林正疆：正义的温度，07:15，19.4万播放，已验为本场）。备用：B站 BV1pk4y1R7LN（07:19）、BV1Pc411u7sL（13:01含点评）、搜狐视频合集页 https://my.tv.sohu.com/pl/9437946/index.shtml 。腾讯视频官方单集直链待补充；抖音/快手短链未取得稳定直链，标待补充</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-社会现象类-林正疆《正义的温度》.md</code></td></tr><tr><td><strong>构造结构</strong></td><td><strong>立亲历 → 押个案 → 逼自白 → 借寓言 → 上数据 → 重定义 → 呼吁收</strong>。律师身份+母亲鞠躬「林律师拜托你了」定资格 → 九年三次犯罪（偷窃→诈骗→抢劫）态度同步升级 → 我骂他「打电动」、反问「对你妈公平吗」，逼出少年大段自白「脸上被刺了『不是好人』四个大字」 → 来信嵌套美国黄丝带寓言 → 福建省监狱局「近60%找不到工作」升成社会问题 → 正义＝宝剑（斩恶）+胸襟（纳改过）→ 「他不坏，他是我兄弟」收</td></tr><tr><td><strong>关键顺序</strong></td><td>先押个案再上议论（先陪少年走九年再谈群体）；先让当事人开口再让律师发言（自白最重，律师只反问不替说）；先给负面后果再给正面出路（数据垫在寓言与呼吁之间）</td></tr><tr><td><strong>可学优点</strong></td><td>①用一个亲历个案撬动公共议题（不空谈歧视）②当事人直接引语当发动机③嵌套寓言做情感支点（黄丝带）④数据放情感之后、呼吁之前⑤重新定义大词（正义＝宝剑+胸襟）。句子层：「我的脸上好像被刺了『不是好人』四个大字，永远都翻不了身」「正义既要像宝剑斩断罪恶，也要有胸襟接纳改过的人」「没有握把的尖刀，刺伤别人也割伤自己」「他不坏，他是我兄弟」</td></tr><tr><td><strong>不可照抄</strong></td><td>律师身份+九年个案是专业素材不能编，可迁移「身边一个被误解的人」；<strong>舆论风险最硬</strong>——为刑满释放人员说话易被误解成「同情罪犯」，林正疆做对的关键是先承认「正义要斩恶」再谈「接纳改过」；福建省监狱局数据是 2015 前数据会过期；<strong>文本误标</strong>——网上存在同题异文（医生与植物人离婚案，落点「圆满」，系另一篇被误冠此标题），引用必核是否「少年犯+黄丝带」版本；约 7 分钟，5 分钟稿砍数据段</td></tr><tr><td><strong>一句话特点</strong></td><td>用律师九年亲历的一个少年犯个案，借少年一句「脸上被刺了『不是好人』四个大字」和一个黄丝带寓言，把「正义」从法条改写成「有温度的胸襟」，落到一句「他不坏，他是我兄弟」</td></tr></tbody></table></div>
+<hr>
+<h3>2.10b 励志类·一句话复仇型｜张卫健《说话改变命运》</h3>
+<div class="tw"><table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td>出处</td><td>《我是演说家》第一季（北京卫视，2014-10-04 首播，全 19 期），<strong>2014-10-18 第三期（海选·导师分班）X 导师开题演讲</strong>，为张卫健内地荧屏首次个人演讲。2015-08 该视频被冠《我为什么剃光头？》在网上疯传，「张卫健」登微博热搜第一五六个小时（新浪娱乐、中国网财经、南方都市报均报道）</td></tr><tr><td>视频</td><td><a href="https://www.bilibili.com/video/BV1dx41187ED" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1dx41187ED</a> （B站 07:57 超清，6.6万播放，简介标「转自央视网《我是演说家第一季》（20141018）」）。备用：B站 <a href="https://www.bilibili.com/video/BV1dx411e7rt" target="_blank" rel="noopener">BV1dx411e7rt</a>（07:52，47万播放）、<a href="https://www.bilibili.com/video/BV1UZ4y1N714" target="_blank" rel="noopener">BV1UZ4y1N714</a>（07:56，标题标「第一季第3期 20141018」）；优酷转载 <a href="https://v.youku.com/v_show/id_XMTM5Mzk1NDk0NA==.html" target="_blank" rel="noopener">id_XMTM5Mzk1NDk0NA</a>（07:53）；好看视频切片 <a href="https://haokan.baidu.com/v?vid=4080961467380159234" target="_blank" rel="noopener">00:40 切片</a>。<strong>本场官方单集页全网未见可播</strong>（央视网 tv.cntv.cn 原址已 404，腾讯视频仅有第二季 19 期）；抖音/快手/视频号只找到 App 内切片，直链<strong>待补充</strong>，未编造</td></tr><tr><td>全文</td><td><code>02演讲/演讲稿/范本-励志类-张卫健《说话改变命运》.md</code></td></tr><tr><td><strong>构造结构</strong></td><td><strong>念旧词 → 换机会 → 翻车 → 被辱 → 北上 → 剃头 → 证明</strong>。美猴王长台词破冰、笑转掌声 → 「这个舞台是用说话改变命运的舞台」立命题 → TVB 十年配角、续约说「我不要钞票，我要机会」、经理眼神「白痴」抬头变「感动」（约 20%）→ 买房「四个字，如日中天」→ 一年不到收视票房唱片全垮（翻车段，先抬高才摔得疼）→ 《西游记》翻身 → 制作人一句「你的脸上没毛呢，你是不值钱的」（发动机）→「放下」「八个字：努力努力努力和努力」→ 方世玉最热的夏天、韦小宝最冷的北京 → 多年后「突然有一个晚上，我想起」那句话 → 不再粘毛、连头顶几根也剃光、三连「我要证明给你看」→ 「我能做到你们也能做到」递话筒</td></tr><tr><td><strong>关键顺序</strong></td><td>先立命题再摆故事（不立命题，三个故事成明星回忆录）；先抬高再摔下（不先给「如日中天」，那句「不值钱」不疼）；先听后用（羞辱出现两次，中间隔一整段成功，恨才发酵成行动）</td></tr><tr><td><strong>可学优点</strong></td><td>①一句话当钉子和回响，全篇三次落在「说话」上 ②把羞辱写成具体身体部位（越具体越好回）③用「眼神变字」一个喜剧动作演完谈判胜负 ④答案先藏后出（剃头压到倒数第三段）⑤登顶前必先有一段翻车。句子层：「你的脸上没毛呢，你是不值钱的」（钉子原话）、「以前——你是一个腕儿，现在——不是，将来——不知道」、「我要证明给你看…我就要证明给你看…我就要证明给全世界的人看」（三连逐级放大对象）</td></tr><tr><td><strong>不可照抄</strong></td><td>TVB 十年龙套／谈续约／收视纪录／被制作人当面贬低是演艺圈二十年的位置，绝不编；<strong>「证明给你看」语气要收</strong>——体制内、家长会场合原样搬会成记仇，安全做法改成「向那件事证明」、不点人名；后半段成绩清单照搬成简历汇报；<strong>语境时效最硬</strong>：港剧黄金年代、粘毛演孙悟空、韦小宝台词，今天听众大半没看过，照念全场只会安静；<strong>易混两篇</strong>——第二季 2015-12-13《叔中鲜》（三十而立／还房贷／青春的载体是心）与本篇不是一篇，引用必核「脸上没毛」版本；约 8 分钟，5 分钟稿砍《西游记》前的铺垫、两个夏天的年份细节、韦小宝台词整段</td></tr><tr><td><strong>一句话特点</strong></td><td>用一位制作人一句「你的脸上没毛呢，你是不值钱的」，把一段明星生涯压成一句话的账：16 岁用说话换来机会，30 多岁被一句话钉进谷底，最后把回应写成一辈子剃光的头</td></tr></tbody></table></div>
+<hr><h2>三、六类稿型的骨架（横向对比，带班直接套）</h2>
+<div class="tw"><table><thead><tr><th>稿型</th><th>名篇</th><th>给稿子什么</th><th>主问题</th><th>最后一步</th></tr></thead><tbody><tr><td>励志（讲自己）</td><td>《寒门贵子》</td><td>一个<strong>对手</strong></td><td>谁给你判了「不行」</td><td>落到「我成了什么」</td></tr><tr><td>亲情（讲家人）</td><td>《父亲》/《做一个怎样的子女》</td><td>一个<strong>任务</strong>（懂他）／一句<strong>泄露衰老的话</strong>（陪他）</td><td>你第一次懂了他什么／哪句话让你发现他老了</td><td>落到「我懂了他什么」／落到「我从今天开始做什么」</td></tr><tr><td>育儿（讲孩子，实为讲自己）</td><td>《幸福为什么那么难》</td><td>一个<strong>影子</strong></td><td>你身上有谁的影子</td><td>落到「我认出了什么、改了什么」</td></tr><tr><td>奉献（讲他人）</td><td>《万世师表》</td><td>一个<strong>被污染的词 + 活成答案的人</strong></td><td>谁把那个词重新撑了起来</td><td>落到「我要延续他什么」</td></tr><tr><td>自我觉醒（讲做自己）</td><td>《不作不会活》</td><td>一个<strong>格子</strong></td><td>你从哪一步跨出了那个格子</td><td>落到「这一步我付了什么」</td></tr><tr><td>社会议题（讲公共的事）</td><td>《教育的意义》</td><td>一句<strong>当面的质问</strong></td><td>谁当面问你「这有什么用」，你答不上来</td><td>落到「我多做的那一点是什么」</td></tr><tr><td>婚姻关系（讲两个人）</td><td>《女人永远是最佳辩手》</td><td>一套<strong>借来的框架</strong>（辩论/做饭/算账）</td><td>你在关系里永远赢不了的那场较量</td><td>落到「我把这个输看成了什么」</td></tr></tbody></table></div>
+<p><strong>共性</strong>：六类稿最后一步都回到「我」。没有这一步，稿子停在故事上，起不来。</p>
+<p><strong>更底一层的共性</strong>：六类稿都靠一个<strong>外部参照物</strong>立住——对手、任务、别人家的孩子、被污染的词、格子、质问。<strong>没有参照物，「我」就立不住</strong>：讲自己变成自夸，讲做自己变成喊口号，讲社会议题变成评论员文章。所以带班第一问不是「你想讲什么」，而是「你要讲的这个东西，是跟什么比出来的」。</p>
+<p><strong>三个最实用的提醒</strong>：</p>
+<ul><li>学员说「我要讲我孩子」→ 别让他讲育儿心得，先问「你身上有谁的影子」（讲孩子必散，讲遗传才立得住）</li><li>学员说「我要讲做自己」→ 别让他喊「我要做自己」，先让他把格子画出来（哪几条线、谁画的），再讲他从哪一步跨出去的</li><li>学员说「我要讲教育/医疗/养老/年轻人这些社会问题」→ <strong>先掐掉评论员腔</strong>：问他「这事里头你是哪一个，有没有人当面问过你一句『这有啥用』」，最后逼出「你现在具体多做的那一点是什么」</li></ul>
+<hr>
+<h2>四、缺口提示（下一步补什么）</h2>
+<div class="tw"><table><thead><tr><th>缺口</th><th>说明</th></tr></thead><tbody><tr><td>赖佩霞本篇独立视频页</td><td>《我是演说家》第3季第10期那一场全网已无可播页（腾讯原链接空壳、B站/好看无）。已换 TEDxTaipei 2012 母版（BV1Xb411v7zq，19:31，可播）</td></tr><tr><td>《不作不会活》具体期次</td><td>已确认属《超级演说家》第二季，<strong>具体第几期待确认</strong>（不影响使用）</td></tr><tr><td>《教育的意义》具体期次</td><td>已确认属《我是演说家》第三季、乐嘉战队、全国四强，<strong>具体第几期待确认</strong>（不影响使用）</td></tr><tr><td>《我们毕业了》具体期次</td><td>已确认属《我是演说家》第三季、2016-09-23 播出，<strong>具体第几期待确认</strong>（不影响使用）</td></tr><tr><td>崔万志《不抱怨，靠自己》优酷官方直链</td><td>B站主链已验可播（BV1cG4y157DX），优酷安徽卫视官方版直链<strong>待补充</strong>（不影响使用）</td></tr><tr><td>周西《滚蛋吧，肿瘤君》腾讯官方单集直链</td><td>主链取公众号（来源标注腾讯视频，可点开），腾讯视频 v.qq.com 官方单集直链<strong>待补充</strong>；B 站检索被同名电影《滚蛋吧！肿瘤君》淹没、独立条目未确认（不影响使用）</td></tr><tr><td>林正疆《正义的温度》腾讯官方单集直链</td><td>B站主链已验可播（BV1ak4y1x7B5，07:15），腾讯视频 v.qq.com 官方单集直链<strong>待补充</strong>；抖音/快手短链未取得稳定可点开直链（不影响使用）</td></tr><tr><td>张卫健《说话改变命运》官方单集页 + 抖音快手直链</td><td>本场为《我是演说家》第一季 2014-10-18 第三期开场演讲，<strong>官方单集页全网未见可播</strong>（央视网 tv.cntv.cn 原址已 404，腾讯视频仅有第二季 19 期）；B站主链（BV1dx41187ED）可播且简介标「转自央视网 20141018」，但<strong>尚未逐帧核验是否含全部段落</strong>。抖音/快手/视频号只找到切片，未取得稳定可点开直链（不影响使用）</td></tr></tbody></table></div>
+<blockquote>①亲情、②励志、③职业奉献、④育儿觉醒、⑤自我觉醒<strong>五簇现在全部有范本</strong>，覆盖前五高频簇（合计约 87%）；<strong>社会现象类、婚姻关系类也已补上首篇</strong>；<strong>2026-11-17 第一大簇（亲情，25%）补入第二篇王帆《做一个怎样的子女》，成为首个双范本簇</strong>；其反推四题已于 2026-11-19 全定（3-4~3-7）。<strong>2026-11-19 ④育儿觉醒簇反推题定稿 B、D（9-1 / 9-2）——至此九篇范本的全部反推题已定稿，题库闭环</strong>。教学链「簇→定稿问题→范本」随时可带班调用。<br><strong>2026-11-20 目的调整（主人定）</strong>：库的主要目的从「反推问题、补题库」转为<strong>「持续搜集各类演讲名篇」</strong>——不再要求新方向，只要是比赛验证过的名篇就收，可加进原有方向里；新入库篇目<strong>只做全文 + 类型拆解 + 可学优点，不再反推触发问题、不出候选题</strong>。第 10 篇起按此执行。首篇：许吉如《国强则少年强》（奉献爱国类第三篇）。<strong>2026-11-24 第 11 篇：房琪《我们毕业了》（自我觉醒类第二篇）</strong>。<strong>2026-11-25 第 12 篇：崔万志《不抱怨，靠自己》（励志类第二篇，命运抗争型，与刘媛媛《寒门贵子》的判决反驳型凑成励志类两支类一对）</strong>。<strong>2026-11-27 第 13 篇：周西《滚蛋吧，肿瘤君》（生命健康类首篇，现身说法型，库里第一个「用疾病/生死当素材」的支类）</strong>。<strong>2026-11-28 第 14 篇：林正疆《正义的温度》（社会现象类第二篇，个案撬动型，与董仲蠡《教育的意义》的一句质问型凑成社会现象类两支类一对）</strong>。<strong>2026-11-29 第 15 篇：张卫健《说话改变命运》（励志类第三篇，一句话复仇型，与刘媛媛的判决反驳型、崔万志的命运抗争型凑成励志类三支类：对手分别是抽象的舆论、无名的命运、具体一个人的一句话）</strong>。</blockquote></section><section id="f1"><h1>范本-励志类-刘媛媛《寒门贵子》</h1>
+<blockquote>类型：<strong>励志类（判决反驳型）</strong>｜场合：《超级演说家》冠军争夺战｜时间：2014年7月11日<br><strong>视频</strong>：<a href="https://www.bilibili.com/video/BV14x411R7UK" target="_blank" rel="noopener">https://www.bilibili.com/video/BV14x411R7UK</a> （B站【超级演说家】高清·总冠军演讲，21:51）<br>备用：<a href="https://video.rednet.cn/html/2015/0225/14715.html" target="_blank" rel="noopener">https://video.rednet.cn/html/2015/0225/14715.html</a> （红网视频页，附全文）<br>原文来源：红网视频页附稿 + newdu 收录版，两版比对一致（转写稿个别错字未改，见文末备注）<br>登记位置：《教学方法-素人故事触发问题清单（大作业实证版）》② 低谷逆袭/坚持 簇</blockquote>
+<h2>一、类型定位</h2>
+<p><strong>判决反驳型</strong>：外面先给出一个"你不行"的判定（这里是"寒门再难出贵子"），全篇的任务就是用自己这个人的存在，把这个判定推翻。</p>
+<p>这类稿在比赛场上特别吃香，因为它一开场就自带对手。没有对手的励志稿，只能靠喊；有了判决，每一句都在还击。</p>
+<h2>二、全文（转写稿）</h2>
+<p>在这段演讲开始之前，我先问大家一个问题：你们当中有谁觉得自己是家境普通，甚至出身贫寒，将来想要出人头地只能靠自己？（几乎全举手）你们当中又有谁觉得自己是有钱人家的小孩，起码奋斗的时候可以从父母那儿得到一点助力？（无人举手）</p>
+<p>前些日子有一个在银行工作了十年的资深的HR（人力资源管理师），他在网络上发了一篇帖子叫做《寒门再难出贵子》，意思是说在当下我们这个社会里面，寒门的小孩他想要出人头地想要成功，比我们父辈的那一代更难了。这个帖子引起了特别广泛的讨论，你们觉得这句话有道理吗？</p>
+<p>先拿我自己说，我们家就是出身寒门的，我们家都不算寒门，我们家都没有门。现在想想，我都不知道我爸跟我妈那么普通的一对农村夫妇，他们是怎么把三个孩子——我跟我两个哥哥——从农村供出来上大学、上研究生。</p>
+<p>我一直都觉得自己特别幸运，我爸跟我妈都没怎么读过书，我妈连小学一年级都没上过，她居然觉得读书很重要，她吃再多的苦也要让我们三个孩子上大学。</p>
+<p>我一直也不会拿自己跟那些比如说家庭富裕的小孩做比较，说我们之间有什么不同，或者有什么不平等，但是我们必须要承认这个世界是有一些不平等的。他们有很多优越的条件我们都没有，他们有很多的捷径我们也没有，但是我们不能抱怨。</p>
+<p>每一个人的人生都不尽相同的，有些人出生就含着金钥匙，有些人出生连爸妈都没有——人生跟人生是没有可比性的，我们的人生是怎么样完全决定于自己的感受。你一辈子都在感受抱怨，那你的一生就是抱怨的一生；你一辈子都在感受感动，那你的一生就是感动的一生；你一辈子都立志于改变这个社会，那你的一生就是斗士的一生。</p>
+<p>英国有一部纪录片叫做《人生七年》，片中访问了十二个来自不同阶层的七岁的小孩，每七年再回去重新访问这些小孩，到了影片的最后就发现：富人的孩子还是富人，穷人的孩子还是穷人。但是里面有一个叫尼克的贫穷的小孩，他到最后通过自己的奋斗变成了一名大学教授，可见命运的手掌里面是有漏网之鱼的。而且现实生活中寒门子弟逆袭的例子更是数不胜数。</p>
+<p>所以当我们遭遇到失败的时候，我们不能把所有的原因都归结到出身上去，更不能去抱怨自己的父母为什么不如别人的父母。因为家境不好，它并没有斩断一个人他成功的所有的可能。</p>
+<p>当我在人生中遇到很大困难的时候，我就会在北京的大街上走一走，看着人来人往，那时候我就想："刘媛媛，你在这个城市里面真的是依无所依，你有的只是你自己，你什么都没有，你现在能做的就是单枪匹马在这个社会上杀出一条路来。"</p>
+<p>这段演讲到现在已经是最后一次了，其实我刚刚在问的时候就发现了：我们大部分人都不是出身豪门的，我们都要靠自己！所以你要相信：命运给你一个比别人低的起点，是想告诉你，让你用你的一生去奋斗出一个绝地反击的故事。这个故事关于独立、关于梦想、关于勇气、关于坚忍，它不是一个水到渠成的童话，没有一点点人间疾苦。这个故事是有志者事竟成，破釜沉舟，百二秦关终属楚；这个故事是苦心人天不负，卧薪尝胆，三千越甲可吞吴！</p>
+<h2>三、类型总结：这篇稿为什么能赢</h2>
+<h3>3.1 构造结构：五板块骨架</h3>
+<p>一句口诀记住：<strong>立靶 → 自证 → 堵退路 → 找同类 → 压成词</strong>。</p>
+<div class="tw"><table><thead><tr><th>板块</th><th>稿中对应</th><th>干的活</th><th>篇幅</th></tr></thead><tbody><tr><td>① 立靶</td><td>两道举手题 → "寒门再难出贵子"帖子 → "你们觉得有道理吗"</td><td>把演讲变成一场辩论，对手明确</td><td>约 20%</td></tr><tr><td>② 自证</td><td>"我们家都没有门" → 父母供出三个大学生 → 妈妈那句</td><td>我就是第一个反例（自嘲开路 + 一句高光）</td><td>约 25%</td></tr><tr><td>③ 堵退路</td><td>承认世界不平等 → "但我们不能抱怨" → 三种人生排比</td><td>不给"出身决定论"留退路，把励志从鸡汤变成选择</td><td>约 20%</td></tr><tr><td>④ 找同类</td><td>纪录片《人生七年》里的尼克</td><td>证明不是运气，是规律（第三方证据）</td><td>约 15%</td></tr><tr><td>⑤ 压成词</td><td>北京大街的自我喊话 → 绝地反击的故事 → 四个"关于" + 两句古联</td><td>给听众一句能带走、能复述的话</td><td>约 20%</td></tr></tbody></table></div>
+<p><strong>结构上的关键顺序</strong>（顺序一颠倒，稿子就垮）：</p>
+<ol><li><strong>先竖靶子，再自证</strong>——没有靶子，自证就是自夸。</li><li><strong>先认现实，再谈态度</strong>——不承认不平等，"不能抱怨"就是站着说话不腰疼。</li><li><strong>先铺事实，再上压强</strong>——情绪要留到最后一段用。</li></ol>
+<h3>3.2 可以学的优点（结构 4 条 + 句子 3 条）</h3>
+<p><strong>结构层（素人可以直接学）</strong></p>
+<ol><li><strong>给稿子找一个具体的对手</strong>——不是一个抽象的"困难"，而是一篇帖子、一句话、一个说法。有对手才有对抗性。 <strong>素人常犯的错</strong>：全篇没有对手，从头到尾自述，听着像工作汇报。</li><li><strong>开场先让全场站队</strong>——两道举手题，一秒钟把"演讲者 vs 听众"变成"我们 vs 那个判决"。互动不是暖场，是拉同盟。 <strong>素人常犯的错</strong>：开场自我介绍 + 感谢，把最贵的一分钟用在客套上。</li><li><strong>自我材料极简，不铺垫</strong>——她的个人故事其实只有一句话："我爸妈那么普通，怎么供出三个大学生。" 没有对话、没有场景、没有长情节。<strong>这篇稿赢在结构和压强，不在细节</strong>。 <strong>素人常犯的错</strong>：讲五分钟背景才进自己，评委已经走神。</li><li><strong>压强集中：前面平铺，最后上强度</strong>——唯一有画面感的地方（北京大街独白）恰好在收束之前。外部证据（《人生七年》尼克）也归这一层，它负责让"我不是特例"站得住。 <strong>素人常犯的错</strong>：开头就哭，结尾反而没劲，情绪提前透支。</li></ol>
+<p><strong>句子层（学手法，别抄内容）</strong></p>
+<ol><li><strong>自嘲开路</strong>——"我们家都没有门"。一句自嘲，把"诉苦"变成"讲述"，听众才愿意听下去。</li><li><strong>高光句说完就走</strong>——妈妈那句不强调、不解释、不煽情，反而最重。 <strong>素人常犯的错</strong>：高光句后面再补三句解释，一解释就散了。</li><li><strong>结尾压成可复述的词</strong>——"独立、梦想、勇气、坚忍"四个词 + 两句古联。比赛稿结尾必须能让评委和听众一句话带走。 <strong>注意：这一条只讲了记忆功能，真正把全场气势推起来的是排比——单独见 3.3。</strong></li></ol>
+<blockquote><strong>一句话总评</strong>：这篇稿最值钱的一招，是把"励志"从"我很努力"改成了"我在反驳一个判决"。励志稿的通病是自夸，她用一个外部判决，把自夸变成了还击。所以素人写励志稿，最好的开局不是"我很苦"，而是"有人说我不行"。</blockquote>
+<h3>3.3 结尾排比：气势是怎么造出来的（本篇最关键的学习点）</h3>
+<h4>3.3.1 这篇里有三处排比，位置和分工不同</h4>
+<p><strong>① 中部三连（做人生态度的排序）</strong></p>
+<blockquote>你一辈子都在感受抱怨，那你的一生就是抱怨的一生；你一辈子都在感受感动，那你的一生就是感动的一生；你一辈子都立志于改变这个社会，那你的一生就是斗士的一生。</blockquote>
+<p><strong>② 收尾四连（把全篇压成四个词）</strong></p>
+<blockquote>这个故事关于独立、关于梦想、关于勇气、关于坚忍。</blockquote>
+<p><strong>③ 收尾对偶（借古典加重）</strong></p>
+<blockquote>这个故事是有志者事竟成，破釜沉舟，百二秦关终属楚；这个故事是苦心人天不负，卧薪尝胆，三千越甲可吞吴！</blockquote>
+<p>前置的是"选择"，后置的两组叠在一起收尾——<strong>排比不是装饰，是把听众往前推的装置</strong>。</p>
+<h4>3.3.2 六个技术要点（可以直接教给学员）</h4>
+<ol><li><strong>排比先做"价值排序"，再抒情</strong>——三连里的抱怨／感动／斗士不是并列，是递进：第三个自动成了"正确答案"。她不是用排比堆情绪，是<strong>用排比逼听众做一次选择</strong>，这是它燃起来的真正原因。</li><li><strong>句式严格统一，字数接近</strong>——三句都是"你一辈子都 X，那你的一生就是 X 的一生"，一个字不齐，念出来就断气。素人最爱说"意思对就行"，结果台上自己绊自己。</li><li><strong>三到四组最稳</strong>——两组不够势，五组以上听众开始等你结束。她全文正好三处：三连、四连、对偶。</li><li><strong>最后一句必须最重</strong>——"斗士的一生"重过前两个，"坚忍"是四个词里最沉的。<strong>排比的收尾词决定整组的重量</strong>，收尾词一软，前面全白推。</li><li><strong>一口气推上去，中间不留换气口</strong>——势是累积出来的。设计时标清楚：逐句加快、音量上抬，最后一句突然放慢加重。</li><li><strong>排比后面必须落一句能带走的话</strong>——她的排比后面还有"绝地反击的故事"这个定名。<strong>排比负责推，定名负责留</strong>，缺一个都不成。</li></ol>
+<h4>3.3.3 素人写排比最容易犯的三个错</h4>
+<div class="tw"><table><thead><tr><th>错法</th><th>表现</th><th>改法</th></tr></thead><tbody><tr><td>堆形容词</td><td>"那么的勇敢、那么的坚强、那么的无所畏惧"</td><td>排比里必须有事实或判断，不能只有形容词</td></tr><tr><td>句式长短不一</td><td>第一句 8 字，第二句 20 字</td><td>字数控制在 ±3 字内，念一遍就听出来了</td></tr><tr><td>位置太早</td><td>开场就排比</td><td>排比放最后 1/4，前面用了后面就平了</td></tr></tbody></table></div>
+<h4>3.3.4 怎么练（带班可用的三步）</h4>
+<ol><li><strong>套句式</strong>：拿学员稿里情绪最强的那一句，让他复制三遍、只换内容。先学句式，再学内容。</li><li><strong>数字数</strong>：三句字数拉平到 ±3 字内。</li><li><strong>站起来念</strong>：录音，听哪里断气——断气的地方就是句式不齐的地方。</li></ol>
+<h3>3.4 不能照抄的部分（风险提示）</h3>
+<ul><li><strong>它吃的是"寒门"这个天然社会议题</strong>。身份自带争议和共情，素人如果没有类似"被判决"的处境，硬套"我起点低"就容易显得矫情。</li><li><strong>全篇几乎没有对话和场景</strong>，靠结构压强赢。学员若有强素材（有画面、有对话），别学它的"极简"，会把好素材写干。</li><li>结尾两句古联（破釜沉舟／卧薪尝胆）是"借来的分量"，用得太多会像背诵，一次足够。</li></ul>
+<h2>四、逆向反推：当初是什么问题，催出了这篇稿？</h2>
+<h3>4.1 反推逻辑</h3>
+<p>一篇比赛稿的内核，往往不是"我经历过什么"，而是<strong>"我在跟什么较劲"</strong>。</p>
+<p>所以反推出来的问题，不该问经历，该问对抗。这篇稿的三个要件是：<strong>一个外在判决 + 我的不服 + 到今天还没停</strong>。问题只要能把这三样逼出来，稿子的骨架就自动成立。</p>
+<h3>4.2 四个候选问题（✅主人已定 A，2026-10-27，入清单 6-1）</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>问题</th><th>能逼出什么</th><th>风险</th></tr></thead><tbody><tr><td>A（首推）</td><td><strong>有没有一句话、一个说法，是别人拿来给你判"不行"的，你到今天还在跟它较劲？</strong></td><td>判决 + 不服 + 未停，三个要件齐</td><td>需要学员承认自己"还在较劲"，有的人不肯</td></tr><tr><td>B</td><td><strong>你身上有没有一个标签，你花了半辈子想撕掉它？</strong></td><td>标签型素材（出身／学历／婚姻／身材），产出率高</td><td>情绪更私密，公开讲有风险</td></tr><tr><td>C</td><td><strong>如果让你站到当年看不起你的那个人面前，你会说什么？</strong></td><td>最狠，直接出对抗</td><td>很多人说不出"那个人"，容易卡在第一句</td></tr><tr><td>D（兜底）</td><td><strong>你家里有没有一个人，自己没得到过什么，却拼命让你得到？</strong></td><td>亲情线，最容易开口</td><td>方向会从励志拐到亲情</td></tr></tbody></table></div>
+<h3>4.3 反推发现（对带班最有用的一条）</h3>
+<p>同一篇稿里，藏着<strong>两条不同的触发路径</strong>：</p>
+<ul><li><strong>路径 A（定方向）</strong>：那句"寒门再难出贵子" → 逼出"判决反驳"主线，稿子走励志。</li><li><strong>路径 B（挖高光）</strong>：那句"我妈连小学一年级都没上过，却觉得读书重要" → 全篇最动人的地方，其实来自亲情细节，不是来自对抗。</li></ul>
+<p><strong>结论：主问题定方向，细节追问才挖到宝石。</strong> 挖故事时，用 A 类问题把主线立起来，然后必须再追一句"你爸妈当时是什么样的人、做过什么具体的事"——高光句几乎都藏在父母的具体动作里，不在宏大叙述里。</p>
+<hr>
+<p>备注：转写稿中"出人投死"应为"出人头地"、"他想要"应为"她想要"等，系网络流传版本转写误差，保留原样未改。</p></section><section id="f2"><h1>范本-亲情类-陈铭《父亲》</h1>
+<blockquote>类型：<strong>亲情类（问题骨架型 / 职业奉献支类）</strong>｜场合：《超级演说家》第三季｜讲者：陈铭<br><strong>视频</strong>：<a href="https://www.bilibili.com/video/BV1ot411t7gM" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1ot411t7gM</a> （B站：陈铭演讲《父亲》·超级演说家，13:57）<br>原文来源：微信公众号转录版 + 组卷网课堂记录稿（含现场反应标注）+ 优档网版，三版比对<br>登记位置：《教学方法-素人故事触发问题清单（大作业实证版）》① 沉默的亲情 簇<br>说明：本稿主体是父亲的故事（警察），情感落点是父子，按挖故事视角归①亲情簇，同时标注职业奉献支类。</blockquote>
+<h2>一、类型定位</h2>
+<p><strong>问题骨架型</strong>：全篇不是"我爸有多伟大"，而是"我在回答一个问题"——什么问题才算合格的父亲。</p>
+<p>开头把问题抛出来，中间用父亲的故事当答案，结尾给出结论。这条线索让一篇讲别人的故事，始终是"我的"演讲。</p>
+<h2>二、全文（转写稿）</h2>
+<p>大家好，我是你们的朋友陈铭，今天我演讲的题目是《父亲》。</p>
+<p>既然要说父亲，当然得从女儿说起。女儿推出产房的第一瞬间，当我看到她的时候，不是惊喜是惊恐。我当时就问护士"是不是拿错了，为什么长得这么丑。"护士看了我一眼说"女儿都是随爸爸的呀。"我就释然了很多，然后还是没有欢喜，心里充满的是很仓惶的感觉。</p>
+<p>为什么会仓惶呢？我一直在问自己，我到底做好了一个做父亲的准备吗？什么样的一个父亲是一个合格的父亲呢。这个问题我完全没有头绪，所以我就带着这个问题回去问我的父亲。</p>
+<p>在我的整个童年印象当中，我都非常非常少的跟我父亲说话，因为我根本都见不到他。他是一名警察，四十多年的老警察，在隐蔽战线工作。这就意味着他不仅很少回家，而且在他不回家的时候，他在哪儿、他在干什么，我和我的母亲都不可能知道，也决不能去问。</p>
+<p>我父亲出生在湖北省黄陂的一个小村庄，书读的不多，架打的不少，五岁开始习武练拳，身体倍棒。1971年那年他十八岁，他第一次穿上了警服，成为了一名光荣的人民警察。1978年的时候，中央第一公安民警干校在沈阳重新开始招生，我的父亲非常荣幸地成为了中央警校1978级的学员。大屏幕上这张是我父亲刚入学时的照片，帅的呀。但是做警察这件事情颜值是没有用的，要看本事。</p>
+<p>警校毕业不多久，他遇到了人生中第一次大挑战。1981年元月2号，湖北省铁山区一座军火库失窃了，被偷盗的军火：手枪、冲锋枪、半自动步枪一共十六支，子弹五千八百多发，手榴弹六十多枚。这是建国以来在被偷盗军火数量上难以企及的一次军火失窃案，震惊全国。</p>
+<p>我父亲当时在外地办案被迅速地宣布召回。他当时已经有两个多月没有回过家了，他这一次连家门都没有过一步，直接到了一线进行拉网式的搜索。他先是在一个水库边找到了有手榴弹试爆的痕迹，然后在水库边的一张大便纸的背面找到了残存的指纹和笔迹，一步一步地在压缩着搜索的区间。当然铁山区是崇山峻岭，搜索难度非常大。</p>
+<p>那一天他和两名干警开着一辆吉普车一户一户地排查摸底。山中有一座老房子，平时并没有经常有人去住，但那一天我父亲在外面一看，窗户里人影重重，他觉得有点奇怪。他跟另外两个同事说："这样，你们在门口稍微帮我把一下，我进去探探什么情况。"</p>
+<p>推门进去，屋中间一张大圆桌，七个壮汉唰地一下全部都站了起来，所有人都看着他。我父亲进门第一件事情是看地上的脚印，地上的鞋印跟当时失窃的军火库的鞋印高度吻合。他就大大咧咧地笑，一边笑一边往里走，"大家聊什么呢"。所有的人都看向这七个人当中的一个，是这个团伙的头目。这位头目也没有停，慢慢地向桌子的左后方挪动，后面有一张床，他慢慢地把手伸向枕头的方向。</p>
+<p>我的父亲一秒钟都没有停顿，一个箭步钻到他的身后，右手先一步把手枪从枕头下面抽出来，左手手臂锁喉，右手手枪抵头，然后对着所有人都说："不要动，全部都不要动，把枪放下。"</p>
+<p>剩下的六个人掏枪的掏枪，解衣服的解衣服，一圈一圈的手榴弹，情况万分危急。怎么办？出乎所有人的意料，我父亲把左手松了下来。他不仅把左手松了下来，他还把右手老大的那一柄手枪递给了老大的手上；他不仅把那把手枪递给了老大，他还掏出了自己枪套里的那一把64式手枪放到了桌上，跟着自己的警官证一起推了过去。</p>
+<p>我父亲从我小的时候就跟我说，战士的生命就是枪，任何时候枪不离手。但是在那一个瞬间，他把他的生命推了过去。</p>
+<p>其他人的枪都放了下来，老大也回头看他："你什么意思？"我父亲还是笑："你知道就这个屋子我们已经盯了多久了？就现在外边里三层外三层，军方警方已经全部围死了，里面只要枪一响，外面立马开火，一个人都活不下来，肯定的。我今天敢进来，就根本没想出去。我来是跟你聊聊天的。你是老大吧，你知道你今天偷的枪支弹药的数量，被法院抓了怎么判都是死刑。我来是因为我这儿有条活路。如果今天你放下枪跟我走，我今天敢进来，我就敢用我的命保你这条命不判死刑。你信我，把枪放下跟我出去，活路；你不信我，开枪，一起死。你选。"</p>
+<p>我父亲后来说，这是他人生中最漫长的两分钟。两分钟之后，老大放下了手中的枪，伸出了双手，让我父亲拷上。出门上吉普车的后座，把老大铐在吉普车后座的栏杆上，我父亲才扭过头小声跟随行的两名警员说："赶紧通知军方过来。"十多分钟之后，大批的作战部队赶到，真真正正地把这个房子里三层外三层围了起来。一个接一个所有的罪犯一一地被铐了出来。三名警员一枪未开，滴血未流，所有嫌疑人抓捕归案，所有的军火完璧归赵。震惊全国的铁山1·2特大枪支弹药失窃案至此彻底告破。</p>
+<p>在法庭判决的时候，我的父亲出庭作证，据理力争认为主犯有重大立功情节，最后法庭的判决主犯死刑缓期两年执行。因为主犯在监狱当中表现良好，减刑至二十年。庭审结束后，这位主犯、这位老大的老父亲，八十多岁头发花白，涕泪横流地登门致谢，感激对他儿子的救命之恩。</p>
+<p>我讲的特别像一个小说或者像一段故事，这是历史，这是我手中的这一枚军功章背后的历史。</p>
+<p>从这一枚军功章之后，我的父亲正式进入到国家隐蔽战线工作，这也注定了刚才这个故事成为了他生涯中为数不多的、我可以在这里跟各位分享的故事。在之后的岁月里，卧底、潜伏、枪林弹雨，我都已经无从知晓了。我作为儿子我能看到的，只有他身上的枪痕弹眼，无数次与死神擦肩而过的痕迹，还有你问他的时候他的沉默和微笑。</p>
+<p>我父亲最喜欢的一首歌是刘欢老师的《少年壮志不言愁》，那是电视剧《便衣警察》的主题曲：几度风雨几度春秋，风霜雪雨博激流，历尽苦难痴心不改，少年壮志不言愁，金色盾牌热血铸就，危难之处显身手，为了母亲的微笑，为了大地的丰收，峥嵘岁月何惧风流。</p>
+<p>我父亲是中央警校1978级学员的班长，他们同学之间经常会打电话联系聊天，聊着聊着又有一位同学牺牲了，聊着聊着又有一位同学牺牲了。他们牺牲在哪里不知道，他们为什么事情牺牲不知道，还没有过保密期。各位，我们目力所及的、习以为常的平静和安宁的背后，到底由多少鲜血和生命铸就？每当我想到这些连声响都没有的逝去、连丰碑都没有的牺牲，我只能从我自己内心最深处向他们致以最崇高的敬意。</p>
+<p>屏幕上还有一张照片，是我父亲的一张登记照。从我初中毕业开始，我就把他放在我的钱包里，一直到我博士毕业没离开过。父亲之于我早已不再是偶像的地位，已经有一点类似于信仰的味道。他的那张照片，很多时候我碰到我就觉得安心和踏实。我看到他的样子，我就仿佛看到了忠诚，看到了智慧，看到了勇气，看到了奉献。每当我彷徨无依的时候，我就会问自己：如果是我爸爸，他会怎么做？当我睁开眼睛，我就可以看到方向，我就可以感受到从心底深处那股无尽的力量。</p>
+<p>父母是孩子永恒的生命范本。到底该怎么做一个合格的父亲，也许我已经找到了答案：你想让孩子成为一个什么样的人，你就先做一个那样的人给他看。</p>
+<p>芷诺，我的女儿，虽然你现在还听不明白你父亲的这篇演讲，但我希望等你到了我这个年纪的时候，提到你的父亲，你也可以有好故事可以说，你也可以自豪地微笑，你也可以由衷地骄傲。</p>
+<p>献给天下所有的父亲。</p>
+<h2>三、类型总结</h2>
+<h3>3.1 构造结构：七板块骨架</h3>
+<p>一句话口诀：<strong>问一句 → 追一个人 → 讲一件事 → 落一件物 → 答一句话</strong>。</p>
+<div class="tw"><table><thead><tr><th>板块</th><th>稿中对应</th><th>干的活</th><th>篇幅</th></tr></thead><tbody><tr><td>① 破冰 + 抛问</td><td>女儿出产房"怎么这么丑" → "什么才算合格的父亲"</td><td>用笑开场，用问题立骨架</td><td>10%</td></tr><tr><td>② 立线索</td><td>"我带着这个问题回去问我的父亲"</td><td>把全篇变成一次找答案</td><td>5%</td></tr><tr><td>③ 亮身份</td><td>四十多年老警察、隐蔽战线、见不到人</td><td>制造悬念：他到底在干什么</td><td>10%</td></tr><tr><td>④ 主体故事</td><td>铁山 1·2 军火案（16 支枪、5800 发子弹）</td><td>用一个完整故事证明他是谁</td><td>40%</td></tr><tr><td>⑤ 揭底</td><td>军功章、枪痕弹眼、"你问他时他的沉默和微笑"</td><td>从"传奇"落回"沉默的父亲"</td><td>10%</td></tr><tr><td>⑥ 物件落情</td><td>钱包里的登记照，从初中到博士</td><td>不说爱，用一件物品说</td><td>10%</td></tr><tr><td>⑦ 回答 + 闭环</td><td>"你想让孩子成为什么样的人，你先做那样的人" → 对女儿芷诺说</td><td>回答问题，回到开头</td><td>15%</td></tr></tbody></table></div>
+<p><strong>三条关键顺序</strong>：</p>
+<ol><li><strong>先破冰，再压重</strong>——开头不搞笑，后面的沉重观众接不住。</li><li><strong>先讲故事，再亮身份</strong>——先给事实，再给意义；反过来就变成炫耀。</li><li><strong>先传奇，再沉默</strong>——全篇最动人的不是枪战，是"你问他时他的沉默和微笑"。传奇负责撑住场面，沉默负责打动人。</li></ol>
+<h3>3.2 可以学的优点（结构 3 条 + 句子 4 条）</h3>
+<p><strong>结构层（素人可以直接学）</strong></p>
+<ol><li><strong>用一个问题当骨架</strong>——"什么才算合格的父亲"，开头抛、中间用故事答、结尾给结论。全篇有了任务，不再是想到哪讲到哪。 <strong>素人常犯的错</strong>：没有任务，写成一串回忆，听众不知道这篇要干什么。</li><li><strong>只讲一个完整故事，其他全略</strong>——四成篇幅给一个案子，童年、警校、战友牺牲都只用一两句话带过。 <strong>素人常犯的错</strong>：一件事没讲透就换下一件，四五件事都讲成梗概。</li><li><strong>结尾回答开头的问题，并回到开头的人</strong>——答案给女儿，闭环。 <strong>素人常犯的错</strong>：结尾突然升华到"天下父母"，前面提过的人和事一个都不回。</li></ol>
+<p><strong>句子层（学手法，别抄内容）</strong></p>
+<ol><li><strong>幽默破冰</strong>——"为什么长得这么丑"，一句自嘲让全场放松，后面才沉得下去。</li><li><strong>关键动作三层递进</strong>——"他不仅把左手松了下来，他还把枪递给老大；他不仅把枪递过去，他还把自己的枪和警官证推了过去。"一个动作拆三层，把"把命推过去"放大到极限。</li><li><strong>把时间拉长</strong>——"这是他人生中最漫长的两分钟"。一句话制造悬念，比"当时很危险"强十倍。</li><li><strong>用物件代替抒情</strong>——不说"我很爱我爸"，说"他的登记照在我钱包里，从初中放到博士毕业"。物件比形容词可信。</li></ol>
+<h3>3.3 不能照抄的部分（风险提示）</h3>
+<ul><li><strong>军功章、军火案、"隐蔽战线"都是不可复制的身份素材</strong>。素人没有，硬套会假。</li><li>可迁移的是<strong>"物件承载"</strong>这个手法：父亲的一把工具、一本账、一辆自行车、一件穿旧的工装，都能替代军功章。</li><li>本篇时长明显偏长（约 8-10 分钟），训练营毕业演讲一般 5 分钟，<strong>主体故事要压缩到原来的一半</strong>，只留"进门—推枪—两分钟"三段。</li></ul>
+<h2>四、逆向反推：当初是什么问题，催出了这篇稿？</h2>
+<h3>4.1 反推逻辑</h3>
+<p>这篇稿的内核不是"我爸很了不起"，而是<strong>"我想知道我该怎么做人、怎么当爸，而答案在我爸身上"</strong>。</p>
+<p>所以触发它的问题不该问"你爸是干什么的"，该问"你在什么时候，突然需要你爸的答案"。</p>
+<h3>4.2 四个候选问题（✅主人已定 2026-10-28 补题替代 A-D，入清单 3-2 / 3-3）</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>问题</th><th>能逼出什么</th><th>风险</th></tr></thead><tbody><tr><td>A</td><td><strong>你第一次觉得自己"成了他"，是什么时候？</strong></td><td>门槛最低，人人有答案；直接指向"传承"</td><td>太短，可能只答一句就没了，需要追问</td></tr><tr><td>B（首推）</td><td><strong>你有没有问过父母一个问题，他们没回答，你后来自己找到了答案？</strong></td><td>最贴本篇结构（问父亲→沉默→自己找答案），中国式父母的典型</td><td>需要学员真有"没答"的记忆</td></tr><tr><td>C</td><td><strong>你身上有没有一个习惯或毛病，你妈说是随你爸的，你以前不认，现在认了？</strong></td><td>反向切入，带幽默，容易开口</td><td>容易写成轻松段子，落点浅</td></tr><tr><td>D</td><td><strong>有没有一件你爸（妈）用过的东西，你一直留着？</strong></td><td>物件入口，画面感强</td><td>偏物品题，需要再追一层才出方向</td></tr></tbody></table></div>
+<h3>4.3 反推发现（第二篇的增量）</h3>
+<p>第一篇（《寒门贵子》）解决的是<strong>"给稿子一个对手"</strong>；这一篇解决的是<strong>"给稿子一个任务"</strong>。</p>
+<p>两种都是把"自述"变成"有目的的表达"，但适用场景不同：</p>
+<ul><li><strong>有对手</strong>（有人说你不行）→ 适合励志类，稿子有火气</li><li><strong>有任务</strong>（我要回答一个问题）→ 适合亲情类，稿子有落点，不容易写成流水账</li></ul>
+<p><strong>亲情稿最大的病是"堆回忆"</strong>——一件接一件，件件都感人，合起来没方向。用"一个问题"当骨架，能治这个病：凡是不能回答问题的事，全部删掉。</p>
+<hr>
+<p>备注：转写稿中"1978 年文化大革命刚刚结束"一句与史实有出入（"文革"1976 年结束），系原讲稿口误或转录误差，引用时需注意，不宜原样搬用。</p></section><section id="f3"><h1>范本-育儿觉醒类-赖佩霞《幸福为什么那么难》</h1>
+<blockquote><strong>视频链接</strong>：<a href="https://www.bilibili.com/video/BV1Xb411v7zq" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1Xb411v7zq</a> （B站·赖佩霞 TEDxTaipei 2012《找一条回家的路》，19:31，已验证可播）<br>备用视频：<a href="https://www.bilibili.com/video/BV1VK4y1f7HH" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1VK4y1f7HH</a> （赖佩霞《幸福秘诀——通往幸福唯一的路》，18:25，另一场，内容相近）<br>说明：<strong>《我是演说家》第三季第10期那一场，目前全网没有独立可播页面</strong>（腾讯视频原链接已成空壳、B站与好看视频均无）。上表 TEDx 版是这套内容的<strong>完整母版</strong>——「警察与小偷」「当母亲充满哀伤你敢快乐吗」「我骂你是因为我爱你→深呼吸」三段全在里面，《我是演说家》版是它的浓缩。带班时看母版更适合拆结构。<br>原文来源：微信公众号三版（爸妈壹选 / 我是演说家转录 / 边走边爱）+ 搜狐悦思教育版 + 百度知道完整版，五源比对。搜狐版多一段开场自我介绍，百度知道版多「前夫/榜样」「替伤害你的人说对不起」两段，均已并入并标注。<br>出处：《我是演说家》第三季（2016年，北京卫视），第10期主题赛「导师」。</blockquote>
+<hr>
+<h2>一、原文（整合转写稿）</h2>
+<blockquote>【注】开场自我介绍段来自搜狐版，其余主体以公众号转录版为准；「前夫/好榜样」「替伤害过你的人说对不起」两段来自百度知道版，位置按语义插入。</blockquote>
+<p>我是赖佩霞，很多人听着我的歌声长大，其实我也写作，也演舞台剧，我深爱我的先生，我的家庭，我很享受现在的甜蜜和婚姻带给我的幸福。很多人羡慕我，但他们不知道我从小在单亲家庭中长大，母亲对我的婚姻影响很大。曾经我以为不会再相信爱情，但透过学习心理咨询，我认识了自己，也拯救了自己。</p>
+<p>今天我来到演说家的舞台上，就是想要以亲身的经历，来告诉大家，幸福为什么那么难。</p>
+<p>我来问问各位：如果一个家庭都是警察，出了一个小偷，谁是叛徒？如果一个家庭都是小偷，出了一个警察，谁是叛徒？</p>
+<p>我在这里不谈对错，我要谈的是我们家庭所对我们造成的影响。</p>
+<p>在我这25年的心理咨询师的生涯当中，我听到最常浮出台面的问题，就是原生家庭所带给我们的影响，特别是，我们要谈到的是原生家庭的价值观。</p>
+<p>当你的母亲充满哀伤，你敢快乐吗？虽然很多的人告诉我说，「我要幸福，Yes，老师，我要幸福！」但是请你真的好好地想一想，如果你的母亲，一辈子都活在哀伤痛苦当中，你敢快乐吗？我的答案是，很难。因为这时候的快乐，形同一种背叛。我们根本没有办法忍受这样的罪恶感。所以我们宁愿赔进了自己的幸福，也不敢快乐，也不敢背叛他们。</p>
+<p>我的母亲性格刚烈，她常常告诉我，而且她认为说，只要是对的事情，我们就要好好地去争取。因为我真的很爱我的妈妈，所以我把妈妈所说的话，都听进来了。妈妈说，不可以讲别人的背后话——没错吧，有话就要当面说，没错吧。所以当我在第一段婚姻里面，当我看到我公公婆婆做事的方式，我非常不能认同的时候，我就延续了我母亲的教导——我当面说。结果很惨，真的很惨。我本来所认知的、我所以为的我的正直，反而引起了家庭的轩然大波。我不懂，我真的不懂，我还认为说，他们应该要以我为荣才对啊。</p>
+<p>在妈妈的教导当中，还有一件事情，是很多父母亲都说过的。「我骂你是因为我爱你！」「我骂你是因为我爱你！你听懂没有！不要还嘴！」这个孩子，看着自己的妈妈，满口说爱，但是却面目狰狞。孩子要说服自己，原来那个就是爱。</p>
+<p>这孩子会不会长大？他爱不爱爸妈？怎么爱？他就用当年爸爸妈妈爱他的方式来爱他们——「我跟你讲过了！叫你多穿点衣服！医生怎么告诉你的！你怎么都听不懂吗？」我相信你这个时候一定不会说，「呵呵，你看我的孩子好爱我，骂我骂得那么凶。」我相信你一定会很难过。但是我必须要说，你的孩子真的很爱你，因为他把你的话真的听进去了，他虽然没有一字一句地把那个词句说出来，但是他的行为完全表现出来了。</p>
+<p>如果我们不希望我们的子女用这样子的方式对待我们，我们可能不能够再用这样的方式来教我们的孩子。我们要不要诚实一点——我骂你不是因为我爱你，（来，我们深呼吸）我骂你，是因为我情绪管理不好。</p>
+<p>我的母亲是单亲妈妈，我非常地爱她，我也延续了她爱我的方式去爱人。但是，当我自己在我的亲密关系里面，撞得头破血流的时候，我才深深体会到——原来，指责不是爱，而是婚姻的杀手。</p>
+<p>我的前夫跟我都是来自于单亲家庭。当初我们碰面、在一起的时候，多么渴望对婚姻有多大的向往，那个时候我们彼此有好多的梦想，但是少了一个好的榜样，幸福谈何容易。</p>
+<p>父母亲对我们来说，那个不可切割的关系，影响之大，比我们所想象的还要深。我在婚姻的争执中了解了自己，我也了解了别人的痛苦。所以今天站在这个舞台上，我想要做一件事，就是替那些曾经伤害过你的人说一句话：对不起，我真的不是故意的。当我自己的内心充满了冲突、充满了纠结的时候，我真的不知道要用什么样的方式来爱你、来疼你、来保护你，我真的很抱歉。</p>
+<p>幸福难不难？难。但是，那是过去，跟现在不一样。现在我们有很多不同的管道，可以学习，可以了解，到底是什么东西这么深深地影响我们。只要我们可以带着觉知，放下那个对立，我们就可以看到幸福，看到亲密关系，就会越来越好。</p>
+<p>我知道各位都绝顶聪明，我相信，你将会带着你的觉知，去开启你那一扇扇的幸福之门。跟我一样——即便你曾经有个辛苦的童年，即便你离过婚，但是今天，幸福一样会坐在我的肩膀上。</p>
+<p>最后，我还要提醒一句：只要我们愿意改变，幸福可以不难。别再以爱为名，行着伤害之实。爱他，首先要学会心平气和，别让你的爱，成为孩子的困扰。</p>
+<hr>
+<h2>二、类型总结：育儿觉醒类·「代际循环型」</h2>
+<p>这篇的核心不是「我怎么教育孩子」，而是<strong>「我怎么发现自己在重复我妈」</strong>。</p>
+<p>素人写育儿稿最大的病是写成「育儿心得」——我如何陪伴、如何放手、如何不吼孩子，听着像经验分享，没有故事。这篇走的是另一条路：<strong>先承认自己身上有一代人的影子，再讲自己怎么把这个影子认出来</strong>。</p>
+<p><strong>一句话总评</strong>：它把「育儿」从「我怎么教孩子」改成了「我身上有一代人留下的东西，我看见了它」。看见，才有得改。</p>
+<hr>
+<h2>三、构造结构</h2>
+<p><strong>立命题 → 定框架 → 亮机制 → 两个案例 → 转折（深呼吸）→ 代价 → 和解 → 给出口</strong></p>
+<ol><li><strong>立命题</strong>（8%）：不教你怎么幸福，而是解释「幸福为什么难」——反常识的题目自带钩子</li><li><strong>定框架</strong>（10%）：两道题（全家警察出小偷/全家小偷出警察，谁是叛徒？）——当场把「对错之争」换成「影响之问」，全篇从此不谈对错</li><li><strong>亮机制</strong>（10%）：25年咨询经验，最常浮出台面的是「原生家庭的价值观」</li><li><strong>第一记重锤</strong>（12%）：「当你的母亲充满哀伤，你敢快乐吗？」——快乐形同背叛。一句话把「不敢幸福」讲穿</li><li><strong>案例一：好意在错处</strong>（15%）：母亲教「有话当面说」→ 我在第一段婚姻里照做 → 很惨。<strong>好意在错误的地方，就是伤害</strong></li><li><strong>案例二：爱在伤人</strong>（22%）：全篇最强段。「我骂你是因为我爱你」→ 孩子说服自己「那就是爱」→ 长大后用同样的话爱父母 →「叫你多穿点衣服！」→ 你不会觉得孩子爱你，你会难过</li><li><strong>转折：深呼吸</strong>（10%）：「我骂你不是因为我爱你——（深呼吸）——我骂你是因为我情绪管理不好。」全篇的解药，全场最安静的一刻</li><li><strong>代价</strong>（10%）：母亲是单亲妈妈，我延续她爱我的方式 → 亲密关系撞得头破血流 →「指责不是爱，而是婚姻的杀手」</li><li><strong>和解</strong>（8%）：替伤害过你的人说一句「对不起，我真的不是故意的」</li><li><strong>给出口</strong>（5%）：幸福难，但那是过去；带着觉知，放下对立；即便你有辛苦的童年、离过婚，幸福一样会坐在我肩膀上</li></ol>
+<p><strong>三条关键顺序，一颠倒就垮</strong>：</p>
+<ul><li><strong>先问「谁是叛徒」再谈影响</strong>——先让听众站进「家庭」这个框架，再谈原生家庭，否则一开口就是理论</li><li><strong>先讲「我复制了我妈」再讲「我改了」</strong>——不承认复制，谈改变就是空的；她先把自己摆在「我也伤害过人」的位置上</li><li><strong>先亮伤口再给解药</strong>——「当面说很惨」「婚姻失败」在前，「深呼吸那句话」在后。顺序反了，就成说教</li></ul>
+<hr>
+<h2>四、可学的优点</h2>
+<h3>结构层（5条）</h3>
+<ol><li><strong>标题即反常识</strong>——「幸福为什么那么难」，不是「如何幸福」。素人常犯：题目就叫《我的育儿心得》，一听就没戏</li><li><strong>用一道选择题定框架</strong>——警察/小偷那道题，一句话把「对错」换成「影响」。<strong>框架定对了，后面每句话都在框架里</strong></li><li><strong>一句反问顶一段论述</strong>——「当你的母亲充满哀伤，你敢快乐吗？」比讲十分钟原生家庭理论有力</li><li><strong>两个案例分工不同</strong>——一个讲「好意在错处」（当面说），一个讲「爱在伤人」（骂你是因为爱你）。不重复，层层加码</li><li><strong>结尾不列方法，只给「觉知」</strong>——她没说「三步沟通法」，只说「带着觉知」。素人常犯：结尾列清单，把演讲讲成课程</li></ol>
+<h3>句子层（5条）</h3>
+<ol><li><strong>「满口说爱，但是却面目狰狞」</strong>——六个字对六个字，画面和矛盾同时到位</li><li><strong>「快乐形同一种背叛」</strong>——把「不敢幸福」的机制说穿了</li><li><strong>「孩子要说服自己，原来那个就是爱」</strong>——全篇最狠的一句，写的是孩子的心理动作，不是大人的道理</li><li><strong>「我骂你，是因为我情绪管理不好」</strong>——把归因从「爱」改成「情绪」，一句话拆掉整个传统话术</li><li><strong>「即便你曾经有个辛苦的童年，即便你离过婚，但是今天，幸福一样会坐在我的肩膀上」</strong>——自曝加给希望，比空喊「你也能幸福」可信</li></ol>
+<hr>
+<h2>五、不能照抄的部分（风险提示）</h2>
+<ol><li><strong>心理咨询师身份</strong>——25年从业、原生家庭这类术语，素人没有。但<strong>「我发现我在重复我妈」这个发现，人人可有</strong>，这才是可迁移的核</li><li><strong>她的伤口（单亲、离婚）</strong>——素人不要为了效果编伤口，也别硬揭。有就讲，没有就换别的影子</li><li><strong>最大的风险：滑向控诉父母</strong>——这类稿写不好就是台上声讨亲妈。她做对的关键一步是<strong>替伤害者说「对不起，我真的不是故意的」</strong>，把恨转成理解。素人写这类稿，这一步不能省</li><li><strong>5分钟版压缩</strong>——原稿约8分钟；5分钟版只留「两道题 + 母亲哀伤那一问 + 我骂你是因为我爱你 + 深呼吸 + 结尾给出口」，案例一（当面说）可整段删</li></ol>
+<hr>
+<h2>六、备注（转写差异，未擅改）</h2>
+<ul><li>开场自我介绍段（「我是赖佩霞，很多人听着我的歌声长大……」）仅搜狐版有，公众号版直接从「今天我来到演说家的舞台」开始，视频可能含此段，待核对。</li><li>「不可切割的忠实」应为「不可切割的关系」（百度知道版转写音误），已按语义校正，原词见括号说明。</li><li>「我骂你是因为我爱你」一段，各版措辞略有差异（「不要还嘴」/「你听懂没有」），以公众号版为准。</li></ul>
+<hr>
+<h2>七、反推：当初是什么问题催出了这篇稿（✅主人已定 B、D，2026-11-19）</h2>
+<h3>7.1 反推三问</h3>
+<ol><li><strong>内核的"不服"是什么</strong>：不服"我骂你是因为我爱你"这句话——它把伤害包装成爱，孩子还得说服自己"原来那个就是爱"。全篇就是把这句话拆开、重新归因。</li><li><strong>哪些是判决哪些是事实</strong>：判决＝"我骂你是爱你""有话就该当面说""母亲哀伤你就不该快乐"；事实＝照做之后婚姻翻车、孩子学会用同样的话爱人。全篇的力来自判决被事实撞翻。</li><li><strong>只问一个问题能催出这篇稿</strong>：有没有一句话，你一直以为是爱，后来才发现那是伤害？</li></ol>
+<h3>7.2 四个候选（✅已定 B、D，入清单 9-1 / 9-2）</h3>
+<ul><li>A（备选·骨架参照）你有没有在自己身上，发现过一个你妈的影子——你明明最讨厌她那样，可你还是那样做了？</li><li><strong>B（定稿，入清单 9-1｜"传下去"）你对孩子说过的哪句话，是你小时候最不想听的？</strong></li><li>C（备选）你小时候最怕的那个人，后来你变成了他/她吗？</li><li><strong>D（定稿，入清单 9-2｜"接过来"）有没有一句话，你一直以为是爱，后来才发现那是伤害？</strong></li></ul>
+<h3>7.3 B、D 为什么是代际循环的两端</h3>
+<ul><li><strong>D 问"我听进去的那一句"</strong>：先被当成爱收下，多年后才认出是伤害——自带认知翻转，正是范本内核"孩子要说服自己，原来那个就是爱"</li><li><strong>B 问"我说出口的那一句"</strong>：我明明最讨厌、怎么还是说了——自带现场和自我撞见，正是范本"我复制了我妈"的那一刻</li><li><strong>提问顺序 9-2 → 9-1</strong>：接过来，再传下去，正好走完一圈。主人弃首推 A（影子）选 B、D，与《女人永远是最佳辩手》那次同模式——<strong>"影子"是抽象判断，两句原话是具体现场</strong>，素人一答就出场景；A 保留作④簇骨架参照物</li></ul>
+<h3>7.4 风险</h3>
+<ul><li>两题都最容易滑向<strong>控诉父母</strong>，必须留一步"理解"（她当年为什么会那样说）——范本做对的关键一步是"替伤害者说：对不起，我真的不是故意的"</li><li>有学员到 D 会疼，允许跳过</li><li>B 自带愧疚，落点要拉回"我现在怎么做"，别停在"我怎么也成了这样的人"</li></ul></section><section id="f4"><h1>范本-爱国类-魏畅《我心中的中国》</h1>
+<blockquote><strong>视频链接</strong>：<a href="https://haokan.baidu.com/v?pd=wisenatural&amp;vid=2526890673931284" target="_blank" rel="noopener">https://haokan.baidu.com/v?pd=wisenatural&amp;vid=2526890673931284</a> （百度好看视频，主人手工提供，2026-11-04）<br>类型标注：<strong>爱国类型（奉献爱国类·海外亲历支类）</strong><br>出处：《我是演说家》第四季（2017-10-21 起，北京卫视），节目内题目《大国青年》<br>来源：主人提供转写稿（2026-10-22）。演讲者魏畅，海外留学+联合国实习+哥伦比亚大学背景。<br>备注：原文为语音转写，保留原样，明显转写错误未校正（如"S贝EL/siabel"为人名、"领奖台"疑为"讲台"、"利己达人"疑为"成人达己"）。用途：带班范本，展示爱国类怎么写不空。</blockquote>
+<h2>一、原稿（转写原文）</h2>
+<p>首先呢，我想给大家出一道简答题，聊一聊你心中的中国。可能很多人会跟我一样，首先先愣一下，然后说中国是一个960多万平方公里，有着13亿人的大国。中国是古代四大文明中唯一一个文明延续至今的古国，更是一个在过去年发展中飞速成长的一个世界强国。但是对于我而言，中国更是带来了各种各样的情绪。</p>
+<p>最开始的时候，中国给我带来的情绪是一种激动。那个时候我刚刚到国外读高中，老师和同学们经常会问我一些很无厘头的问题。他问我，哎，魏畅，你们中国有手机吗？你们那儿有星巴克吗？你们那儿是不是全部都是自行车啊？有一次老师上课的时候甚至给我说到中国。虽然GDP那么漂亮，但是是不是只有北京上海才是大城市，其他地方都是农村啊？我当时很愤怒，我说老师不是这个样子的。我拿出了我山城重庆家乡的照片，我说同学们请看，这是我的家乡重庆，它不是北京，不是上海，但是如你们所见，它已经发展得非常好了。中国也有非常多的三四线城市，现在在现代化的建设上也走得越来越好，北京上海更加是出乎了你们的意料。</p>
+<p>接着我的情感慢慢变成了一种自豪。我大四的时候刚刚进入联合国实习第一天，我非常的紧张，那个时候有一个特别好的埃塞俄比亚的同事，他对我非常地照顾，她总是手把手地带我做了工作的所有的事情，我觉得他怎么可以对我这么亲切。这么好，我说S贝EL啊，你对我也太好了吧，你像我的亲姐姐一样，她说因为你是中国人。她接着又给我讲了他的故事。最开始他刚考上意大利的大学，他和家人只能通过书信交流，因此他经常会因为对家人的思念感到惆怅，他甚至想着要放弃学位回到家乡。</p>
+<p>但是这个情况在第二年得到了改变，随着中国和埃塞俄比亚的合作，埃塞俄比亚的通讯设施越来越好，手机用户也从50万变到了2000万，siabel的家里面也有了第一部手机，通过那部手机她可以和家人进行沟通。她说如果没有那部手机，或许她已经回家了，更别谈他之后追梦联合国。我一直都知道中国发展得很好，但是没有想到我们已经可以达到如此的利己达人的这样一个状态。</p>
+<p>还有一次是让我记忆深刻的，就是在去年联合国大会的会议厅上，很多领导人走来的时候会显得些许的有一些冷清，因为大家还不认识他们。但是当我们中国的领导人走进领奖台的时候，很多工作人员和我一样发自内心地拍起了掌。当我们的国家领导人站在讲台上的那一刻，我看见很多其他国家的领导人小跑到他们的座位上坐下来，因为他们生怕漏听掉了一句。每年在春节的时候，联合国的大屏上总会写着很大的祝全球人民春节快乐，联合国秘书长也会用中文来录制一个祝全球华人春节快乐，这让我感受到了只有我们中国人才有的中国文化影响力。</p>
+<p>我现在正在哥伦比亚学习国际政策。我们有一堂课叫做国际政策定量研究。我们这堂课上有20个人，老师把我们20个人分成了四个小组，让我们进行选择，选择一个国家作为定量来进行研究。15个人都选择了研究中国，搞到我们教授说我们这是一个国际教育研究课，不是一个中国教育研究课，我当时很无奈呀，只有把学习中国的这个机会给了别人。然而呢，这种无奈不只是我一个人的。在上个月的时候，哥伦比亚大学刚刚举办完了中美合作经济论坛。在这个论坛上呢，我负责接洽一些中国的企业家。在中午吃饭的时候，我和他们聊到，你们觉得这次论坛做得怎么样啊，他们说。别提了，这次论坛本来我们是来听一听国外的一些思想，学习学习他们的理念的，但是他们讨论的全部都是中国为什么发展得这么快，以及下一步中国又将如何影响着世界啊。然而这些我都已经听腻了。他们是听腻了，我倒是挺开心的，因为过去我们总说要向国外学习一些先进的发展经验。但是现在是他们在研究我们，正是因为有了更强的国家，我们年轻人才能够胸怀天下。</p>
+<p>我有一个朋友，他是一个中国人，牛津大学的本科，哈佛大学的硕士。在毕业的时候他有过很多选择，摩根斯坦利、美林，或者是任何一个在华尔街上的投资银行，但是此时此刻，他正在伊拉克的巴格达，在战火最纷飞的地方，他每天早上6点钟起床，和联合国的维和部队们一起在那里修建医疗站。我问他，我说为什么？他跟我说，很简单啊，我只是想给那里的人也带来一份希望，给他们带过去一份安全。这不是一个个例，也不是一个传说。中非合作的最前端到一带一路的经济建设，中国走了出去，中国的企业走了出去，中国的青年人走了出去。</p>
+<p>过去我们总说为中华之崛起而读书，现在我们新一代的年轻人有了祖国作为我们的后盾，我们有了底气，有了信心，更有了能力，用行动为构建人类命运共同体注入中国智慧，贡献中国力量。</p>
+<h2>二、写稿特点拆解（带班教学用）</h2>
+<h3>1. 结构骨架：不按时间，按"情绪升级"组织</h3>
+<p>全篇用一条情绪线串：愤怒（被偏见激怒）→ 自豪（联合国经历）→ 自信/影响力（春节大屏、15人选中国）→ 责任与行动（朋友在巴格达）。 <strong>这是爱国稿最值得学的写法</strong>：爱国是抽象大词，讲大词必空；把大词换成"中国带给我什么样的情绪变化"，稿子就有了人的温度。情绪线天然是递进结构，听众跟着情绪走，不会走神。</p>
+<h3>2. 开场钩子：互动简答题</h3>
+<p>"我想给大家出一道简答题，聊一聊你心中的中国"——先让听众自己愣一下，再替他们说出标准答案（960万、13亿、四大文明），然后一个转折："但是对于我而言，中国更是带来了各种各样的情绪。"——把听众的公共答案和自己的私人答案对立起来，悬念立住。</p>
+<h3>3. 全部素材用"亲历小故事"，零宏大叙事</h3>
+<p>全篇 6 个故事全是有人物、有对话、有画面的小事：被问"你们有手机吗"、掏出重庆照片、埃塞俄比亚同事的"第一部手机"、联合国大厅的掌声、教授抱怨"这不是中国教育研究课"、企业家"听腻了"。 <strong>爱国稿最大的坑是喊口号，这份范本的解法是：大主题，全靠小故事抬。</strong></p>
+<h3>4. 对比反差做张力</h3>
+<ul><li>过去：我们向国外学先进经验 → 现在：他们研究我们为什么发展快</li><li>刻板印象：中国全是自行车 → 一张重庆照片直接击破</li><li>其他领导人入场冷清 vs 中国领导人入场掌声+小跑入座</li></ul>
+<p>对比是爱国稿的天然燃料——"以前 vs 现在"的落差就是说服力。</p>
+<h3>5. 细节具象化</h3>
+<p>"手机用户从50万到2000万""每天早上6点钟起床修医疗站""20个人里15个选中国"——数字和具体动作代替形容词。</p>
+<h3>6. 语气克制，带自嘲式幽默</h3>
+<p>"我当时很无奈呀""他们是听腻了，我倒是挺开心的"——自豪不说满，用轻松化解说教感。爱国稿一旦端起来就输了。</p>
+<h3>7. 结尾升维：从"自豪"落到"青年行动"</h3>
+<p>不停在"中国真棒"，而是落到"我们年轻人有了底气、信心、能力"+朋友在巴格达的具体行动，最后改写金句收尾："过去为中华之崛起而读书 → 现在为人类命运共同体贡献中国力量"。旧金句翻新，比自创口号稳。</p>
+<h3>8. 身份背书是前提也是局限</h3>
+<p>海外留学+联合国+哥大的经历天然是稀缺素材。带班时注意：<strong>素人学员没有这种履历，不能照抄这份范本的素材，但能照抄它的写法</strong>——情绪线骨架+小故事+对比+克制语气。普通人的爱国稿同样可用"身边的变化"做素材（家乡的路、父母的工作、一次办证的经历）。</p>
+<h2>三、调用场景</h2>
+<ul><li>学员要写爱国/奉献类大作业时，先给这份范本看"情绪线怎么搭"</li><li>对应 day14 分享四大方向中的"奉献爱国类"，本稿补足了"海外亲历"支类范本</li><li>教学重点：大主题≠大叙事，情绪线+小故事是素人可迁移的写法</li></ul></section><section id="f5"><h1>范本-奉献爱国类-熊浩《万世师表》</h1>
+<blockquote><strong>视频链接</strong>：<a href="https://www.bilibili.com/video/BV11i4y1u7me" target="_blank" rel="noopener">https://www.bilibili.com/video/BV11i4y1u7me</a> （B站「熊浩-万世师表-高清」，10:46，1.2万播放）<br>备用：<a href="https://www.bilibili.com/video/BV1wi421Z7eU" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1wi421Z7eU</a> （5:56 附部分演讲稿讲解）<br>原文来源：《我是演说家》第三季第10期（主题赛「导师」，鲁豫战队），微信公众号两版 + 搜狐 + book118 四源比对一致。转写稿个别错字未改，见文末备注。</blockquote>
+<hr>
+<h2>一、原文（转写）</h2>
+<p>小时候父母带我去孔庙，跟着人群走过那个叫学海的小池塘，跨过礼学门的牌坊，进入大成殿。只见正前面站着一个合手而立的夫子，他的前面有龛台，龛台上有牌位，牌位上有一行小字。我透过人群仔细看，那上头的字是「万世师表」。</p>
+<p>我长大了，我明白，这四个字对中华民族无比隆重，它用来专门修饰那些我们这个文明的人格典范和精神导师。</p>
+<p>坦率说，当我拿到这个题目的时候，我突然想到现实。我们所占据的这个现实社会，天下熙熙皆为利来，天下攘攘皆为利往。导师这个词，多少恐怕也受人污染了吧。什么人都敢称导师，教人唱歌、教人理财、教人成功、教人创业，所有人都称导师。我不是说这样的称呼错了，我是说有一点不甘。你会不会有的时候有一点迟疑，就是，这世上除了那些教人成功的人，还会不会有一种不一样的人——他以他的生命质量重新撑起导师这两个字的隆重分量；他以他自己的生命光亮重新点亮导师这两个字的生命光华。如果有，他是谁？他是何等模样？</p>
+<p>我大学时代到安徽支教，从上海出发，火车转汽车然后步行，最终到达了大别山深处的安徽金寨的一所小学。第二天一早，我和太阳一起起身，来到学校当中推开教室的门，发现孩子的眼睛，被阳光照得无比澈亮。我们拿半截粉笔，开始在黑板上书写语文、数学、英语，下课的时候，我们这帮大孩子和山里的娃一起在红旗下嬉戏，那个声音放肆得要命，传出好远好远，引得那些村里的孩子家长都好奇地往里望。</p>
+<p>我拿到导师这个题目，进入我头脑的便是那大别山深处的朗朗书声，便是那孩子眼睛，便是求知的精神，以及在那个小小的校园当中的白墙上，一直让我难以忘怀的话。他说：教育为公，以达天下为公。我们问校长这是谁说的，校长说，我们安徽老乡陶行知。</p>
+<p>陶行知，安徽歙县人，1891年生，1946年逝。他先后在南京汇文书院、金陵大学、美国伊里诺易大学和哥伦比亚大学求学，主修教育。陶行知1917年回国，先后在南京高等师范学院和国立东南大学任教。1917年，一个成功的中国知识分子留学回国了，他那个时候并没有梦想着享受成功，而是要重新定义何谓成功，他要让自己和祖国重新建立关联。</p>
+<p>1917年，先生目之所及之中华全是面目疮痍，国家贫困到难以想象的程度，陶行知说这病根乃在教育。中国那时候有两亿文盲，有七千万儿童没有任何机会接受教育。那时候的陶行知，以他之所知，本可以转身而为人上之人；那时的陶行知，以他之所学，本可以谈笑于鸿儒之间。而他把目光死死盯住中国的最底层社会。陶行知振聋发聩地说，这个国家以农立国，人们十之八九生活在乡下，所以中国的教育就是到农村去的教育，就是到乡下去的教育，因为农村如果没有改观，国家就没有希望。</p>
+<p>他这么说，然后就这么做。陶行知脱下西装，辞掉自己大学教授的优渥待遇，推展平民教育。这是什么概念各位，陶行知在当时一个月的收入是四百个现大洋，那个时候若在北京要想买整一套四合院，不过花费他三个月的薪水。而这一切，陶行知统统不要了。他移居到南京郊外的晓庄，这是一个极为落后贫困的中国普通村落，他住到牛棚当中。他和老乡们相识，他渐渐有一个看上去不可实现的愿望，那就是为中国培养一百万农村教师。</p>
+<p>在晓庄，陶行知带领学生们自己耕作，自己劳动，自己修建校舍，他说流自己的汗，才能吃自己的饭，自己的事你得自己干。陶行知不是要培养高高在上的知识分子，而是那些在人民之中的老师。他邀请自己的朋友、学者到晓庄授课，传播新的知识和观念。渐渐地，这个在晓庄极不起眼的大学堂，从几十人发展到数百人众。陶行知行走在世俗乡里之间，行走在街头巷议之内，他要帮助那些最普通的中国人，那些年迈的爷爷奶奶，那些富人家里面的佣人，那些财主家的帮工，那些街头的打杂者，那些货场的脚力，那些拉洋包车的师傅们，都识字。</p>
+<p>他一个人在努力着，他的这个梦想的芽破土而出，我们眼见繁花就要开到树上。是的，有陶行知所在的地方，就有平民教育的希望。在武汉、在重庆、在上海、在南京，他为中国教育的崛起一直在路上，而最后先生死在路上。</p>
+<p>1946年7月25日，陶行知因积劳成疾，突发脑溢血在上海逝世，那年他55岁。12月1日，先生的灵柩回到南京，南京城里的老百姓自发为先生扶灵。他们要送这个人，送他回他的晓庄，沿路上的人们唱着哭着：你去了，我们穷孩子的保姆，我们的朋友，人民的导师。挽联在飘，上面写着行知先生千古。而旁边是宋庆龄亲笔题写的四个苍劲大字「万世师表」。</p>
+<p>先生说，我带一颗心来，不带半根草去。先生说，我就是中国一介平民，几十年的学校教育往我把西方贵族的方向渐渐拉近，而经过一番彻悟，我就像黄河决了堤，向中国平民的道路上奔涌回来了。</p>
+<p>我们回头看我们当代的社会，导师这个名词多少开始变得廉价了。教人理财，教人成功，渐渐地我们忘记人格。在今天，导师这个名词变得愈发功利了，我们更多地把师生之谊看成一种雇员与雇主的经济关系。我们称导师为老板，渐渐地我们忘记了先生。我们今天讨论陶行知，我们今天演说陶行知，我们今天缅怀陶行知，便是想凌空从先生那借来那浩然之气，让它如火，让它如光，让它重新照亮每一个为师者心中，那种知行合一的实践精神以及对祖国的赤子热爱。</p>
+<p>2014年，我进入复旦大学任教，初为人师，想必经时光之洗练，我也会成为学生们的导师。只希望到那一天，多少能够延续先生的光，把它变成隽永的亮。</p>
+<p>云山苍苍，江水泱泱，先生之风，山高水长。</p>
+<p>你会问，你会问在今天全是发财的师父，全是教人的导师，可还真有那样一种人，用他自己的生命质量，让导师这二字有不一样的分量？可还真有那样一种人，用他自己的光亮，让导师这两个字有那种灿烂的光华？你现在应该有答案了，因为就在不远处，因为就在不久前，真有这样的人。他就站在这里，他用他的一生温润过中华。他是陶行知，他是人民的导师，他的一辈子给我们讲一件事，就是，为人师者还可以活成这样一般大写的模样。</p>
+<hr>
+<h2>二、类型总结：奉献爱国类·「他人典范型」</h2>
+<p>前两篇范本（刘媛媛、陈铭）讲的都是自己或家人的故事。这篇完全不同：<strong>主角不是演讲者，是一个历史人物陶行知</strong>。这是「借他人传奇传递价值观」的类型。</p>
+<p>素人的职业奉献稿里，很大一类就是这种——讲自己的师傅、老领导、同事、行业先辈。这篇是这个支类的标杆。</p>
+<p><strong>一句话总评</strong>：它把「奉献」从「我很辛苦」改成了「有一个人，用一辈子把一个被用滥的词重新撑了起来」。讲自己容易变成诉苦，借一个他人典范，奉献就有了高度，也有了距离感（听众不会觉得你在自夸）。</p>
+<hr>
+<h2>三、构造结构</h2>
+<p><strong>立疑 → 相遇 → 传奇 → 高潮（死亡）→ 回到我 → 闭环</strong></p>
+<ol><li><strong>立疑</strong>（15%）：童年孔庙看见「万世师表」四字 → 长大发现「导师」这词被污染了（教人唱歌理财创业都称导师）→ 抛出一个问题：还有没有一种人，用生命撑起这两个字？</li><li><strong>相遇</strong>（10%）：大学支教大别山金寨，白墙上「教育为公，以达天下为公」，校长说「我们安徽老乡陶行知」——答案的入口，不是从百科抄来的，是「我」撞见的</li><li><strong>传奇</strong>（35%）：陶行知生平只讲一件事——<strong>舍与得</strong>。舍：脱下西装、辞掉教授、四百现大洋（三个月买套四合院）、住牛棚；得：为中国培养一百万农村教师。传记要写「选择」，不写「简历」</li><li><strong>高潮（死亡）</strong>（15%）：1946年死在路上 → 南京老百姓自发扶灵 → 「你去了，我们穷孩子的保姆」→ 宋庆龄题「万世师表」。奉献稿的顶点不是成就，是代价</li><li><strong>回到我</strong>（10%）：2014年进复旦任教，愿「延续先生的光」。讲别人，最后必须落到自己</li><li><strong>闭环</strong>（15%）：结尾重复开头那个问题，然后自己回答——「他的一辈子给我们讲一件事，就是，为人师者还可以活成这般大写的模样」</li></ol>
+<p><strong>三条关键顺序，一颠倒就垮</strong>：</p>
+<ul><li><strong>先立「现实不满」再找「历史答案」</strong>——若开头直接讲陶行知多伟大，听众只觉得是老生常谈；先让他对「导师」这词不满，陶行知的价值才被需要</li><li><strong>生平只写「舍」和「得」，不写履历</strong>——"毕业于X校、任教于Y校"一笔带过，重墨全在"他不要什么、他要什么"。素人写榜样最容易写成百度百科</li><li><strong>结尾从陶行知回到熊浩自己</strong>——没有这步，演讲就是历史课；有这步，才是传承</li></ul>
+<hr>
+<h2>四、可学的优点</h2>
+<h3>结构层（4条）</h3>
+<ol><li><strong>用一个「被污染的词」开场</strong>——导师。先让你对现实不满，再让你看谁配得上这词。素人常犯：开头直接歌颂「老师是蜡烛」，没人听。</li><li><strong>他人故事必须有「我」的进入点</strong>——童年孔庙、支教白墙，是「我」与陶行知的两次相遇。素人常犯：写榜样就是抄事迹，没有「我」在哪遇见他的。</li><li><strong>数据当对比用</strong>——四百现大洋 vs 三个月买套四合院；两亿文盲 vs 七千万儿童。数字不堆砌，每个数字都是反差。素人常犯：罗列数字，没有对比。</li><li><strong>高潮落在死亡上</strong>——最重的一击是「死在路上」+老百姓扶灵。奉献的顶点不是领奖，是付出到不能再付出。</li></ol>
+<h3>句子层（5条）</h3>
+<ol><li><strong>「脱下西装，辞掉自己大学教授的优渥待遇」</strong>——用具体动作写选择，不写「他放弃了优越的生活」。</li><li><strong>「以他之所知，本可以转身而为人上之人；那时的陶行知，以他之所学，本可以谈笑于鸿儒之间。而他把目光死死盯住中国的最底层社会」</strong>——「本可以……而……」是写奉献的最强句式：先说退路多好，再说他偏不选。</li><li><strong>「流自己的汗，才能吃自己的饭，自己的事你得自己干」</strong>——引原话，比转述有力量一百倍。</li><li><strong>「你去了，我们穷孩子的保姆，我们的朋友，人民的导师」</strong>——借扶灵百姓之口评价，比自己夸更可信。</li><li><strong>「他的一辈子给我们讲一件事」</strong>——一句话把一生压成一件「事」，收束全篇。</li></ol>
+<hr>
+<h2>五、不能照抄的部分（风险提示）</h2>
+<ol><li><strong>陶行知的历史素材素人用不了，但骨架可迁移</strong>——素人讲「影响我的那个人」（师傅/老师/老领导/先辈）时，完全用同一套：立疑 → 相遇 → 舍与得 → 高潮 → 回到我。</li><li><strong>这是命题演讲（题目「导师」）</strong>——素人自由选题时，路径依然成立：先找到你心里那个「被用滥/被看轻的词」，再找那个把它撑起来的人。</li><li><strong>名人素材要核实</strong>——四百现大洋、扶灵、宋庆龄题字等细节，转载稿都写，但用于教学前建议再核一次；素人写身边人更要把事实问清。</li><li><strong>容易写成「人物传记」</strong>——熊浩的解法是只讲一件事（用一生回答「导师是什么」），陶行知的其他成就全删。素人写榜样，最大的病就是求全。</li></ol>
+<hr>
+<h2>六、备注（转写稿错字，未擅改）</h2>
+<ul><li>原文「宋庆龄亲笔题写的四个苍劲大字」：有转写版作「万事师表」，应为「万世师表」（与标题一致）。</li><li>结尾古句：有转写版作「名山苍苍江水攘攘」，原典为范仲淹《严先生祠堂记》「云山苍苍，江水泱泱，先生之风，山高水长」。</li><li>「伊里诺易大学」应为「伊利诺伊大学」，转写音误，保留原样。</li></ul></section><section id="f6"><h1>范本-自我觉醒类-刘媛媛《不作不会活》</h1>
+<blockquote><strong>视频链接</strong>：<a href="https://www.bilibili.com/video/BV1sx411R7ZM" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1sx411R7ZM</a> （B站「超级演说家·超清·北大才女刘媛媛：不作不会活！」，15:15，含导师点评与投票环节，<strong>演讲本体约 4-5 分钟</strong>，已验可播）<br>原文来源：《超级演说家》第二季比赛篇目（2014）。微信公众号「超级演说家第二季冠军刘媛媛全季演讲稿」+ 新浪博客转载 + 瑞文网 + 百度知道，四源比对一致。具体期次<strong>待确认</strong>。<br>类型标注：<strong>自我觉醒类·「格子突围型」（观点型演讲）</strong>；成稿方向亦可归励志类。</blockquote>
+<hr>
+<h2>一、原文（转写）</h2>
+<p>2013年十大网络流行语之一「no zuo no die」，大家都听过吗？不作就不会死。但是我今天想要大家记住的这句话并不是「no zuo no die」，而是「no zuo no die no life」。</p>
+<p>「作」是什么？「作」就是不安现状的瞎折腾。我这个人就挺爱「作」的。我来参加《超级演说家》这个节目，已经被我哥哥骂了无数次了，他说：「你这就是没事找事瞎折腾，你又不是学表演的，你也不是学主持的，你一个学法律的去参加一个电视节目，对你的将来有什么用。」</p>
+<p>可能我就是爱「作」吧。我突然觉得每一天都重复的生活很没有意思，所以我就来了。我自作我也能自受。每次写稿子都要熬夜熬到一两点，每次站在舞台上的时候都会紧张得双拳紧握，但是我一点也不后悔，我会永远永远都记得这些时刻的。</p>
+<p>这个舞台上有人比我还能「作」，一会儿你们就会看到他，他就是我的新晋偶像林义杰。他的妈妈对他的期待就是希望他好好地念个大学，将来当医生、当老师，当什么都好，但是他选择了体育，一条风险性极大、成功率又极低的路。他喜欢跑步去冒险，他的双腿跑过北极、跑过南极、跑过全世界最大的热带沙漠撒哈拉沙漠。我心里就在感慨，这人的一生简直就是「作死」的一生啊。这个「死」还不是说你在人生的道路上摔了一个跤、失了一个绊，是真的会「死」。但是我也在感慨，我觉得他的一生是特别特别精彩的一生。如果他按照父母的意愿去考了大学，他以后也可能会成功，但是现在他的人生当中看到的都不仅仅是一个一个成功，而是一个又一个的生命的奇迹。</p>
+<p>亲爱的朋友，从小到大，我们都在听着别人的声音给自己的人生划格子。左边的这条线是要学业有成，右边的这条线是一定要有一个安稳的好工作，上面的这条线是三十岁之前要结婚，下面的这条线就是你结了婚一定得生个孩子。好像只有在这个格子里面，才是安全的，才被别人认为是幸福的。一旦你想跳出这个格子，就会有人说你「作」。</p>
+<p>可是我知道，每个人年轻的时候，心里都会有一点想去「作」的冲动。你明明应该考一个经济系、法律系、土木工程系，你说你要学表演，你要去演电影；你明明应该找一个合适的人就结婚，你还在等，你还说自己想要真正的爱情。</p>
+<p>其实大部分的年轻人都根本不知道自己想要什么。你们知道自己将来想要过什么样的生活吗？你们想想。其实我是不知道的，我根本不知道我将来想过什么样的生活，去哪个城市，做什么工作。我只是还知道自己不想要什么：不想要那种循规蹈矩、安安稳稳、平平淡淡的日子，不想要那种一眼就可以看到死的那种人生。</p>
+<p>你可能会说，人生嘛，平平淡淡才是真，瞎「作」什么呀。我每次听到一个二三十岁的年轻人说这种话的时候，我不是觉得他错，我只是觉得很可惜。这个世界那么大，那么精彩，你什么都还没看到过的时候，却甘心地呆在一个格子里面，循规蹈矩、安分守己地生活。这样的生活没有任何的风险，也不会被别人嘲笑，但是我总觉得呀，一个没有把百酒都尝遍的人，他是不大懂得清水之味的。一个一辈子都安分守己不敢「作」的人，他从来也不曾拥有一个精彩丰富的人生。</p>
+<p>毕竟，no zuo no die，就 no life！</p>
+<hr>
+<h2>二、类型总结：自我觉醒类·「格子突围型」</h2>
+<p>这是前四篇都没有的稿型：<strong>它不靠故事，靠一个意象</strong>。全篇没有一段完整的"我"的场景——没有时间、没有地点、没有对话，只有一句"我来参赛，哥哥骂我"。</p>
+<p>它靠什么立住？靠一个能画出来的东西：<strong>格子</strong>。</p>
+<p><strong>一句话总评</strong>：它把"做自己"从"我要勇敢"改成了"有人给你画了个格子，你敢不敢跨出去"。"做自己"是个虚词，讲虚词必空；"格子"是个实物，讲实物才有着力点。</p>
+<p><strong>它对 ⑤ 簇的特殊价值（也是它的缺口）</strong>：这篇稿最该有的那一段——"我跨出去的那一次具体发生了什么"——<strong>它没有</strong>。刘媛媛用林义杰（别人的故事）顶了这个位置。这不是她的失误（她当时 23 岁，能拿的素材有限），但对素人是重要提醒：</p>
+<blockquote><strong>学它的格子，填自己的故事。</strong> 观点型名篇可以学骨架，但不能连"只讲观点"一起学。</blockquote>
+<hr>
+<h2>三、构造结构</h2>
+<p><strong>造反差 → 自证 → 他证 → 揭意象 → 转向听众 → 收</strong></p>
+<ol><li><strong>造反差</strong>（10%）：先播一句全场都认的流行语 "no zuo no die"，紧接着改一个字——"是 no zuo no die <strong>no life</strong>"。用一个大家都点头的俗语当靶子，一句话就站到了对面</li><li><strong>自证</strong>（15%）：我这个人就是爱「作」→ 哥哥骂我瞎折腾 → 但我来了。她不是"我成功了所以我有资格说"，她是"我正在被骂"，姿态极低</li><li><strong>他证</strong>（20%）：林义杰——母亲期望他当医生当老师，他跑过北极、南极、撒哈拉。用"这个死是真的会死"往上压一档，把「作」从"折腾"抬到"拿命换"</li><li><strong>揭意象</strong>（20%）：<strong>格子</strong>——左边学业有成、右边安稳工作、上面三十岁前结婚、下面结了婚得生孩子。全篇的发动机就在这四句话</li><li><strong>转向听众</strong>（25%）：把格子套到听众身上（你明明该考经济系法律系土木，你说你要学表演）→ 然后<strong>自己先承认</strong>："其实大部分的年轻人都根本不知道自己想要什么……我也不知道，我只知道自己不想要什么"</li><li><strong>收</strong>（10%）："一个没有把百酒都尝遍的人，他是不大懂得清水之味" → 回到 "no zuo no die no life" 闭环</li></ol>
+<p><strong>三条关键顺序，一颠倒就垮</strong>：</p>
+<ul><li><strong>先认同、再反手</strong>——流行语必须先让全场在点头，改一个字才有力。开头直接说"你们都被世俗绑架了"，听众当场关门</li><li><strong>先他证、后揭格子</strong>——格子很抽象，得让林义杰这个具体的人先垫着，听众脑子里有画面了，才接得住"格子"这种结构性的说法</li><li><strong>先承认"我也不知道要什么"，再收</strong>——这一步是全篇的命门。省了它，整篇就变成"人生导师教你勇敢"；留着它，才变成"我跟你一样迷茫，只是我不肯将就"</li></ul>
+<hr>
+<h2>四、可学的优点</h2>
+<h3>结构层（4条）</h3>
+<ol><li><strong>把一句大家都认的话当对手，改一个词就翻盘</strong>（no zuo no die → no life）。 素人常犯：开头"今天我想跟大家聊聊做自己"——没对手、没钩子，第一分钟就在铺垫。</li><li><strong>主角是"正在被骂的人"，不是"已经成功的人"</strong>。 素人常犯：先把自己的成绩摆一轮（当过什么、得过什么）再讲坚持，听众立刻觉得"你是成功了才这么说"。</li><li><strong>把抽象概念画成一张图</strong>（格子四条线）。 素人常犯：说"世俗的眼光""别人的期待""传统观念"——听得见，看不见。<strong>这是全篇最值钱的一招，也是 ⑤ 簇最该抄的一招。</strong></li><li><strong>立场留缝</strong>："我不知道自己想要什么，我只知道我不想要什么。" 素人常犯：把自己摆成教练，句句都是"你应该"。留一条缝，可信度翻倍。</li></ol>
+<h3>句子层（5条）</h3>
+<ol><li><strong>改词造新句</strong>：流行语加两个词，成了自己的标语，好记、好传、好做标题。</li><li><strong>排比列具体名词</strong>：经济系/法律系/土木工程系、安稳的工作、三十岁结婚、结了婚生孩子——<strong>名词越具体，压迫感越真</strong>。换成"各种世俗期待"就废了。</li><li><strong>一句反问带全场自查</strong>："你们知道自己将来想要过什么样的生活吗？"</li><li><strong>口语全篇之后突然来一句文气</strong>："没有把百酒都尝遍的人，不大懂得清水之味"——反差出分量，比通篇文言或通篇白话都强。</li><li><strong>最后回到标题</strong>（no life），首尾咬住。</li></ol>
+<hr>
+<h2>五、不能照抄的部分（风险提示）</h2>
+<ol><li><strong>林义杰的素材是别人的，且是当时同场选手</strong>——节目里有现场呼应（"一会儿你们就会看到他"）。素人没有这层关系，硬借会显得空。</li><li><strong>"no zuo no die"是 2013 年的流行语</strong>——现在照搬会显旧。可迁移的是"<strong>改一句大家都认的话</strong>"这个手法，不是这个词。用法：找当下人人都在说的一句（"稳定压倒一切""女孩子别太要强"），改一个字翻过来。</li><li><strong>它是观点型，不是故事型</strong>——全篇没有一个属于"我"的完整场景。素人若只有观点没有故事，讲出来就是空喊。<strong>正确用法：借它的格子，讲自己的那一次。</strong></li><li><strong>竞赛现场与单位/学校场合不同</strong>——原稿有导师、有投票、有同场对手，语言可以更冲（"作死""瞎折腾"）。换到体制内、家长会这类场合，这几个词要收，否则显得轻浮。</li></ol>
+<hr>
+<h2>六、5 分钟毕业稿压缩方案</h2>
+<p>长稿 4-5 分钟（视频 15:15 含点评投票，演讲本体约 4-5 分钟），训练营毕业稿 5 分钟，<strong>基本可以直接用，但要换掉两段、补上最关键的一段</strong>：</p>
+<p><strong>保留（4 段）</strong></p>
+<ul><li>造反差开场（30 秒）</li><li><strong>格子四条线</strong>（90 秒）——一个字不要删，这是全篇骨架</li><li><strong>我跨出去的那一次</strong>（120 秒）——<strong>范本里没有，这是素人必须自己补的一段</strong>：哪一年、谁反对、你怎么说/怎么做的、后来付出什么代价、现在怎么看</li><li>收（30 秒）：百酒与清水那一句 + 回到自己的标语</li></ul>
+<p><strong>砍掉（2 段）</strong></p>
+<ul><li>林义杰整段（别人的故事，占 60 秒，还容易抢戏）</li><li>"大部分年轻人都不知道自己要什么"的展开（只留一句"我也不知道，我只知道我不想要什么"）</li></ul>
+<p><strong>带班提示</strong>：这篇给素人的最大用处，是<strong>它缺的那一段正是素人最富的那一段</strong>。刘媛媛 23 岁能拿的素材有限，只能借别人；一个 40 岁的学员，手里一定有一次"跨出去"的完整现场。<strong>让她讲那一次，比让她学刘媛媛讲道理有用一百倍。</strong></p>
+<hr>
+<h2>七、反推：当初是什么问题催出了这篇稿</h2>
+<ol><li><strong>A（首推）你的人生里，有没有一个「格子」——别人都按这个格子走，你偏偏从某一步跨了出去？</strong></li><li>B 有没有人替你把路都安排好了（工作、婚姻、城市），你最后没照做？当时你怎么说的？</li><li>C 有没有一件事，别人都说"你疯了""你图什么"，你还是干了？</li><li>D 你现在过的生活，是你自己选的，还是顺着走到今天的？</li></ol>
+<p><strong>A 为什么最适合当主问题</strong>：它把"格子"这个意象直接交到学员手里——门槛极低（谁都有格子），而且自带一个动作（跨出去）。B/C 都要先有"反抗对象"，一辈子顺遂的学员会空；D 太容易被答成"我自己选的"（没人承认自己是顺着走的）。</p>
+<p><strong>追问四连</strong>（A 定稿后照此用）：</p>
+<ul><li>那个格子是谁画的？（父母？单位？同龄人？还是自己心里那个声音）</li><li>你是从哪一步跨出去的？<strong>当时站在哪儿、说了什么话</strong>？</li><li>跨出去之后，最难受的是哪一段？（不是最难的，是<strong>最难受的</strong>）</li><li>现在回头看，那一步值吗？——问"值不值"，不问"后不后悔"，后者容易被答成漂亮话。</li></ul>
+<hr>
+<h2>八、备注</h2>
+<ul><li>原文为多源转录，个别字词各版略有出入（"呆在"／"待着"、"安分守己"／"安安分分"），已按语义择一，未擅改。</li><li>演讲具体期次<strong>待确认</strong>（《超级演说家》第二季，刘媛媛当季夺冠，本篇为她比赛期间的代表篇目之一）。</li></ul></section><section id="f7"><h1>范本-社会现象类-董仲蠡《教育的意义》</h1>
+<blockquote><strong>视频链接</strong>：<a href="https://www.bilibili.com/video/BV1A741157mb" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1A741157mb</a> （B站，11:10，10.1万播放，已用 view 接口验 code=0 可播）<br><strong>备用</strong>：<a href="https://www.bilibili.com/video/BV1Yb4y1H7RV" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1Yb4y1H7RV</a> （3:37 剪辑版，已验可播）<br>原文来源：《我是演说家》第三季（导师乐嘉战队，全国四强，2016年）。公众号「公众演讲与口才」完整口语版 + 长沙长郡双语实验中学官网转全文 + 百度文库 + 瑞文网 + 公众号转录版，五源比对一致。具体期次<strong>待确认</strong>。<br>类型标注：<strong>社会现象类·「一句质问型」（公共议题／观点型演讲）</strong>。四大成稿方向里此前唯一没有范本的一类。</blockquote>
+<hr>
+<h2>一、原文（转写）</h2>
+<p>大家好，我叫董仲蠡，是一名英语培训师。我培训过的学员少说应该也有15万，我曾经教过考研全市第一的学生，每年听我的课而通过四六级的人数，那是不计其数。同学们都很信任我，爱戴我，叫我小董老师，我自己也特别喜欢这个称谓。</p>
+<p>然而作为一名老师，我有的时候总有一些困惑。我讲的大多都是考试类的课程，大学英语四六级、考研英语等等。有一次我在讲四级翻译的时候，讲到林语堂先生如何翻译贾岛的"松下问童子，言师采药去"；讲到许渊冲先生如何翻译李清照的"寻寻觅觅，冷冷清清，凄凄惨惨戚戚"；讲到王佐良先生把 Samuel Ullman 的《青春》翻译成"年岁有加，并非垂老，理想丢弃，方堕暮年"。我不禁手舞足蹈，作为老师的那种自豪感爆棚。</p>
+<p>然而就在这个时候，底下有一个女生直接质问我说：你讲这个东西有什么用啊？能提分吗？你就是在浪费我们的时间。我自认也算伶牙俐齿，但是在那一刻，我竟无言以对。</p>
+<p>是啊，她说的对，没用，不能提分。但是，亲爱的同学，我并没有在浪费你的时间，因为刚刚那一刻，我不是在教你怎么考试，我是在做教育！</p>
+<p>作为一名老师，一名教育工作者，我希望我在课堂上所传授的不仅仅是实用的知识，因为如果单纯只是拼知识、拼记忆，我们已经输了！</p>
+<p>1997年，由美国 IBM 公司所开发出来的电脑深蓝，挑战世界排名第一的国际象棋大师卡斯帕罗夫，号称为人类尊严而战的卡斯帕罗夫，以一胜二负三平的战绩败给深蓝。当时就有人说这国际象棋太简单，看我们的围棋，博大精深变化无穷，你让计算机玩个围棋试试。二十年后的今天，就在今年的上半年，由谷歌所开发出来的人工智能程序，传说中的阿尔法狗，以四比一的战绩完胜世界围棋冠军李世石九段。这场人机大战再次以机胜人败的结局告终，那真是啪啪打脸。</p>
+<p>人工智能，聪明过人；网络信息，知识过人；电脑反应，敏捷过人。我们现在已经听到了，有的家长有这样的言论，说你看现在这个语文历史网上信息都有，都能查得到根本就不用背；数学物理有人工智能根本也不用算；翻译软件越来越高级，外语也根本不用学。教育，还有啥用？教育，还有啥用啊！</p>
+<p>是啊，教育它到底还有啥用？</p>
+<p>网上前段时间流行过一个段子，说我们之所以要多读书多受教育，就是因为当看到湖面上有一群鸟飞过的时候，我们能吟诵出"落霞与孤鹜齐飞，秋水共长天一色"，而不是在那吵吵：我去，全都是鸟！当我们去戈壁旅游骑着骏马奔腾之时，心中默念着"大漠孤烟直，长河落日圆"，而不是在那喊：唉呀妈呀都是沙子，快回去吧！</p>
+<p>当然这是一种调侃，但是不自觉间，就道出了教育的核心含义——教育不仅仅是传授给人以知识，更是提高个人的修为，增强我们对生命的感受力，从而更好地认知自己并且不断地提升自己。我认为这是教育的核心目的，也是指引我们前行的希望的明灯。</p>
+<p>其实不仅仅是同学们，就我们老师也是一样的，因追逐名利而失去了自我，也开始变得浮躁。考试前我们押题，我们预测，考试之后我们又牵强地说我们押中了多少个题，有多少个同学因为自己的学习之后提高了多少分，营造出了一种老师高明、学生高超、家长高兴的其乐融融的假象。</p>
+<p>当年，我对研究考试技巧那也是乐此不疲。选项怎么选，同学们记好：三长一短选一短，三短一长选一长，齐头并进选2B，参差不齐选4D，对不对！同学们特别地买账，奉我为什么考神、偶像、人生导师。</p>
+<p>慢慢的，他们开始问我一些跟学习不直接相关的内容：老师我不太想工作，那个我看同学都去考研了，要不我也去考个研；老师我爸想让我出国，我妈有点担心，我自己也有点害怕，老师你说我是出国还是不出国；老师我本科学的是经济，硕士学的是环境工程，你说我毕业之后应该做什么样的工作……老师，我以后应该做什么？</p>
+<p>这种迷茫已经成为了一种普遍的现象，我们教了十几年，学生学了十几年，你们竟然不知道自己要做什么。西方的先贤们早就提出过哲学的三大终极问题：我从哪来？我是谁？我要去哪？我们之所以不知道我们自己要做什么，就是因为我们不知道自己是谁，而这是教育的巨大缺失与悲哀。</p>
+<p>自古强大的民族，都是重视教育的民族。以色列、德国、日本，这些国家的教育，是我们全世界学习的典范。以色列小学就开设宗教课；在德国中学生哲学是必修课；我们去日本访问的时候，我们看到日本的大学生，除了要有繁重的学业之外，还要去参加茶道培训、艺术鉴赏这样的活动。</p>
+<p>我们同行的一位老师，当时就问了一个特别经典的问题：这有啥用啊？那个日本的老师非常的淡然，说：这些活动是教育的重要组成部分，是修心啊，才能更好地让同学们了解自己。</p>
+<p>是啊，不了解自己我们怎么可能知道我们将来要做什么？如果个人都不知道自己要做什么，国家与民族就更不知道自己要做什么，那怎么会有在战火中依然强大的以色列？怎么会有在二战的废墟之上崛起的德国与日本？</p>
+<p>而我们的国家我们的民族更是如此啊，我们中国被称为文明古国，经千年颠沛而魂魄不散，历万种灾厄而总能重生，就是因为我们重视教育，我们尊师重道。早在我们文化的源起，就已经将孔子这位伟大的教育家，立为我们这个文化的精神图腾。而对于教育的执念，即便在最困苦的岁月，最艰难的日子里，总有人不抛弃，总有人把教育重新拾起、擦拭，奉还于我们的神坛！</p>
+<p>曾经我们说，读书无用，才学与财富不成正比，造就了这个社会浮躁的状态，然而什么都可以浮躁，唯独教育不可以！教育是什么，教育是社会良心的底线，是人类灵魂的净土，是立国之本，是强国之基。</p>
+<p>教育有啥用？教育就是帮助我们个人认知自己，帮助这个民族认知自己，我们才有可能掌握个人的命运，并且创造这个国家的未来。我们作为教育者，作为受教育者，要始终谨记，教育、读书的终极目的：为天地立心，为生民立命，为往圣继绝学，为万世开太平！</p>
+<p>所以下一次，我再讲课的时候，我还会在课程的规定时间之内，教给同学们答题的方法和技巧，但是我会多讲五分钟。我多讲五分钟的林语堂，多讲五分钟的许渊冲，多讲五分钟的王佐良。请别再问我，这有啥用？这五分钟，我不教你考试，请允许我做一次教育！</p>
+<p>谢谢大家！</p>
+<hr>
+<h2>二、类型总结：社会现象类·「一句质问型」</h2>
+<p><strong>这篇稿的全部动力，来自一个女生当面的那句质问：你讲这个有什么用？能提分吗？</strong></p>
+<p>它不是"我要谈谈教育问题"，而是"有人当着所有人的面，一句话把我做的事贬成了没用，我当场没答上来"。全篇是那一次没答上来的回答，只是延迟了十分钟。</p>
+<p>这一类稿的公式：<strong>一句质问 → 当场失语 → 承认对方对 → 我用了很久才想明白 → 我的答案是……</strong></p>
+<p>四类稿的参照物到这里齐了第六个：<strong>对手、任务、他人、影子、格子、质问</strong>。前五个是"别人怎么看你"，这个是"别人当面问你，你答不上来"。</p>
+<hr>
+<h2>三、构造结构</h2>
+<h3>3.1 六个板块</h3>
+<p><strong>立身份 → 一个质问 → 认输再反手 → 外部压力升级 → 三层给答案 → 落回五分钟</strong></p>
+<div class="tw"><table><thead><tr><th>板块</th><th>内容</th><th>干的活</th><th>占比</th></tr></thead><tbody><tr><td>① 立身份</td><td>15万学员、考研第一、叫我小董老师</td><td>先给资格，让人愿意听</td><td>10%</td></tr><tr><td>② 一个质问</td><td>讲林语堂/许渊冲/王佐良手舞足蹈 → 女生："这有啥用？能提分吗？"</td><td><strong>全篇的发动机</strong>，把演讲变成"回答"</td><td>15%</td></tr><tr><td>③ 认输再反手</td><td>"她说得对，没用，不能提分"→"但刚才那一刻，我不是在教你考试，我是在做教育"</td><td>认输换资格，反手定主题</td><td>10%</td></tr><tr><td>④ 外部压力升级</td><td>深蓝胜卡斯帕罗夫 → 阿尔法狗胜李世石 → 家长"教育还有啥用"</td><td>把个人困境升级成时代命题</td><td>20%</td></tr><tr><td>⑤ 三层给答案</td><td>感性（鸟飞/戈壁段子）→ 理性（哲学三问）→ 民族（以色列/德国/日本/中国）</td><td>一层比一层大，但始终绕着"认知自己"</td><td>35%</td></tr><tr><td>⑥ 落回五分钟</td><td>"我还会教答题方法，但我会多讲五分钟——多讲五分钟的林语堂"</td><td><strong>宏大命题落到一个可执行的小承诺</strong></td><td>10%</td></tr></tbody></table></div>
+<h3>3.2 三条关键顺序（颠倒就垮）</h3>
+<ol><li><strong>先立身份，再曝困惑。</strong> 不立身份，"我有困惑"没人当回事；不曝困惑，身份就成了炫耀。开场三句数据 + 一个"然而"完成转换。</li><li><strong>先认输，再反手。</strong> "她说得对，没用，不能提分"——这句是全篇最反直觉、也最见功力的地方。不认输的反驳是狡辩，认了输的反驳才是想通了。</li><li><strong>先升到民族，再落回五分钟。</strong> 只升不落，是空谈；只落不升，是抱怨。升上去是为了给这五分钟一个分量，落下来是为了让这分量有个着落。</li></ol>
+<hr>
+<h2>四、可学的优点</h2>
+<h3>结构层（5条）</h3>
+<ol><li><strong>先有资格，再有困惑。</strong> 开场不讲道理，先报三个数（15万学员、考研第一、四六级不计其数），第四句才转折。素人常犯的错：一上来就讲道理，没人信；或者一上来就自谦"我没啥可讲的"，显得没内容。<strong>资格不用大，"我干了这行十二年""我带过三百个学生"就够。</strong></li><li><strong>对手是一个弱者，而且就在现场。</strong> 跟《寒门贵子》的对手（一篇帖子）不同，这篇的对手是一个提问的女生。对手比你弱，你赢了不光彩、输了才动人——所以这篇的处理是<strong>认输</strong>。素人常犯的错：把对手写成坏人（看不起我的领导、嘲笑我的亲戚），一写就变成控诉。</li><li><strong>认输是最高级的技术。</strong> 全场都以为老师要辩解，他先说"她说得对"。这一认，观众的防备全卸了，后面的话才进得去。<strong>素人写被质疑，九成急着解释"其实我不是这样"——越解释越像心虚。</strong></li><li><strong>三层递进，但只有一条线。</strong> 从"我"的感受力（鸟飞、戈壁），到"人"的哲学三问，到"民族"的兴衰，看起来越讲越大，其实一直只讲一件事：<strong>认知自己</strong>。大议题讲不散的关键，是每升一层都回到同一句话。</li><li><strong>宏大命题落回一个五分钟的小承诺。</strong> 结尾不说"我们要重视教育"，而说"我会多讲五分钟""多讲五分钟的林语堂"。<strong>可执行、可验证、有体温。</strong> 这是社会现象类能落地而不飘的唯一办法。</li></ol>
+<h3>句子层（5条）</h3>
+<ol><li><strong>用段子当意象，一次讲透抽象概念。</strong> "看到鸟飞能说落霞与孤鹜齐飞，而不是'我去，全都是鸟'"——一个所有人都能想象、还能自己代入的画面，抵得上三段论述。</li><li><strong>排比三连提速。</strong> "人工智能，聪明过人；网络信息，知识过人；电脑反应，敏捷过人"——三个短句同一句式，把时代压力一口气推满。后面还有"什么都可以浮躁，唯独教育不可以""社会良心的底线、人类灵魂的净土、立国之本、强国之基"，三处排比分工不同：第一处推压强，第二处做对比，第三处下定义。</li><li><strong>口诀自嘲，卸掉名师架子。</strong> "三长一短选一短，三短一长选一长"——把自己最擅长的应试技巧当笑话讲出来。<strong>批评一个系统之前，先承认自己也是系统里既得利益的人</strong>，这话才有分量。</li><li><strong>反问重复一遍，变成全场的疑问。</strong> "教育，还有啥用？教育，还有啥用啊！"——第一次是转述家长，第二次是自己喊出来。素人常犯的错：只问一次，问完自己就答了，观众还没来得及想。</li><li><strong>压轴用现成的名言，不自造口号。</strong> 张载四句"为天地立心，为生民立命，为往圣继绝学，为万世开太平"。最高点用经过千年检验的句子承担，比自创一句"让我们重视教育吧"稳得多。</li></ol>
+<hr>
+<h2>五、不能照抄的部分（风险提示）</h2>
+<ol><li><strong>身份背书抄不了。</strong> 15万学员、考研全市第一、《我是演说家》全国四强——素人没有这些数，<strong>不能编</strong>。换成真实的小数字即可（教了几年、带过多少人、哪一年拿过什么）。</li><li><strong>教育批判在中国语境里有边界。</strong> 这篇批的是"功利化倾向"和"从业者自己的浮躁"，落点是"我多做五分钟"，不是"体制如何错"。<strong>素人写社会现象类，一旦停在"他们怎么错"就危险且空洞</strong>，必须落到"我在其中是什么位置、我怎么做"。</li><li><strong>引经据典要有底。</strong> 林语堂、许渊冲、王佐良、张载，四组引用层层加码。素人底蕴不足硬引，一开口就露怯。<strong>宁可只用一处，用准、用透。</strong></li><li><strong>时事数据会过期。</strong> 阿尔法狗是 2016 年的事。引用科技事实必须换成当下的例子，否则台下立刻出戏。</li><li><strong>议题大、最容易写成评论员文章。</strong> 这篇之所以立得住，是因为开头那个女生的质问是现场真事、结尾那个"多讲五分钟"是真承诺——<strong>一头一尾都是"我"的具体现场，中间才敢放开议论</strong>。素人写这类稿最常见的失败：通篇"我认为""我们应该"，从头到尾没有一处"某年某地某人说了某句话"。</li></ol>
+<hr>
+<h2>六、5 分钟毕业稿压缩方案</h2>
+<p>原稿 11 分钟。压缩时<strong>保一头一尾，中间只留一层</strong>：</p>
+<div class="tw"><table><thead><tr><th>段落</th><th>时长</th><th>保留要点</th></tr></thead><tbody><tr><td>① 立身份 + ② 质问</td><td>60 秒</td><td>我是干什么的（一个真数字）+ 那次被问"这有啥用"的现场：谁问的、在哪儿、原话是什么、我当时什么反应（<strong>这段要补足细节，原稿这里只有一句</strong>）</td></tr><tr><td>③ 认输再反手</td><td>30 秒</td><td>"他说得对，确实没用"→"但那一刻我在做的事，不是他以为的那件事"</td></tr><tr><td>④⑤ 只留一层答案</td><td>150 秒</td><td>三选一：<strong>一个段子式意象</strong>（最好）／<strong>一个外部压力</strong>（AI、时代变化）／<strong>一个横向对比</strong>（别人怎么做的）。<strong>不要三层都上，5 分钟装不下</strong></td></tr><tr><td>⑥ 落回小承诺</td><td>50 秒</td><td>我现在具体怎么做——越具体越好（"我每次课最后留五分钟讲一首诗"比"我要做真正的教育"强十倍）</td></tr><tr><td>留白</td><td>30 秒</td><td>一句收束</td></tr></tbody></table></div>
+<p><strong>压缩时唯一不能砍的是②。</strong> 那是全篇的发动机，砍了就成了议论文朗读。</p>
+<hr>
+<h2>七、反推：当初是什么问题催出了这篇稿</h2>
+<h3>7.1 四个候选（✅主人已定 A、B，2026-11-13）</h3>
+<ul><li><strong>A（定稿，入清单 15-1）有没有人当面问过你一句"这有什么用"——把你正在做的事、信的东西，一句话贬成了没用？你当时怎么答的？</strong></li><li><strong>B（定稿，入清单 15-2）你干的这行、这件事，有没有一个时刻让你怀疑"我做这个到底有什么用"？</strong></li><li>C（备选）有没有一个瞬间，你发现自己一直在做的事，其实解决不了眼前的问题？</li><li>D（备选）你有没有做过"多讲五分钟"式的事——明知道不划算、不加分、没人要求，你还是做了？</li></ul>
+<h3>7.2 A 为什么是首推</h3>
+<ul><li><strong>自带现场</strong>：一句话、一个人、一个时间点，学员一开口就是场景，不用逼</li><li><strong>自带失语</strong>：被问住的那一秒，是全篇最好的位置——"我竟然答不上来"</li><li><strong>自带价值观</strong>：一个人被问"这有啥用"时护住的东西，就是他的价值观。不用问"你的价值观是什么"</li><li><strong>门槛低</strong>：几乎人人被问过（读书有啥用、学这个有啥用、做志愿者有啥用、写那些东西有啥用）</li></ul>
+<h3>7.3 A 的追问四连</h3>
+<ol><li><strong>那句话是谁说的？在什么场合？原话怎么说的？</strong>（越具体越好，最好能还原当时的屋子、在场的人）</li><li><strong>你当时怎么答的？答上来了吗？</strong>——多数人答不上来，<strong>答不上来是好事</strong>，那正是稿子的起点</li><li><strong>后来你用了多久才想明白？想明白的那一刻在干什么？</strong>（这一问挖的是"答案的来历"，不是答案本身）</li><li><strong>如果那个人现在坐在你面前，你会怎么回答他？</strong></li></ol>
+<h3>7.4 风险</h3>
+<ul><li>A 挖出来的素材天然带"被否定"的委屈，容易写成"你们都不懂我"。<strong>第 4 问是解药</strong>：把"你们不懂"转成"我现在怎么答"。</li><li>若学员确实没被人当面问过，转 B（自我怀疑）——B 是内向版，同样能立住。</li></ul>
+<hr>
+<h2>八、备注</h2>
+<ul><li>原文为口语演讲转写，多个网络版本文字略有出入（"爱戴/尊重""什么考神/为考神"等），本稿以公众号完整版为主，明显错字已按语义校正（如"扔不曾抛弃"→"总有人不抛弃"），未改变原意。</li><li><strong>待确认</strong>：具体期次（第三季第几期）。已知信息：导师乐嘉战队，全国四强。</li><li>视频主源为 B 站搬运（非官方），若下架可用备用 3:37 剪辑版；该演讲另有大量公众号内嵌视频，需时再找。</li></ul></section><section id="f8"><h1>范本-婚姻关系类-陈铭《女人永远是最佳辩手》</h1>
+<blockquote><strong>类型标签</strong>：婚姻关系类（补充区）· 比喻框架型（幽默型）｜成稿方向：亲密关系/婚姻<br><strong>视频链接</strong>：<a href="https://www.bilibili.com/video/BV1Mm4y1e7Cw" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1Mm4y1e7Cw</a> （B站，6:07 正片，9.2万播放，已用 view 接口验 code=0 可播）<br><strong>备用视频</strong>：<a href="https://www.bilibili.com/video/BV1jt411o75J" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1jt411o75J</a> （9:35 含导师互动，5.2万播放，已验可播）<br><strong>出处</strong>：《超级演说家》第一季（2013，安徽卫视），乐嘉现场评价"最会说话的年轻人"。<strong>具体期次待确认</strong><br><strong>入库日期</strong>：2026-11-14<br><strong>一句话特点</strong>：全篇把"夫妻吵架"装进"辩论比赛"的框架里讲——世界冠军辩手自曝"生活里永远输给老婆"，用两次"深踏一步"翻转（辩手→评委→输即是赢），从全场爆笑落到一字收尾"爱"。库里目前唯一的幽默型范本</blockquote>
+<hr>
+<h2>一、全文（约 1700 字，正文 6 分钟）</h2>
+<p>今天要跟大家分享的是一个关于女人和辩论的故事。名字叫做《女人永远是最佳辩手》。</p>
+<p>我在辩论的赛场上拿过世界冠军，拿过全程最佳辩手，也算得上是小有收获。但是说实话，有一件事情真的非常丢人，但是在这里我必须要向在座所有人坦白：就是在生活的辩场上，有那么一个人，我是从来都没有赢过。那个人就是我的老婆。</p>
+<p>所以不知道在座各位会怎么想，但是我本人是发自内心深处赞同一句话：女人永远是最佳辩手。</p>
+<p>但是，凡事总有原因。为什么呢？后来我开始琢磨琢磨琢磨，我找到了第一层原因：男人总是输，那是因为男人总是讲道理。</p>
+<p>我有一个饱经沧桑和血泪的小小忠告，告诉在座所有的男士：就是当你面对女人的时候，你永远永远不要试图讲道理。因为她们会坚信，你解释就是掩饰，掩饰就是欺骗的开始。</p>
+<p>我老婆有一次，她看中了一款包，她就把我拉过去说她想买。大家都知道，全世界所有的女人喜欢的包就只有两个特色：第一美，第二贵。当然女人会比较关注它的前者，男人呢，只能关注后者。</p>
+<p>所以我老婆一直在看那个包的时候，我也一直在看那个包的价签。我在数：个、十、百、千。我当时数着数着我崩溃了。我赶紧把她拉到一边——我背着这导购，我把她拉到一边。</p>
+<p>我得说服她。我说：老婆，你知道咱们中华民族五千年最美的传统美德是什么吗？勤俭节约呀！你知道当今中国经济最欠缺的精神是什么吗？是支持国货呀！你看看这个包，你看看这个包的价格，你知道它成本只有多少吗？你知道它利润翻了多少倍吗？你冷静一下，你跟我一起深呼吸。你想想看，我们家庭现在的经济情况，我们的收入状况，你现在买这么一个包，它理性吗？它负责吗？它是我们现在应该有的选择吗？你这么漂亮一个大姑娘，你拎着这么一个包走在路上，你遭贼惦记呀；你拎着这么一个包去单位，你遭人妒忌呀。你考虑过单位和谐吗？你考虑过人际关系吗？你考虑过你办公室大妈的感受吗？</p>
+<p>我当时说实话，上到民族情怀、消费理念，下到买这个包的性价比、收现比、收益比、风险比、收支情况对比，我慷慨激昂、鞭辟入里，我自己都已经快为我自己的沉稳和理性征服了。</p>
+<p>然后，然后她只是看着我，眨巴着她的大眼睛，然后她问我说：是你的那些道理重要，还是我重要？</p>
+<p>傻了吧。你说呀、说呀、说呀、说呀！你的那些唧唧咕咕、滴滴答答的臭道理、烂道理，都比我重要一千倍、一万倍，对不对？在你心里，我根本就不重要，对不对？你根本就不爱我了，对不对？你之前要娶我的时候，说的那些你爱我你爱我，都是骗人的，对不对？你根本就不爱我了，对不对？</p>
+<p>真的，她的眼泪当时已经快要飙出来了。</p>
+<p>各位，在座的各位，你说这个时候，你除了宣布她是最佳辩手、并且掏出银行卡给她颁奖之外，你还有任何其它的选择吗？</p>
+<p>这是我总结的第一层原因。然后我往下深入地踏了一步——完了，我发现了事情的真相：女人永远是最佳辩手，就是因为女人根本就不是辩手啊，亲们！</p>
+<p>她们是……她们是评委啊！</p>
+<p>她们是在你们感情生活中，判断对错输赢、选择最佳辩手的评委和导师啊！对不对，李咏老师，是不是？很多时候如果您和您的老婆发生了争执，万籁俱寂的夜晚，您看向身边爱人的时候，有没有一种看着导师、甚至是看着导演的这种感觉？对不对？</p>
+<p>当然，对于我本人来讲，我是个辩手。作为一个辩手，大家想一想，还有比发现你的对方辩友其实是评委更深的悲哀吗？</p>
+<p>就在这一份浓得不能再浓的悲哀当中，突然有一个全新的观点，让我一下灵台透亮、豁然开朗。大家想一想：作为一个男人，咱们输，咱们输掉了一生的比赛；可是咱们赢，赢得了什么呢？那是一颗可爱的、俏皮的、甚至有一点点蛮横的，但是从不遮掩、从不伪装的，少女的心啊！</p>
+<p>这个世界上，还有什么比一颗愿意陪伴你到终老的、真诚的少女的心，更宝贵的东西呢？</p>
+<p>所以人生的辩场上，女人永远是最佳辩手，男人总是输，女人总是赢。</p>
+<p>那只是因为——爱。</p>
+<hr>
+<h2>二、类型定位：婚姻关系类的「比喻框架型」</h2>
+<p>六类骨架之外的新机制。励志靠对手、亲情靠任务、奉献靠被污染的词、育儿靠影子、觉醒靠格子、社会议题靠质问——<strong>这篇靠「借来的一整套框架」</strong>：把"夫妻吵架"装进"辩论比赛"的框里，角色（辩手/评委）、规则（输赢）、奖项（最佳辩手）全套迁移，全篇没有一个字跳出这个框。</p>
+<p><strong>框架成立的三个条件</strong>（素人套框架的自检表）：</p>
+<ol><li>框架必须是自己<strong>真熟的领域</strong>（陈铭是世界冠军辩手，辩论是他的真身份）</li><li>框架和关系之间要有<strong>结构性相似</strong>（吵架=辩论，都有立场、输赢、裁决）</li><li>结尾必须<strong>跳出框架说人话</strong>（最后一句不是辩论术语，是一个字"爱"）</li></ol>
+<h2>三、构造结构（逐段功能）</h2>
+<p><strong>立反差 → 讲道理 → 买包现场 → 连环追问排比 → 小结颁奖 → 深踏一步·评委翻转 → 再深踏一步·输赢翻转 → 一字收</strong></p>
+<div class="tw"><table><thead><tr><th>段落</th><th>功能</th><th>手法</th></tr></thead><tbody><tr><td>世界冠军 vs 永远输给老婆</td><td>立反差人设，降姿态</td><td>自嘲（"非常丢人""必须坦白"），立悬念"凡事总有原因"</td></tr><tr><td>第一层原因：男人讲道理</td><td>抛论点</td><td>先给理论，马上垫一句"饱经沧桑和血泪的忠告"</td></tr><tr><td>买包现场</td><td>全文唯一完整场景，约占 45%</td><td>理论立刻配现场；"个十百千"数价签是细节钩子；劝说的话越正经越好笑（民族情怀/支持国货/办公室大妈的感受）</td></tr><tr><td>老婆的连环"对不对"</td><td>全文笑点最密处</td><td><strong>升key排比</strong>：五个"对不对"一句比一句快、一句比一句重，从"道理重要"升级到"你不爱我了"</td></tr><tr><td>掏出银行卡颁奖</td><td>笑点落点+小结</td><td>用框架内的动作（颁奖）收第一层</td></tr><tr><td>"深踏一步"：她不是辩手，是评委</td><td>第一次翻转（身份翻转）</td><td>全场爆笑顶点；"万籁俱寂的夜晚看向爱人像看着导师"把梗递给观众自查</td></tr><tr><td>"再深踏一步"：输是赢</td><td>第二次翻转（价值翻转）</td><td>在"浓得不能再浓的悲哀"里反转——<strong>笑到顶点立刻转深情</strong></td></tr><tr><td>"那只是因为——爱"</td><td>一字收尾</td><td>干净，不解释</td></tr></tbody></table></div>
+<h2>四、关键顺序（反了就塌）</h2>
+<ol><li><strong>先立反差再给理论</strong>——不立"世界冠军输给老婆"的反差，"别跟女人讲道理"就是油腻说教</li><li><strong>先演完一个现场再翻转</strong>——评委梗必须建立在买包现场的实感上，没有现场的翻转是空翻</li><li><strong>先笑到顶点再深情</strong>——全文泪点紧跟在笑点最大处（评委梗）之后，情绪落差才有力</li><li><strong>两次翻转都有明示的脚手架</strong>——"我往下深踏了一步""浓得不能再浓的悲哀当中"，观众被领着走，不会跟丢</li></ol>
+<h2>五、可学优点</h2>
+<ol><li><strong>自嘲开头降防御</strong>：世界冠军说自己"非常丢人"，姿态越低，后面越敢讲</li><li><strong>理论+现场配对</strong>：每抛一个道理，立刻跟一个具体场景——素人稿最常见的病就是只有道理没有现场</li><li><strong>对手戏全用直接引语</strong>：老婆的话一句不转述，全是原话演出（"是你的那些道理重要，还是我重要？"）</li><li><strong>升key排比</strong>：连环"对不对"是加速排比，做<strong>情绪升级</strong>（从讲道理升级到爱不爱），不同于《寒门贵子》的价值排序排比</li><li><strong>明示翻转脚手架</strong>："往下深踏一步"——翻转不怕明说，怕的是观众没跟上</li><li><strong>幽默稿的泪点位置</strong>：全场笑最大声的地方之后，紧跟最深情的段落</li><li><strong>明贬实褒</strong>：表面贬老婆（不讲道理），实际每个段子都在夸她（"从不遮掩从不伪装的少女心"）</li><li><strong>一字结尾</strong>："那只是因为，爱。"——说完就走</li></ol>
+<h2>六、不可照抄</h2>
+<ol><li><strong>框架必须是真的</strong>：素人套框架必须套自己真熟的领域（厨师讲火候、老师讲课、会计讲算账），借别人的框架是装</li><li><strong>只学贫嘴没学翻转 = 空</strong>：幽默稿的魂是翻转不是段子，没有"深踏一步"，段子堆完是空的</li><li><strong>性别梗的舆论风险</strong>：2013 年的"女人不讲道理"放到今天的场子可能被骂。安全线是明贬实褒——<strong>贬的那个点翻过来必须是夸</strong>。素人写婚姻稿：自嘲可以，贬对方不行</li><li>季播完整版含开场互动和导师调侃约 16 分钟，<strong>正片演讲本体约 6 分钟</strong>——5 分钟毕业稿按正片密度学即可，不用硬压</li></ol>
+<h2>七、反推：当初是什么问题催出了这篇稿</h2>
+<h3>7.1 反推三问</h3>
+<ol><li><strong>内核的"不服"是什么</strong>：藏得最深的一篇——它不服的是"男人就该赢"这个预设。表面是宠妻段子，内核是<strong>把"输"重新定义成"赢"</strong>：我输掉一生的比赛，赢回一颗少女心。</li><li><strong>哪些是判决哪些是事实</strong>：判决＝"女人不讲道理／女人是最佳辩手"（表面贬）；事实＝买包现场。全篇就是把一句判决翻成情话。</li><li><strong>只问一个问题能催出这篇稿</strong>：你在你们的关系里，有没有一场"永远赢不了"的较量？</li></ol>
+<h3>7.2 四个候选（✅主人已定 C、D，2026-11-16）</h3>
+<ul><li>A（备选）在你们的关系里，有没有一场你"永远赢不了"的争吵或较量？最近一次输，发生了什么？</li><li>B（备选）有没有一次吵架，你道理全对、证据全在，但你输了？那一刻你怎么收的场？</li><li><strong>C（定稿，入清单 13-1）你们的关系里，有没有一个你后来"选择不争"的时刻？为什么不争了？</strong></li><li><strong>D（定稿，入清单 13-2）你有没有把职业习惯带进亲密关系里，闹过笑话或碰过壁？（框架入口）</strong></li></ul>
+<h3>7.3 C、D 为什么能立住（主人弃 A 选 C、D 的道理）</h3>
+<ul><li><strong>C 补了"沉默的大多数"</strong>：较量型问题（A、B）默认关系里有对抗，但相当多素人的关系是平静型——吵不起来、懒得吵。C 给这批人一个入口：不争的那一刻，同样是故事，而且往往是<strong>和解完成时</strong>，比吵架更接近婚姻的底色</li><li><strong>D 是这篇范本独有的遗产</strong>：其他六类范本反推出的都是"挖深故事"的问题，只有这篇反推出一个"借框架"的问题——职业病就是素人现成的幽默框架。它和 C 是绝配：D 的笑点做开场破冰，C 的"不争时刻"做主场景，一篇幽默婚姻稿的骨架就齐了</li></ul>
+<h3>7.4 风险</h3>
+<ul><li>C 挖出来的素材容易停在"忍了"——<strong>忍不是不争</strong>，解药是追问"不争之后，关系发生了什么变化"；说成"我为家付出了多少"就变诉苦</li><li>D 是轻素材，<strong>单独撑不起 5 分钟</strong>，必须配深素材（C 或较量型）当主场景</li><li>D 的职业框架是笑点不是贬点——明贬实褒是安全线，翻过来必须是"我在家里也认真"</li></ul>
+<hr>
+<h2>八、备注</h2>
+<ul><li>原文为口语演讲转写，三个公众号全文版本比对一致（含B站专栏 cv5409480），未改动原意。</li><li><strong>待确认</strong>：具体期次（《超级演说家》第一季第几期）。已知信息：2013 年安徽卫视，乐嘉现场评价"最会说话的年轻人"。</li><li>这篇与陈铭《父亲》（亲情类·问题骨架型）是<strong>同一演讲者的两种稿型</strong>，带班时可对照讲：同一个陈铭，深情稿怎么用"一个问题"当骨架，幽默稿怎么用"一套框架"当骨架。</li></ul></section><section id="f9"><h1>范本-亲情类-王帆《做一个怎样的子女》</h1>
+<blockquote><strong>类型标签</strong>：亲情类（第二篇）· 反哺陪伴型｜成稿方向：亲情/孝亲<br><strong>视频链接</strong>：<a href="https://www.bilibili.com/video/BV1Us411v7vT" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1Us411v7vT</a> （B站超清，7:33，1.2万播放，已用 view 接口验 code=0 可播）<br><strong>出处</strong>：《我是演说家》第二季（北京卫视，2015-10-11 播出），华少战队，王帆当季<strong>全国第四</strong>。导师华少当场泪目<br><strong>入库日期</strong>：2026-11-17<br><strong>一句话特点</strong>：全篇靠一句原话立起来——"爸爸没有妈妈了"。亲情稿第二篇：陈铭《父亲》讲"懂他"（回望），这篇讲"陪他"（参与衰老），一个补过去时，一个补将来时</blockquote>
+<hr>
+<h2>一、全文（约 1600 字，正文 7 分半）</h2>
+<p>大家好，我叫王帆，来自北京大学。我特别热爱传媒：本科学电影，硕士学电视，博士学传播。朋友眼中，我是一个 80 后的知识女青年。但是我拒绝整天泡在图书馆，也不会挑灯夜战。我认为真正的知识应该来源于丰富的生活——逛街购物，遍尝美食，独立旅行，知识总是在不断的尝试和体验中给我惊喜。说话也是我生活当中最重要的体验之一。我有足够细腻的内心去体察别人不曾发现的细节，也有充分的勇气去说出别人不敢说的话。我是勇者，我敢言。</p>
+<p>我是一个 80 后。顾名思义，80 后就是指 1980 年到 1989 年出生的人。但是在中国，我们 80 后还有一层比较特殊的含义——它其实是指在上世纪八十年代初，中国正式实施计划生育政策之后出生的<strong>第一代独生子女</strong>。</p>
+<p>我们一出生，就得了一个国家级证书，叫<strong>独生子女证</strong>。这个证可以保证我们独享父母的宠爱，但这个证也要求我们承担赡养父母的全部责任。</p>
+<p>最开始我是觉得，如果想做一个好女儿，那我肯定得挣很多的钱，让我爸妈过上特别好的生活。我从上大学开始就经济独立，我所有的假期都在工作，所以我的父母几乎一整年都见不到我两次。对于很多像我这样在外求学、工作、打拼的独生子女来说，咱们的父母都变成了空巢老人。</p>
+<p>有一天，我妈给我打电话说：早上你爸坐在床边，在那掉眼泪，说想女儿了。你知道我当时第一反应是什么吗？哟，至于吗？您这大老爷们还玻璃心哪，天天给自己加戏在那。</p>
+<p>但是后来有一次我回家，那个下午，我永远记得。老爸侧坐在窗前，虽然依旧虎背熊腰，但腰板没以前直了，头发也没以前挺了。他摆弄着窗台上的花儿，说了一句：<strong>"爸爸没有妈妈了。"</strong></p>
+<p>爸爸没有妈妈了。大家觉得这句话在表达什么？悲伤？软弱？求呵护？我只记得我小时候，如果梦到我妈妈不要我了，我就会哭醒，我特别难过。但我从来都没有想过："爸爸没有妈妈了"是一种什么样的感觉呢？我发现，这个在我印象当中无比坚不可摧、高大威猛的男人，突然间老了。</p>
+<p>爸爸没有妈妈了，表达的不是悲伤，也不是软弱，而是<strong>依赖</strong>。父母其实是我们每个人最大的依赖。而当我们的父母失去了他们的父母，他们还能依赖谁呢？所以在那一刻我才意识到：父母比任何时候都需要我，而且他们后半辈子能依赖的，只有我。</p>
+<p>我得养他陪他，把我所有的爱都给他，就像他一直对我那样。我要让他知道：即使你没有妈妈了，你还有我。</p>
+<p>所以从那以后，我愿意适当地推掉一些工作、聚会，我挤时间多回家。我陪他们去旅行，而不再是把钱交到旅行社，让别人带他们去。因为我明白了一点：<strong>赡养父母，绝对不是把钱给父母，让他们独自去面对生活，而应该是我们参与他们的生活，我们陪伴他们享受生活。</strong></p>
+<p>所以我每次回家，就会带我妈去洗浴中心享受一把。有一次我正给我妈吹头发，旁边一位阿姨说："你女儿真孝顺。"我妈说："大家都说女儿是小棉袄，我女儿羽绒服！"幸亏没说军大衣。</p>
+<p>那阿姨说："我儿子也特孝顺，在美国，每年都回来带我们去旅游。"说着吧，阿姨还把手机掏出来给我妈看照片，说你看我儿子多帅，一米八五大个，年薪也好几十万。</p>
+<p>我当时就觉得话锋不对。为什么呢？当一位阿姨向你的妈妈展示她儿子的照片、并且报上了身高体重年薪的时候——笑的都是相过亲的，你懂的。</p>
+<p>就在这个时候，阿姨说了一句让我们全场人都傻了的话。她说：<strong>可惜，不在了。不在了。</strong></p>
+<p>原来就在去年，阿姨唯一的儿子，在拉着他们老两口去旅行的高速公路上，车祸身亡。在那一刻，我真的不知道说什么去安慰那位阿姨，我就想伸出手去抱抱她。可当我伸出手的那一刻，阿姨的眼泪就开始哗哗地往下流。我抱着她，我能感受到她那种身体的颤抖，我也能感受到她是多么希望有个孩子能抱一抱她。</p>
+<p>也就是从那一刻，我特别地害怕。我不是害怕父母离开我，<strong>我怕我会离开他们</strong>。</p>
+<p>而且经过这件事，我对一句话的理解有了更深入的感觉，叫做"身体发肤受之父母，不敢毁伤"。原来我只觉得这句话是说：我应该珍惜自己的身体、珍惜自己的生命，别让爸妈担心。但是现在我发现，不仅如此——我们对待别人也要这样。因为<strong>每一个人，都意味着一个家</strong>。</p>
+<p>所以我现在每一次跟父母分别的时候，我都会紧紧地抱抱他们，在他们脸上亲一下。可能像拥抱亲吻这种事，对于我们大多数中国父母来讲，一开始都是拒绝的。但是请大家相信我：只要你坚持去做，你用力地把她搂过来，你狠狠地在她脸上亲一下，慢慢地她就会习惯。像我现在走的时候，我妈就自然地把脸送过来。这样他们就会知道：你在表达爱。</p>
+<p>我想，作为独生子女，我们确实承担着赡养父母的全部压力。但是我们的父母，承担着世界上最大的风险，可是他们从不言说，也不展现自己的脆弱。你打电话，他们说"家里一切都好"的时候——他们真的好吗？</p>
+<p>作为子女，我们要善于<strong>看穿父母的坚强</strong>。这件事，越早越好。不要等到来不及了，也不要等到没有机会了。就像所有的父母都不愿意缺席子女的成长，我们也不应该缺席他们的衰老。</p>
+<p>龙应台有一篇《目送》，她在结尾告诉我们：不必追。可是今天我想告诉大家：<strong>我们就得追！而且我们要从今天开始追！提早追！大步追！</strong>至亲之情，不应该是看着彼此渐行渐远的背影，而应该是——<strong>你养我长大，我陪你变老。</strong></p>
+<p>谢谢大家！谢谢老师！</p>
+<hr>
+<h2>二、类型定位：亲情类的「反哺陪伴型」（第二篇）</h2>
+<p>亲情稿两个方向正好凑齐一对：</p>
+<ul><li><strong>陈铭《父亲》＝懂他</strong>（回望式）：骨架是"一个问题"——什么才算合格的父亲；挖的是"第一次懂"</li><li><strong>王帆这篇＝陪他</strong>（前瞻式）：骨架是<strong>一句泄露衰老的话</strong>——"爸爸没有妈妈了"；挖的是"突然看见他老了"</li></ul>
+<p>参照物机制：亲情稿的参照物是<strong>任务</strong>（陈铭）或<strong>一句话</strong>（王帆）。这篇证明：全篇最重的不是一件事，是<strong>一句原话</strong>——一句你父母说的、让你当场愣住的话。事件会过去，那句话会在稿子里反复回来。</p>
+<h2>三、构造结构（逐段功能）</h2>
+<p><strong>立身份 → 错误答案 → 错过信号 → 一句泄露衰老的话 → 观点翻转 → 行动改变 → 第二现场（命运警告）→ 小动作落地 → 反名句 → 金句收</strong></p>
+<div class="tw"><table><thead><tr><th>段落</th><th>功能</th><th>手法</th></tr></thead><tbody><tr><td>北大博士+自嘲（拒绝挑灯夜战）</td><td>立身份，同时卸掉学霸架子</td><td>幽默开场（"我是勇者，我敢言"）</td></tr><tr><td>独生子女证</td><td><strong>给"错误答案"一个结构性的根</strong>——独生子女的赡养责任是政策给的，不是选择的</td><td>证书当道具（一个证，两面：独享宠爱/全部责任）</td></tr><tr><td>"好女儿＝挣很多钱"</td><td>亮出大多数人默认的答案，准备推翻</td><td>先立后破</td></tr><tr><td>爸爸掉眼泪想女儿，"我"吐槽玻璃心</td><td><strong>第一次错过</strong>——给转折做铺垫：信号来过，我没接住</td><td>自嘲（当时的第一反应越不当回事，后面越重）</td></tr><tr><td><strong>"爸爸没有妈妈了"</strong></td><td>全篇核心，约占 25%</td><td>一个下午、窗台的花、原话；三次追问（悲伤？软弱？求呵护？）逼听众一起想</td></tr><tr><td>观点翻转</td><td>悲伤→依赖；"他们还能依赖谁"</td><td>一句反问把私人时刻变成全场的事</td></tr><tr><td>行动改变</td><td>推掉工作、挤时间回家、陪他们旅行</td><td>每个行动都具体，反衬"打钱给旅行社"的敷衍</td></tr><tr><td>洗浴中心阿姨</td><td><strong>第二现场：命运警告</strong>——给情感上"deadline"</td><td>先笑（小棉袄/羽绒服）再沉（"可惜不在了"）；一个"抱"字连接两个现场</td></tr><tr><td>"我怕我会离开他们"</td><td>视角反转——怕的方向调转 180 度</td><td>全篇最扎的一句藏在笑点之后</td></tr><tr><td>拥抱亲脸、妈妈把脸送过来</td><td>小动作落地（可执行、可模仿、有反馈）</td><td><strong>教观众一个动作</strong>，这是演讲的行动指令</td></tr><tr><td>反《目送》："不必追"→"就得追"</td><td>借名篇当对手</td><td>先引大家都认的话，再反手（与《不作不会活》改流行语同款手法）</td></tr><tr><td>"你养我长大，我陪你变老"</td><td>金句收——自己写的对偶</td><td>全场可复述、可带走</td></tr></tbody></table></div>
+<h2>四、关键顺序（反了就塌）</h2>
+<ol><li><strong>先给错误答案再翻转</strong>——不先说"我以为是挣钱"，后面的"参与陪伴"就没有落点</li><li><strong>先错过再接住</strong>——爸爸掉眼泪那次没接住（吐槽玻璃心），"爸爸没有妈妈了"才接得住；没有前面的错过，转折是突兀的</li><li><strong>两个现场的顺序不能换</strong>——先家内（爸爸，给情感）再家外（阿姨，给紧迫）；阿姨的故事在前，"爸爸没有妈妈了"就成了第二个例子，分量减半</li><li><strong>小动作在警告之后</strong>——先有"来不及"的恐惧，再教拥抱，观众才有紧迫感去学</li></ol>
+<h2>五、可学优点</h2>
+<ol><li><strong>全篇靠一句原话立起来</strong>："爸爸没有妈妈了"——素人手里几乎都有这样一句，只是没意识到它能当稿子的地基</li><li><strong>错误答案开路</strong>：先承认自己也曾经用错的方式孝顺（打钱），翻转才有说服力——比"我们都要陪伴父母"的口号开场强十倍</li><li><strong>两个现场分工</strong>：一个给情感（爸爸），一个给紧迫（阿姨）——只有一个现场的亲情稿，要么软要么吓</li><li><strong>小动作可执行</strong>：拥抱亲脸、"我妈就自然地把脸送过来"（连反馈都写出来了）——结尾给观众一件<strong>今天就能做的事</strong></li><li><strong>借名篇反打</strong>：引龙应台"不必追"再推翻——用名句当对手，比自己喊口号高一个段位</li><li><strong>自造金句</strong>："你养我长大，我陪你变老"——不是引用，是原创对偶，这才是毕业演讲该有的收束</li><li><strong>情绪节奏</strong>：笑（羽绒服）→沉（不在了）→怕（我会离开他们）→暖（把脸送过来）→燃（就得追）——四种情绪五段，密度极高但不乱</li></ol>
+<h2>六、不可照抄</h2>
+<ol><li><strong>独生子女证是 80/90 后的专属道具</strong>——多子女家庭的学员（年龄更大的学员常见）没有这个身份，但"父母的衰老你接住了吗"是通用的；可替换的自问：兄弟姐妹里，谁离爸妈的心最近</li><li><strong>阿姨的死亡警告是巧合素材</strong>，不可复制也不可编造——素人版可用自己经历过的"别人家的变故"，没有就不硬加，靠"错过信号"那段也能撑</li><li>洗浴中心、吹头发这些素材太私人，照抄必假——<strong>学的是"参与他们的生活"这个框架</strong>，具体场景必须学员自己的</li><li>"博士""北大"的身份开场在素人稿里要压缩成一句，不能像原稿那样占 30 秒</li></ol>
+<h2>七、反推：当初是什么问题催出了这篇稿</h2>
+<h3>7.1 反推三问</h3>
+<ol><li><strong>内核的"不服"是什么</strong>：不服两个判决——<strong>"不必追"</strong>（龙应台式目送，被她点破是"给放弃找的哲学借口"）和<strong>"打钱＝孝顺"</strong>（独生子女的默认答案）。全篇就是推翻这两个"不必"。</li><li><strong>哪些是判决哪些是事实</strong>：判决＝"不必追""一切都好""挣很多钱就是好女儿"；事实＝爸爸掉眼泪、窗台那句原话、洗浴中心的阿姨。全篇的力来自判决和事实的对撞。</li><li><strong>只问一个问题能催出这篇稿</strong>：父母有没有说过一句话，让你突然发现他们老了？</li></ol>
+<h3>7.2 四个候选（✅主人已定 A、B、C、D 全四题，2026-11-19，入清单 3-4~3-7）</h3>
+<ul><li><strong>A（首推，入清单 3-4｜原话入口）父母有没有说过一句话，让你突然发现他们老了？那句话现在还记得吗？</strong></li><li><strong>B（入清单 3-5｜观察入口）有没有哪次回家，你发现爸妈一件很小的事做不动了、或做不好了？</strong></li><li><strong>C（入清单 3-6｜反哺方式入口）你给父母的爱，和他们给你的爱，方式一样吗？有没有哪次你发现，你给的其实不是他们要的？（打钱式孝顺入口）</strong></li><li><strong>D（入清单 3-7｜行动入口）你上一次抱父母，是什么时候？</strong></li></ul>
+<h3>7.3 A 为什么是首推</h3>
+<ul><li><strong>原话自带现场</strong>：一句话、一个说话的人、一个下午——学员一开口就是场景，不用逼</li><li><strong>"突然发现"是转折引擎</strong>：听见那句话之前以为父母还行，之后全变了——这正是"错误答案→翻转"结构的入口</li><li><strong>和范本同一发动机</strong>：王帆全篇就长在"爸爸没有妈妈了"这一句上</li><li><strong>门槛低</strong>：几乎人人都听过这样一句（"你姥姥走了以后……""我自己能行""你别管了"），只是没想过它能撑起一篇稿</li></ul>
+<h3>7.3b 四题为什么全留（主人 2026-11-19 的判断）</h3>
+<p>四道不是四个备选项，是<strong>一条完整路径</strong>：3-4 问"话"、3-5 问"看见"、3-6 问"给错没"、3-7 问"做没做"——一句话 → 一个画面 → 一个反省 → 一个动作，正好对应范本从"爸爸没有妈妈了"到"拥抱亲脸"的全程。带班时按需取用，不必四题全问：3-4 答不上来转 3-5，稿子太软补 3-7，想出观点补 3-6。</p>
+<h3>7.4 风险</h3>
+<ul><li>A 挖出来的那句话如果不够重（"我妈让我多穿秋裤"），往 B 转（观察入口——做不动的事）；观察题更慢但更深</li><li>D（拥抱题）对中年男性学员冲击大、也容易防备（"我爸那辈人不兴这个"）——防备本身就是素材：为什么中国式父子连拥抱都难？可用，但要等信任建好再问</li><li>这类稿最大的风险是<strong>煽情过度</strong>：王帆全场泪目但没崩，靠的是每次上扬后都有小幽默垫底（玻璃心、羽绒服、把脸送过来）——素人稿只学眼泪不学垫底，就成哭戏了</li></ul>
+<hr>
+<h2>八、备注</h2>
+<ul><li>原文为口语转写，五个网络版本比对一致；句读按现场节奏整理，未改原意。</li><li>第二篇亲情范本入库后，亲情类覆盖"懂他"（陈铭）+"陪他"（王帆）两个支类，第一大簇（占大作业 25%）从此有两篇可对照。</li><li>导师华少当场泪目并总结："请记住这句'你养我长大，我陪你变老'。从小到大，有人教我们考高分，有人教我们成功——今天她教我们如何做人子女。"</li></ul></section><section id="f10"><h1>范本-奉献爱国类-许吉如《国强则少年强》</h1>
+<ul><li><strong>成稿方向</strong>：奉献爱国类</li><li><strong>支类</strong>：镜像对照型（议论／观点型；<strong>奉献爱国类里唯一的议论型</strong>）</li><li><strong>作者 / 出处</strong>：许吉如（哈佛肯尼迪学院研究生），北京卫视《我是演说家》第三季第一期，2016-07-08 首播，首期参赛稿</li><li><strong>传播</strong>：视频上线后数日点击过 500 万，人民日报、中国青年报、人民网、央广网等相继转发评论（据 2016-07 媒体报道）</li><li><strong>视频（主，已验可播）</strong>：<a href="https://www.bilibili.com/video/BV1B441137YR" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1B441137YR</a> （9:03 高清，14.8 万播放）</li><li><strong>视频（备用，已验可播）</strong>：<a href="https://www.bilibili.com/video/BV12s411F7A1" target="_blank" rel="noopener">https://www.bilibili.com/video/BV12s411F7A1</a> （10:26 完整版）；另 <a href="https://www.bilibili.com/video/BV14s411y7jS" target="_blank" rel="noopener">https://www.bilibili.com/video/BV14s411y7jS</a> （8:57）</li><li><strong>登记</strong>：2026-11-20 入库，名篇宝库第 10 篇</li></ul>
+<blockquote><strong>篇名说明</strong>：网络另有题为《国强少年强》《中国强则少年强》的转写版，系同一篇。语文阅读题流传版有删改（删开场破冰段、压缩以色列段、误记播出年份为 2015），本范本取完整逐字稿。</blockquote>
+<hr>
+<h2>一、原文（转写）</h2>
+<p>我想请现场的男生去设想或者去回忆一个场景：你的女朋友板着脸站在一边，忽然很委屈地哭出来了。你问她什么她都不开口，"宝宝心里苦，但是宝宝不说"。这个时候你心里很慌张，你想："不对啊，怎么回事呢？上个月看中的包我买了呀，昨天的朋友圈我点赞了的呀，前天前女友发过来的短信我删掉了的呀。"这个时候大小姐终于开口了，她说："我也不知道为什么，就是没有安全感了。"这个时候你的内心是崩溃的，因为这是她第 101 次跟你提出"安全感"的概念。</p>
+<p>这个时候男生会很沉默，对吧？你女朋友看你不说话她很慌啊，她就跑到网上去发帖子，叫《跟男朋友说没有安全感，男朋友不理我了。姐妹们我该怎么办？在线等，挺急的。》这种帖子底下，一般回应也不会太多的。但通常会有一个饱经沧桑的老司机说一句废话，而这个废话被你的妹子誉为真理。</p>
+<p>这个老司机说："妹子，安全感不是男朋友给的。安全感是我们自己给自己的喔！"</p>
+<p>这个老司机说的其实没有错，生活中的安全感是我们自己给自己的。好好工作，会有物质上的安全感；好好学习，会有期末考试的安全感；"不作死就不会死"，会有爱情的安全感。安全感的本质，是我们用自己的努力和生活进行的一场等价交换。但是今天我想说的，是一份不基于任何条件、不需要努力、我们往往"身在福中而不知福"的安全感。</p>
+<p>今年春天，我们学院组织学生去各个国家实地调研。我选择了去位于中东地区的以色列。这个国家多灾多难，但又是国际强国，所以我对它充满了兴趣。有两个细节奠定了我对于这个国家的看法：第一个细节发生在机场，当时我托运行李。大家都知道托运行李一般只需要 5 到 10 分钟，不会问你太多问题，对吗？但是那一天，以色列的安检人员对我进行了足足半个小时的盘问："你叫什么？姓什么？从哪里来，到哪里去？念过什么学校？做过什么工作？写过什么论文？去过哪些国家？有过什么梦想？爱过谁？"全部都要问。我觉得很被冒犯，因为我是一个普通游客，你为什么要把我当成恐怖分子？</p>
+<p>这个时候我身边的以色列同学跟我解释，他说："这是我们以色列航空多年的常态。自从 1948 年建国以来，我们一直受到国际上各种恐怖势力的袭击，阿拉伯国家至今没有承认我们的国家地位。所以我们只能用这种最保险、也是最笨的方法，去排查危险。"</p>
+<p>"国家太小，袭击太多，我们输不起。"</p>
+<p>第二个细节发生在机舱里。当飞机降落在特拉维夫机场的时候，机舱里响起了一阵掌声。我很纳闷，因为整趟旅行是非常安全的，连气流颠簸都没有。换言之，这是一趟常规到不能再常规的安全着陆。在这种情况下，鼓掌，有意义吗？</p>
+<p>我的以色列同学又跟我解释。他说："每一趟航班——无论是国内还是国际航班，只要安全着陆，我们就一定会鼓掌。因为我们对于'安全'有一种执念。二战时期纳粹对犹太人展开了种族屠杀，我们的父辈不是在逃难，就是在逃难的途中遇难。从那个时候起，我们成为了一个没有安全感的民族。所以我们今天所做的一切，就是——重建安全感。"</p>
+<p>他的话让我意识到，不安全感，对于他的国家和国民来说，是一种怎样的体验。不安全感其实不影响你综合国力的提升，因为不安全感催人奋进。所以今天的以色列，在国防、军事、科技、农业、商业、金融……你能想到的任何领域，都是世界强国。但是这样一种不安全感，一旦渗透进每一个国民的生活中，一旦蔓延进每一个国民的心里，会让人失去一份心安理得。</p>
+<p>这份心安理得，意味着你不需要向外界去解释你国家存在的正当性，你不需要时刻去提防国土安全，你更不需要因为担心国破家亡，而流落他乡。这份安全感，是一个国家给国民最根本的安全感。生活中的安全感，就像我们开头所说，是一种等价交换。但是国家层面的安全感，是一种抛开个人因素不谈，只因为享有国民身份，就可以免受漂泊、免于恐惧。</p>
+<p>在美国的时候，我的班上有一个来自叙利亚的同学。当他得知我毕业以后就要回中国时，他跟我说："我很羡慕你，我的国家常年在内战。虽然在今天，我们俩都是在美国的留学生，但是我们各自还有一个身份——我的身份叫叙利亚难民，而你的身份叫中国国民。"</p>
+<p>难民与国民的最大差别，在于你是否有自由选择的权利。你是否一定要将自己的命运，寄托在别的国家，寄托在一纸冰冷的移民法案；还是说，你可以轻飘飘地讲："世界那么大，我想去看看。可是家里这么好，我随时可以回得来。"</p>
+<p>安全感所带来的自由选择的权利，是一个国家赋予年轻人最好的礼物。因为这意味着，你不必非得在别人的国土上，成为一个非常优秀的个体，才能够被尊重。你就踏踏实实地做一个哪怕普普通通的中国人，也会被善待。因为你背后是一个稳定的国家，而世界对你的国家，充满敬畏。</p>
+<p>在美国读书的时候，我经常被老师安排，在课堂上向大家解释我们的"十三五"规划、"一带一路"，解释我们刚刚出台的二胎政策，又或者是南海冲突。其实我的语言是有很多瑕疵的，我的观点可能也很平凡，但是这样的我能在课堂上永远有一丝话语权，因为他们觉得，中国很重要；中国学生的话，一定要听。</p>
+<p>一百多年前，梁启超先生曾经说："今日之责任不在他人，而全在我少年，少年强则中国强。"一百年后的今天，其实道理反过来是一样的。"中国强则少年强，中国强则中国少年强。"因为强大的国家能赋予一个少年强大的安全感，基于安全感，他可以自由地选择他想生活的地点、职业、状态乃至是心情。他是轻装上阵去看这个世界，又理直气壮地回到自己的家园。</p>
+<p>有一句话是这样讲的，它说："如果你觉得你活得很舒服，那是因为有很多人，在默默地为你付出。如果你觉得很安全，那是有很多人在为你承担风险。"他们是边疆官兵、维和部队、外交官、公共服务的各行各业，为了你和我更强的安全感，在不懈努力。但即便是有不懈努力的他们，我们的国家，还是有很多不完美的地方。我们也有自己的不安全感。所以在这个意义上，今日之中国固然强，但今日之中国少年，唯有更强。</p>
+<p>因为只有这样，我们才能骄傲地回应一百多年前梁启超先生的期盼。告诉他："少年强则国强，中国强则中国少年更强。中国强，就是因为——少年强！"</p>
+<hr>
+<h2>二、类型总结：奉献爱国类·「镜像对照型」</h2>
+<p><strong>一句话</strong>：不写"中国有多好"，写"别人没有、而我习焉不察的那样东西"，靠一组<strong>外部处境当镜子</strong>，把一个抽象大词（安全感）照成看得见的现场。</p>
+<p><strong>这一篇在库里的位置——同一个成稿方向，三篇三种骨架</strong>：</p>
+<div class="tw"><table><thead><tr><th>篇目</th><th>骨架</th><th>靠什么推进</th><th>主角</th></tr></thead><tbody><tr><td>魏畅《我心中的中国》</td><td>情绪线</td><td>愤怒→自豪→自信→责任</td><td>我（亲历）</td></tr><tr><td>熊浩《万世师表》</td><td>他人典范</td><td>被污染的词 → 活成答案的人</td><td>他人（陶行知）</td></tr><tr><td><strong>许吉如《国强则少年强》</strong></td><td><strong>镜像对照（议论型）</strong></td><td><strong>一组对照现场 → 一个概念 → 反打名句</strong></td><td><strong>一个概念（安全感）</strong></td></tr></tbody></table></div>
+<p>这是奉献爱国类里<strong>第一篇观点型／议论型</strong>：全篇没有一个属于"我"的完整故事（和《不作不会活》同病），但它比《不作不会活》多一样东西——<strong>四个可看见的外部现场</strong>（机场、机舱、叙利亚同学、美国课堂）。素人若照它写，最容易写成议论文朗读；可一旦学会"拿一个具体对照物撑起大命题"，这一招在命题稿、比赛指定题里最好用。</p>
+<p><strong>它把库里那条"外部参照物"共性用到了最外显</strong>：前几篇的参照物是一个对手、一个任务、一个词、一个格子、一句质问；这一篇直接拿<strong>另一个国家的处境</strong>当镜子。参照物越大，"我"越不用自夸——这是家国稿不油腻的根本原因。</p>
+<hr>
+<h2>三、构造结构</h2>
+<p><strong>共识破冰 → 翻一层 → 对照现场一（以色列两细节）→ 第一次翻转（不安全感）→ 对照现场二（叙利亚同学一句原话）→ 概念落定 → 对照现场三（美国课堂）→ 反打名句 → 不完美 → 责任收</strong></p>
+<div class="tw"><table><thead><tr><th>段</th><th>功能</th><th>技术</th></tr></thead><tbody><tr><td>女朋友"没有安全感"+ 老司机"安全感是自己给的"</td><td>破冰 + <strong>先给全场一个共识</strong></td><td>用一个人人有、还带笑的场景，把抽象词落地</td></tr><tr><td>"但今天我想说的是另一份安全感"</td><td><strong>翻一层</strong>，立全篇发动机</td><td>先认同再反手（同《不作不会活》改流行语）</td></tr><tr><td>以色列：安检半小时 / 落地鼓掌</td><td>对照现场一——"没有安全感"长什么样</td><td>两个细节都借同学之口解释，自己只负责"纳闷"</td></tr><tr><td>不安全感催人奋进，却让人失去"心安理得"</td><td>第一次翻转：不把对方写成弱者</td><td><strong>先承认对方强，再指出他缺什么</strong>，议论才不浅</td></tr><tr><td>叙利亚同学："我的身份叫难民，你的身份叫国民"</td><td>对照现场二，<strong>全篇最重的一句</strong></td><td>一句直接引语，把"自由选择的权利"从概念变成两个人</td></tr><tr><td>"世界那么大……可是家里这么好，我随时可以回得来"</td><td>概念落定</td><td>借流行语反打，不生造口号</td></tr><tr><td>课堂上"中国学生的话一定要听"</td><td>对照现场三，从"免于恐惧"升到"被尊重"</td><td>自贬垫底（"我的语言有很多瑕疵"）</td></tr><tr><td>梁启超"少年强则国强"→"中国强则少年强"</td><td>反打名句当标题与收尾</td><td>借名篇反打（同王帆反《目送》）</td></tr><tr><td>"我们也有自己的不安全感""少年唯有更强"</td><td><strong>赞美翻成责任</strong></td><td>全场最容易停在自豪，这一步是它不油的关键</td></tr></tbody></table></div>
+<p><strong>关键顺序</strong>：先共识后翻转（不立共识，翻转没着落）；先承认对方强再指出他缺什么（一上来比较就成炫耀）；<strong>先四个现场再亮概念</strong>（"安全感"是最后才被定义的，前面全是看得见的事）；赞美之后必须补"不完美"（只赞不补就是宣传稿）。</p>
+<hr>
+<h2>四、可学的优点</h2>
+<h3>结构层（5 条）</h3>
+<ol><li><strong>一个抽象大词，全篇只靠现场解释，不下定义</strong>。"安全感"从头到尾没被定义过一次，靠安检、掌声、一句"我羡慕你"、课堂话语权把它填实。素人写家国稿／行业稿最爱先喊定义，一喊就空。</li><li><strong>对照物要"比而不贬"</strong>。她先说以色列"任何领域都是世界强国"，再说它缺"心安理得"。贬低对照物是最常见的失手，一贬，格局和可信度一起塌。</li><li><strong>一词到底</strong>。八段里每段都回到"安全感"，段落再散也散不了。这是议论型稿不跑题最省事的办法。</li><li><strong>借名句反打当标题</strong>。梁启超那句是现成的、全场都认的，反过来用一次就成了自己的主张——比自造口号高一个段位（与王帆反"不必追"、刘媛媛改"no zuo no die"同款手法，库里第三例）。</li><li><strong>赞美型稿收在"还差一点"</strong>。"今日中国固然强，但少年唯有更强"——把抒情翻成责任，结尾才有重量。</li></ol>
+<h3>句子层（5 条）</h3>
+<ul><li>借他人之口说最重的话："我的身份叫叙利亚难民，而你的身份叫中国国民。"</li><li>短句三连当锤子："国家太小，袭击太多，我们输不起。"</li><li>把抽象权利翻成具体处境："你不必非得在别人的国土上，成为一个非常优秀的个体，才能够被尊重。"</li><li>借流行语反打："世界那么大，我想去看看。可是家里这么好，我随时可以回得来。"</li><li>对偶收束："轻装上阵去看这个世界，又理直气壮地回到自己的家园。"</li><li>长问句清单做压迫感（安检十连问）：不写"盘问很严"，把问题一条条列出来。</li></ul>
+<hr>
+<h2>五、不能照抄的部分（风险提示）</h2>
+<ul><li><strong>身份是硬门槛</strong>：哈佛、以色列调研、叙利亚同学、美国课堂，素人一样都没有。<strong>绝不能编海外经历</strong>——普通人的家国稿只能换成"身边的变化"（魏畅那篇已给过解法：手机用户 50 万→2000 万、同事的第一部手机）。这一篇能学的是"对照"这个动作，不是它的素材。</li><li><strong>议论型无"我"的完整现场</strong>：素人照搬会变成议论文朗读（和《不作不会活》同病）。5 分钟毕业稿必须自己补一个属于"我"的场景，否则台上没有体温。</li><li><strong>涉他国局势有边界</strong>：只讲亲历见闻与感受，不评价他国制度、不下断言、不做国别优劣判断。带班时这条要先说，学员容易顺手写成"对比评论"。</li><li><strong>时事会过期</strong>：十三五规划、二胎政策、南海冲突是 2016 年语境，现在照念显旧；可迁移的是"用当年的公共议题证明'中国被讨论'"这个位置。</li><li><strong>别学成排比抒情</strong>：这篇的力量在四个现场，不在气势。素人最容易只学结尾那组"少年强"，把前面全砍了——砍完就剩口号。</li></ul>
+<hr>
+<h2>六、备注（转写差异，未擅改）</h2>
+<ul><li>底本取公众号完整逐字稿（含开场破冰段）；语文阅读题版有删改，播出年份误记 2015，据百度百科及多家 2016-07 报道订正为 <strong>2016-07-08</strong>。</li><li>公众号逐字稿作"自从 <strong>1984 年新中国成立</strong>以来""其实我的<strong>预言</strong>是有很多瑕疵的"；央广网、人民网、中评社一致作"<strong>1948 年建国</strong>以来""其实我的<strong>语言</strong>是有很多瑕疵的"。本范本按央媒版本取字面，未改演讲原意。</li><li>「难民与国民最大的差别，<strong>在与</strong>」应为「<strong>在于</strong>」，按语义校正。</li><li>篇名：《国强则少年强》（节目内亦作《国强少年强》《中国强则少年强》），以传播最广者入库。</li><li><strong>按 2026-11-20 主人调整的目的，本篇只做名篇入库与拆解，不再反推触发问题、不出候选题、不等定稿</strong>（题库已于 2026-11-19 闭环）。</li></ul></section><section id="f11"><h1>范本-自我觉醒类-房琪《我们毕业了》</h1>
+<ul><li><strong>成稿方向</strong>：自我觉醒类</li><li><strong>支类</strong>：重新定义型（毕业临界点宣言；<strong>自我觉醒类第二篇，与刘媛媛《不作不会活》的「格子突围型」相对</strong>）</li><li><strong>作者 / 出处</strong>：房琪（1993 年生，黑龙江齐齐哈尔人，南京传媒学院·原中国传媒大学南广学院 广播电视编导专业 2016 届毕业生），北京卫视《我是演说家》第三季，2016-09-23 播出</li><li><strong>传播</strong>：《我们毕业了》演讲视频全网破亿点赞，房琪凭此一讲成名（据百科及多家媒体，视频数日冲上热搜）</li><li><strong>视频（主）</strong>：<a href="https://www.bilibili.com/video/BV1vs411Y7DB" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1vs411Y7DB</a> （B站【我们毕业了】房琪 2016-09-23，08:20）</li><li><strong>视频（备用）</strong>：<a href="https://www.bilibili.com/video/BV1aE411C7zN" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1aE411C7zN</a> （08:15，7.6 万播放）；<a href="https://www.bilibili.com/video/BV1uW411T7mE" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1uW411T7mE</a> （《我是演说家》正片 08:07）；<a href="https://www.bilibili.com/video/BV1dt4y1y7QB" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1dt4y1y7QB</a> （08:04，10.8 万播放）</li><li><strong>文本来源比对</strong>：微信公众号「重温经典演讲」全文页 + 超星慕课课程页 + 陕西青年职业学院转载页 + 百度文库《我是演说家 20160923》，四源比对逐字稿基本一致（个别用字差异见文末备注）</li><li><strong>登记</strong>：2026-11-24 入库，名篇宝库第 11 篇</li></ul>
+<blockquote><strong>篇名说明</strong>：本篇为《我是演说家》比赛稿，网络流传题为《我们毕业了》。B站个别标题误冠《超级演说家》，实为《我是演说家》第三季（房琪百科条目明确）。视频直链来自 B站搜索接口返回，多版本时长 8 分钟左右，具体可播性请主人复核，不确定不硬标「已验」。</blockquote>
+<hr>
+<h2>一、原文（转写）</h2>
+<p>站在这儿呢，我首先要跟我的学校补一张请假条。请假时间：6 月 17 号。返校时间：永不。请假原因：毕业。从今天开始，我就再也不是一个有学生证的女同学了。我毕业了。</p>
+<p>都说人之将走，其言也善。按照惯例呢，作为师姐在临走的时候，我应该给师弟师妹们一些忠告。我的忠告就是：高中的时候，老师怎么跟你们说上了大学你们就放松了，他说的可能是你们的裤腰带；千万别觉得上了大学我就失去了早恋的机会，因为你根本找不着对象；老师的点名呢，就像电视台插的广告，不是你换台就躲避得了的；最后一条最主要是说给我的师妹听，就是千万不要相信任何以学习的名义加你们微信的师兄。因为我大一的时候，我师姐给我的忠告就是：防火防盗防师兄，师姐们的眼光总是雪亮的。</p>
+<p>其实面对毕业，不同的人有不同的感受。有的人觉得特别难过。我最难过的时候，是当我把大学四年的课本，以接近废纸的价格贱卖的那一瞬间——其实不是因为它有多珍贵，而是这些课本都是新的，一页都没有翻过呢，大叔。</p>
+<p>有的人觉得非常的遗憾：我大学四年都没有谈过男朋友，我都不敢看男生的眼睛呢。但是每个学期我都有偷偷去搞联谊，但结果总是惊人的相似——暗恋我的人，往往都特别特别沉得住气。</p>
+<p>但是也有非常非常暖心的时刻。在毕业的那天，全班的男生跟全班的女生说：不管你们以后成为了谁的女人，你们永远都是我们的女生。</p>
+<p>其实离开了学校，我们就再也没有一个关系，能像同学这样，把男生和女生这么紧密地联系到一起，却又无关风月，只为真心。</p>
+<p>我们都是在快要毕业的时候才突然爱上学校的。就像人生很奇怪呀，我们总是快结束的时候，才突然想要好好开始。</p>
+<p>我们都以为，只有长大了我们才能永远相伴，所以我们就不惜一切代价，拼了命、拼了命地成长。但是当我们真的长到了足以跟青春挥手告别的时候，回头才突然发现——被骗了，原来成长只能让我们分离。</p>
+<p>就在昨天，我的同学们在千人报告厅举办了毕业晚会，我没能参加。那些我跟她们说好的、要露着大腿拍的毕业照，还有一定要把我灌醉的酒局，我也都错过了。所以这是我第一次穿这身学士服，今天的这场演讲，就是我的毕业礼。</p>
+<p>面对毕业，其实我是后知后觉的。在我隔壁学院有一个姑娘跟我关系特别好，就在离校前两天的时候，我在学校里碰到她，我就像往常一样跟她打招呼，我说：嗨！她隔着老远转过头看向我，依旧是笑靥如花，但是她张开嘴说的却是——再见。就在那一个瞬间，我才突然觉得，可能我真的是要离开了。</p>
+<p>但是离开了也挺好啊。离开了，我们再也不用费尽心机、千方百计地想办法去逃课了，因为我们再也没有课可以上了。下一个秋天的时候，那间你们总是想逃开的教室，依然会坐满了人，只是再也不可能是我们。一年八百块钱，你们谁以后还能租到这么便宜的房子？</p>
+<p>我们散伙饭的那天晚上，有姑娘为了拥抱一个人，她哭着笑着拥抱了整个班。她四年没有说出口的那句「我爱你」，全都融化在了一个拥抱里。你们总以为有些人，我们还永远有机会可以见到，但是其实一旦分开，就真的再也见不到了。</p>
+<p>林宥嘉有首歌唱：「青春兵荒马乱，我们潦草地离散。」有听过吗？那首《心酸》。很多人都是来不及说再见的。但是最措手不及的却是，我们还未配妥剑呢，出门便已经是江湖了。</p>
+<p>今天这场特殊的毕业礼之后，我们就再也没有学校的这个避风港，我们再也没有「学生」这个听上去还是跟孩子一样、可以被原谅的头衔。</p>
+<p>从今天开始，我们就要全神贯注地，和这个世界单打独斗了。你准备好了吗？你有没有想过，毕业之后，你是要回到家乡过稳定的生活，还是留在大城市漂泊？是为了你的恋人妥协，还是天各一方、从此各自珍重？是追求自己的梦想，还是去完成父母的愿望？我们上了那么多年的课，却从来没有一堂课告诉过我们，在这样的十字路口该怎么选。</p>
+<p>我记得我大学的时候，第一堂课老师问我：四年之后，你想成为一个怎样的人？我当时不假思索地告诉他：成功的人。然后他问我：什么是成功？我说：成功，成功是能出名，能赚很多钱，有豪车，有大房子，能去整个世界看看。我当时觉得我的回答太酷了。但是四年之后，当越来越多的人告诉我说，梦想不能当饭吃，做人得现实；当越来越多的人指着你的梦想告诉你「你不行」、让你怀疑自己的时候，我才突然觉得，成功可能真的不是赚多少钱，能多出名。真正的成功是，不管有多少人质疑你，你都敢于去选择自己想要的生活。</p>
+<p>所以我今天站到了这儿，我放弃了很多机会，来到了北京，选择做一个一无所有的北漂。在我的梦想里，没有房子，没有车子，没有票子，也没有稳定的生活。</p>
+<p>我想让世界知道，我们这一群上个世纪末、最后十年出生的一代人，我们这一群曾经你们口中的、垮掉一代的 90 后——我们不是另一代人，我们是另一种人。</p>
+<p>也许快餐时代下长大的我们，太急于求成了。可能我们理想得不够纯粹，也现实得不够彻底，这我承认。但是我们并不像上一代人，我们对规则跟稳定，没有崇拜也没有尊重，我们渴望与众不同，我们渴望活出自己的人生。所以不管有多少人向我们兜售所谓的人生经验，我们还是要不顾一切地，跟这个世界死磕到底。</p>
+<p>我知道有很多人在对我说：醒醒吧，看清这个世界。我知道你们嘴里所谓的人生现实、残酷，我都听见了。但是对不起，我永远都不会停下。可能你们会说，说我无知，说我幼稚，可能最后的结尾是头破血流、最后一无所获。可是那又怎么样？人生最遗憾的事，从来都不是失败，而是我本可以。</p>
+<p>所以永不妥协在我这儿，就是拒绝命运的安排，直到它回心转意，拿出我能接受的东西来。</p>
+<p>我叫房琪，出生于 1993 年 2 月 4 号，毕业于 2016 年 6 月 17 日。在今天的这个特殊的毕业礼上，我想跟所有 2012 级的毕业生说：勿忘初心。让我们捍卫我们的梦想，直到现实对我们缴械投降。下一次，世界精彩处见！</p>
+<hr>
+<h2>二、类型定位：自我觉醒类·「重新定义型」</h2>
+<p><strong>一句话点支类</strong>：它不喊「我要做自己」，它抓住<strong>毕业</strong>这个人人必经的临界点，把一个全场都认的词——「成功」——从「赚钱出名」重写成「敢于选择自己想要的生活」，再拿自己「北漂」的这一次，当场把新定义兑现。<strong>它靠「重写一个旧词」立住，不靠喊口号。</strong></p>
+<p><strong>这一篇在库里的位置——自我觉醒类两篇两种骨架</strong>：</p>
+<div class="tw"><table><thead><tr><th>篇目</th><th>骨架</th><th>靠什么推进</th><th>翻新对象</th></tr></thead><tbody><tr><td>刘媛媛《不作不会活》</td><td>格子突围型</td><td>画一个「格子」，讲从哪一步跨出去</td><td>翻新一句流行语（no zuo no die → no life）</td></tr><tr><td><strong>房琪《我们毕业了》</strong></td><td><strong>重新定义型</strong></td><td><strong>毕业临界点 + 重写「成功」+ 用「北漂」兑现</strong></td><td><strong>翻新一个共识词（成功＝赚钱出名 → 敢于选择）</strong></td></tr></tbody></table></div>
+<p>两篇是同一手法（「先认同一个全场共识，再翻新」）的两个落点：刘媛媛翻的是一句流行语，房琪翻的是一个词「成功」。房琪这篇比《不作不会活》多一样关键东西——<strong>她有一个属于自己的完整临界点（毕业、北漂）</strong>，所以不用借林义杰，用自己的行动就能把观点兑现。这也是自我觉醒类里<strong>最容易被素人直接迁移的一篇</strong>：人人都有过一次「告别 + 转身」的临界点。</p>
+<hr>
+<h2>三、构造结构</h2>
+<p><strong>一句口诀</strong>：<strong>补假条 → 忆群像 → 压金句 → 三连问 → 重定义 → 我兑现 → 升一代 → 口号收</strong></p>
+<div class="tw"><table><thead><tr><th>板块</th><th>功能</th><th>技术</th><th>篇幅占比</th></tr></thead><tbody><tr><td>请假条开场</td><td>用一个「补假条」的动作宣告身份转变，破冰</td><td>道具／仪式感开场，一句「返校时间：永不」直接立住</td><td>约 6%</td></tr><tr><td>忠告四连</td><td>幽默段子炒热气氛、降低防御</td><td>自嘲 + 损人式幽默（防火防盗防师兄）</td><td>约 12%</td></tr><tr><td>毕业群像</td><td>四个具体画面唤起全场「舍不得」的共鸣</td><td>意象排比，每句落在一个具体物件或动作上</td><td>约 25%</td></tr><tr><td>金句收束</td><td>把情绪压成一句话，转场</td><td>化用古风做现场记忆点</td><td>约 5%</td></tr><tr><td>十字路口三连问</td><td>把「舍不得」升级成「怎么选」的现实困境</td><td>三组二选一，逼全场代入</td><td>约 8%</td></tr><tr><td>第一堂课问答</td><td>全篇转折核心：旧定义 → 新定义</td><td>先立全场共识（成功＝赚钱出名）再翻新</td><td>约 18%</td></tr><tr><td>北漂宣言 + 90 后「另一种人」</td><td>用「我」的行动兑现新定义</td><td>自证，把「敢于选择」落到具体选择（来北京）</td><td>约 14%</td></tr><tr><td>死磕到底 + 拒绝命运</td><td>把个人宣言升维成一代人宣言</td><td>排比 + 否定句式</td><td>约 10%</td></tr><tr><td>收尾口号</td><td>落回全场毕业生，给出口号</td><td>收束金句 +「下一次世界精彩处见」</td><td>约 2%</td></tr></tbody></table></div>
+<p><strong>关键顺序</strong>（三条）：①<strong>先「舍不得」再「怎么选」</strong>——先把情绪铺满（群像四个画面），再抛选择，选择才痛；一上来就谈选择是干讲道理。②<strong>先立旧定义再翻新</strong>——先让全场点头「成功＝赚钱出名」，翻转才有力（同《不作不会活》改流行语的手法，库里第二例）。③<strong>先「我」后「我们」</strong>——先讲自己北漂这一次，再升成「一代人」；没这一步是个人励志，升这一步才接得住全场毕业生。</p>
+<hr>
+<h2>四、可学的优点</h2>
+<h3>结构层（5 条）</h3>
+<ol><li><strong>用一件「道具／仪式」开场定身份</strong>。「补一张请假条，返校时间永不」——一个动作就把「我毕业了」说尽，比张口喊「我毕业了」高一个段位。素人写转型稿，先找一件能代表「身份切换」的具体物件或动作。</li><li><strong>先群像后个人</strong>。先讲「我们都有的舍不得」（课本、联谊、散伙饭），再讲「我自己的选择」。全场先共鸣、后跟随。</li><li><strong>把抽象词重新定义一遍当发动机</strong>。「成功」从「赚钱出名」翻成「敢于选择想要的生活」，全文就靠这一个翻转往前推（同《不作不会活》改「no zuo no die」）。</li><li><strong>二选一连问逼代入</strong>。三组二选一把「毕业」这个虚词变成每个人的具体处境，观众躲不掉。</li><li><strong>个人升维成一代人</strong>。「我们不是另一代人，我们是另一种人」——把「我北漂」升成「90 后宣言」，也接住了全场毕业生。</li></ol>
+<h3>句子层（6 条）</h3>
+<ul><li>道具句式：「补一张请假条，请假时间 6 月 17 号，返校时间永不，请假原因毕业。」</li><li>群像金句：「下一个秋天，那间你们总是想逃开的教室依然会坐满了人，只是再也不可能是我们。」</li><li>压情绪金句：「还未配妥剑，出门便已经是江湖了。」</li><li>翻转金句：「人生最遗憾的事，从来都不是失败，而是我本可以。」</li><li>升维金句：「我们不是另一代人，我们是另一种人。」</li><li>收束口号：「让我们捍卫我们的梦想，直到现实对我们缴械投降。下一次，世界精彩处见。」</li></ul>
+<hr>
+<h2>五、不能照抄的部分（风险提示）</h2>
+<ul><li><strong>身份素材门槛</strong>：这是「应届毕业生」专属视角，毕业季语境。素人若已离开校园多年，不能硬穿学士服、硬讲「我毕业了」，只能迁移「我人生里某一次告别 + 转身」这个临界点（辞职、转行、离开家乡都行）。</li><li><strong>语境时效</strong>：「垮掉的一代 90 后」是 2016 年语境，现在照搬显旧；「北漂」「梦想不能当饭吃」也偏老。可迁移的是「把一代人被贴的标签翻过来」这个动作，不是这些词本身。</li><li><strong>时长压缩</strong>：原演讲约 8 分钟。5 分钟稿要砍——保留请假条开场 + 群像（2-3 个画面）+ 旧定义翻新 + 我的一次选择 + 口号收；砍掉忠告四连和部分群像铺陈。</li><li><strong>题材雷同风险</strong>：毕业季是重灾区。房琪能突围，靠的是「重新定义成功」这个翻新动作，不是煽情本身——素人只学眼泪、不学翻新，就成了最普通的毕业稿。</li><li><strong>现场性</strong>：这篇有大量现场互动（笑声、鼓掌），逐字稿里的语气词（「呢」「呀」「大叔」）是表演的一部分，念稿时别照本宣科。</li></ul>
+<hr>
+<h2>六、一句话特点</h2>
+<p>抓住「毕业」这个人人必经的临界点，把「成功」从「赚钱出名」重写成「敢于选择自己想要的生活」，再拿自己「北漂」的行动当场兑现。</p>
+<hr>
+<h2>七、备注（转写差异，未擅改）</h2>
+<ul><li>底本取「超星慕课 + 微信公众号」两版完整逐字稿互校；百度文库、陕西青年职业学院转载版为节选，作交叉核对。</li><li>「笑靥如花」有的转载误作「笑魇如花」，本范本按「笑靥」校正。</li><li>「还未配妥剑」有版本作「还未配好剑」，通行为「配妥剑」，取「配妥剑」。</li><li>「但是离开了也挺好啊。离开了，我们再也不用……」一处：部分转载作「离开了不怎么」，当系口误／漏字，按语义校正。</li><li>个别版本开头直接自我介绍，缺「请假条」段——完整版以「补一张请假条」开场，本范本取完整版。</li><li><strong>按 2026-11-20 主人调整的目的，本篇只做名篇入库与拆解，不反推触发问题、不出候选题、不等定稿</strong>（题库已于 2026-11-19 闭环）。</li></ul></section><section id="f12"><h1>范本-励志类-崔万志《不抱怨，靠自己》</h1>
+<ul><li><strong>成稿方向</strong>：励志类</li><li><strong>支类</strong>：命运抗争型（苦难清单型；<strong>励志类第二篇，与刘媛媛《寒门贵子》的「判决反驳型」相对</strong>）</li><li><strong>作者 / 出处</strong>：崔万志（1976 年生，安徽肥东人，出生时脐带绕颈致难产、脑部缺氧造成脑瘫，口齿不清、行走不便），安徽卫视《超级演说家》第三季（2015-03-21 起，2015-06-13 收官），乐嘉战队。本篇讲于 2015-05-16 突围赛（组内六进一），崔万志凭此挺入决赛，最终获年度亚军（冠军林正疆、季军余崇正）</li><li><strong>传播</strong>：金星当场起立致敬，三位导师给 10 分、乐嘉打 45 分；全网播放量巨大（有公众号称 7 分钟视频全网播放超 50 亿次，属夸张但可见传播之广），崔万志凭此被称为「旗袍先生」</li><li><strong>视频（主）</strong>：<a href="https://www.bilibili.com/video/BV1cG4y157DX" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1cG4y157DX</a> （B站【不要抱怨，一切靠自己】2022-11-22 上传，3.3万播放，已验可播）</li><li><strong>视频（备用）</strong>：优酷 安徽卫视《超级演说家》官方版（百度百科引用，2015-10-28 上传，直链待补充）；新浪微博原发短链 t.cn/RUmwzBn</li><li><strong>文本来源比对</strong>：微信公众号全文页（两版）+ 简古成语网 + 第一范文网 + 大数跨境，五源比对逐字稿基本一致（个别用字差异见文末备注）</li><li><strong>登记</strong>：2026-11-25 入库，名篇宝库第 12 篇</li></ul>
+<blockquote><strong>篇名说明</strong>：本篇网络流传题为《不抱怨，靠自己》（亦有《不抱怨 靠自己》《不抱怨靠自己》），优酷官方标题为《不抱怨,靠自己》。<strong>季军/亚军</strong>：多源（百度百科、互动百科、佛山日报）一致确认——第三季冠军林正疆、亚军崔万志、季军余崇正；《不抱怨，靠自己》是突围赛代表作，总决赛讲的是另一篇（对儿子谈「做一个好人比做一个成功的人更重要」）。</blockquote>
+<hr>
+<h2>一、原文（转写）</h2>
+<p>我出生在一个肥东县的一个农户家庭。出生的时候脚先落地，头被卡在里面了，一连几个小时都下不来。我出生的时候没有呼吸，然后赤脚医生就逮着我的腿，头朝下，使劲地抖，一直抖了十个小时，我才有了第一声微微的哭泣。就这样，我活了下来。</p>
+<p>我九岁的时候上小学，我记得从我家到小学之间有一条沟，别人很容易就跨过去，我就跨不过去。我也不愿意我的父母天天背着我、送我上学，我试着蹲下去，然后趴在地上，然后爬下去，然后再爬上来。哎，我再看——我过去了。也许上天从我小的时候，就告诉我：人生没有过不去的坎。</p>
+<p>可是我上高中那年，我中考的分数在我们县里名列前茅，我被一个重点高中录取了，把学费也交了，床单也铺了。突然间被校长发现了，校长就很惊讶地看着我：我们学校怎么来了一个残疾人？然后在几分钟之内，把我和我父亲，以及我的行李，踢到校门之外，然后指着我说：就算你考上大学，也没有学校要你，你还耽误我一个名额。我爸当时就跪了下来，一跪就是两个小时。</p>
+<p>我恨，我恨，我恨！我恨命运对我这么不公平，为什么？为什么？为什么？我爸用双手捧着我的脸，对我说：万志，你听着，没有为什么，抱怨没有用，书还要不要读？我说：要。我爸说：那我们回家吧，一切靠自己。</p>
+<p>我上大学的时候，我真的害怕没有大学收我，我选择一个比较偏僻的、离我们家里很远很远的一所大学，很幸运，我被录取了。</p>
+<p>大学毕业以后，我和所有的大学毕业生一样，面临着找工作。我天天跑人才市场，我投了上百份简历，没有一家单位要我。我记得最后一次，我很早很早就去排队，我排在第一位，然后面试的招聘官看着我，指着我就说：你快走开，你快走开，别挡着后面的人。</p>
+<p>从那以后，我再也没有去找工作。那天走在大街上，风好大，我的眼泪再也忍不住地滚了下来，我心里非常非常的绝望。我要养活我自己！我要养活我自己！我要养活我自己！那个声音就在我心里嘣嘣嘣地敲打着我。我就想起了我父亲的话：抱怨没有用，一切靠自己。</p>
+<p>我改变不了现实，我就改变我自己。我已经不在乎别人对我的看法，也不再抱怨，甚至不再难过。我去摆地摊，我卖旧书、卖卡片，我一顿饭当两天吃，就这样坚持了半年，我开了自己的一个小书店，后来开音像店、开超市、开网吧。我的书店被烧过，我的超市被偷过，我的网吧被拆了一次又一次。</p>
+<p>后来我又开始开网店，我把我的几年积蓄的二十多万，一下子亏光了。再后来我又开，又成立自己的电子商务公司，然后欠了外债四百万。但是所有的委屈、所有的挫折、所有的痛苦，我埋藏在心里，我说不出，我也不想说，因为我知道：抱怨没有用，一切靠自己！</p>
+<p>就这样，我坚持、坚持、坚持下去，一直把我们的旗袍做到天猫第一名。</p>
+<p>走到今天，我回头再看，看我走过的这些经历，这些挫折，原来都是上天对我最好的安排。</p>
+<p>世界是一面镜子，照射着我们的内心。我们内心是什么样子，这个世界就是什么样子。选择抱怨，我们的内心就充满着痛苦、黑暗和绝望；选择感恩，我们的世界就充满着阳光、希望和爱。</p>
+<p>（现场反应：金星激动起立致敬，全场掌声不断；崔万志口齿不清、讲得吃力，反而加重了每一句的分量）</p>
+<hr>
+<h2>二、类型定位：励志类·「命运抗争型」</h2>
+<p><strong>一句话点支类</strong>：它不喊「我很努力」，它把命运给的每一记重拳——出生窒息、过沟、被赶出校门、投简历被拒、创业屡败——一件一件摆在台面上，再用父亲那句「抱怨没有用，一切靠自己」一次一次接住，最后归到「世界是一面镜子」。<strong>它靠「苦难清单 + 一句回声」立住，不靠喊口号。</strong></p>
+<p><strong>这一篇在库里的位置——励志类两篇两种骨架</strong>：</p>
+<div class="tw"><table><thead><tr><th>篇目</th><th>骨架</th><th>靠什么推进</th><th>对手是谁</th></tr></thead><tbody><tr><td>刘媛媛《寒门贵子》</td><td>判决反驳型</td><td>外面一个判决「寒门再难出贵子」，我用自己这个反例推翻它</td><td>一句话（一篇帖子）</td></tr><tr><td><strong>崔万志《不抱怨，靠自己》</strong></td><td><strong>命运抗争型</strong></td><td><strong>命运给的一串苦难清单，我用父亲一句话一次次接住</strong></td><td><strong>命运本身（一件件真实苦难）</strong></td></tr></tbody></table></div>
+<p>两篇都归励志，但对手不同：刘媛媛的对手是「别人的判决」（一句话、一篇帖子），崔万志的对手是「命运的不公」（一件件真实的苦难）。刘媛媛靠结构压强赢，崔万志靠真实身世 + 一句回声赢。崔万志这篇是励志类里「身份即素材」的极端——他的残疾、身世本身就是最大的不可复制资产，也恰恰是最大的照抄风险。</p>
+<hr>
+<h2>三、构造结构</h2>
+<p><strong>一句口诀</strong>：<strong>报苦难 → 过一坎 → 被赶 → 被拒 → 接一句 → 屡败 → 登顶 → 镜子收</strong></p>
+<div class="tw"><table><thead><tr><th>板块</th><th>功能</th><th>技术</th><th>篇幅占比</th></tr></thead><tbody><tr><td>出生窒息（脚先落地、抖十小时）</td><td>开场定「命苦」基调，一句「我活了下来」设悬念</td><td>生来就难，不卖惨，一句带过</td><td>约 8%</td></tr><tr><td>过沟（蹲下→趴下→爬）</td><td>第一次点题「人生没有过不去的坎」</td><td>用一件童年小事把大道理具体化</td><td>约 6%</td></tr><tr><td>被赶出重点高中 + 父亲下跪</td><td>全篇最痛的一段，第一次出现「抱怨没有用」</td><td>父亲下跪两小时 + 一句原话，双重复合压强</td><td>约 22%</td></tr><tr><td>投简历被拒 + 大哭</td><td>把「不公」从学校延续到社会，情绪谷底</td><td>「你快走开」+「我要养活我自己」三连</td><td>约 14%</td></tr><tr><td>摆地摊创业</td><td>第一次「靠自己」落地</td><td>卖旧书卡片，一顿饭当两天吃</td><td>约 12%</td></tr><tr><td>屡败清单（烧/偷/拆/亏/欠）</td><td>把挫折一口气报完，不留「我已经很惨了」的空</td><td>短句连排，不解释、不诉苦</td><td>约 12%</td></tr><tr><td>登顶（旗袍天猫第一）</td><td>一句话交代结果，不渲染</td><td>结果极简，反差由前面垫</td><td>约 6%</td></tr><tr><td>升华（世界是一面镜子）</td><td>把个人苦难升成普世道理</td><td>对比句收束（抱怨→黑暗；感恩→阳光）</td><td>约 20%</td></tr></tbody></table></div>
+<p><strong>关键顺序</strong>（三条）：①<strong>先摆苦难再给答案</strong>——每一段苦难都不解释、不抱怨，直接甩出来，攒到最痛处（父亲下跪、投简历被拒）才第一次给答案「抱怨没有用，一切靠自己」。②<strong>父亲那句话先听后用</strong>——高中段就出现，但崔万志不当回事，直到走投无路大哭时才「想起」并真正用上；话要两次出现，第二次出现才是转折。③<strong>先到谷底再登顶</strong>——创业屡败（烧/偷/拆/亏/欠）必须排在「天猫第一」之前，且一笔带过不卖惨，直接落到「坚持坚持坚持」。</p>
+<hr>
+<h2>四、可学的优点</h2>
+<h3>结构层（5 条）</h3>
+<ol><li><strong>用一个不断回响的句子当锚</strong>。「抱怨没有用，一切靠自己」在高中、求职、创业三段反复出现，全篇不散。素人写励志稿，先找到那句「救过你的话」，让它从头响到尾。</li><li><strong>苦难清单式推进</strong>。不写一个完整故事，而是把一生苦难一件件快速报出来（窒息→过沟→被赶→被拒→屡败），密度本身压人。</li><li><strong>答案先藏后出</strong>。父亲的话高中就给了，但他不当回事，直到走投无路才「想起来」；转折点落在「想起」上，比直接说教有力。</li><li><strong>登顶前必先压到谷底</strong>。天猫第一前，先把书店被烧、超市被偷、网吧被拆、亏 20 万、欠 400 万甩完。</li><li><strong>结尾用一个意象升维</strong>。「世界是一面镜子」，把个人苦难升成普世道理，不喊「我很励志」。</li></ol>
+<h3>句子层（6 条）</h3>
+<ul><li>全文锚点：「抱怨没有用，一切靠自己」（反复出现）</li><li>点题句：「人生没有过不去的坎」（过沟段）</li><li>转折金句：「我改变不了现实，我就改变我自己」</li><li>三连排比：「所有的委屈、所有的挫折、所有的痛苦，我埋藏在心里」</li><li>收尾意象：「世界是一面镜子，照射着我们的内心」</li><li>对比收束：「选择抱怨，我们的内心就充满痛苦、黑暗和绝望；选择感恩，我们的世界就充满阳光、希望和爱」</li></ul>
+<hr>
+<h2>五、不能照抄的部分（风险提示）</h2>
+<ul><li><strong>身份素材门槛（最硬）</strong>：崔万志的残疾、窒息出生、父亲下跪、创业欠债 400 万，是真实且极端的身世，素人绝对没有，也绝不能编。励志稿里「越惨越燃」是双刃剑——没有等量级的真实遭遇，照这套「报苦难清单」会显得卖惨、用力过猛。</li><li><strong>情感压强风险</strong>：全篇靠「惨」压人，素人若照搬，容易滑向「比惨」；可迁移的是「一句回声 + 清单推进」的骨架，不是苦难本身。</li><li><strong>语境时效</strong>：2015 年的「网店、网吧、天猫第一」是时代印记，现在照搬显旧。</li><li><strong>时长压缩</strong>：原稿约 7 分钟。5 分钟稿要压——保留出生 + 过沟（快速）+ 被赶出校门（核心）+ 投简历被拒 + 一句回声 + 镜子收；创业段可合并为一笔。</li></ul>
+<hr>
+<h2>六、一句话特点</h2>
+<p>把命运给的每一记重拳一件件摆上台面，再用父亲那句「抱怨没有用，一切靠自己」一次一次接住，最后落到「世界是一面镜子」。</p>
+<hr>
+<h2>七、备注（转写差异，未擅改）</h2>
+<ul><li>底本取「微信公众号」两版完整逐字稿互校；简古成语网、第一范文网、大数跨境版作交叉核对，五源一致。</li><li>「从我家到小学之家有一条沟」一处：部分转载作「之家」，公众号通顺版作「之间」，按语义取「之间」。</li><li>「残疾人」一处：极少数转载作「残废人」，系早年转写用字，本范本取「残疾人」。</li><li>「嘣嘣嘣」：部分转载作「蹦蹦蹦」，系拟声词差异，取「嘣嘣嘣」。</li><li><strong>按 2026-11-20 主人调整的目的，本篇只做名篇入库与拆解，不反推触发问题、不出候选题、不等定稿</strong>（题库已于 2026-11-19 闭环）。</li></ul></section><section id="f13"><h1>范本-生命健康类-周西《滚蛋吧，肿瘤君》</h1>
+<ul><li><strong>成稿方向</strong>：生命健康类</li><li><strong>支类</strong>：现身说法型（用亲身患病的真实经历警示珍惜健康；<strong>库里第一篇「生命健康类」，也是第一个「用疾病/生死当素材」的支类</strong>）</li><li><strong>作者 / 出处</strong>：周西（90 后，江苏苏州人，前互联网创业者，后转行律师、彼时实习期未拿执业证），北京卫视《我是演说家》第三季（2016-07-08 开播，2016-10-14 收官），鲁豫战队。本篇讲于第十三期「排位争夺赛」第二集，2016-09-30 播出</li><li><strong>传播</strong>：以全场最高票赢得排位赛；演讲视频刷屏全网，人民日报、共青团中央转发评论；导师鲁豫、乐嘉泪洒现场，谏言团团长王刚情绪激动高呼「滚蛋吧，肿瘤君」，同组选手许吉如亦落泪。后因住院治疗缺赛总决赛（马丁替补进决赛，四强为许吉如、熊浩、董仲蠡、马丁）</li><li><strong>视频（主）</strong>：<a href="http://mp.weixin.qq.com/s?__biz=MzI1MTQ3NDg1NA==&amp;mid=2247494038&amp;idx=1&amp;sn=e8e52a9a881babe15362581ca08871dd&amp;chksm=e86af6f9b65d85b8af53e5e31a6dc278302a4ec09a9129018081cfd03b0825f7d22e7f5fcac6#rd" target="_blank" rel="noopener">微信公众号「北京卫视我是演说家」篇</a>（来源标注为腾讯视频，含内嵌视频 + 全文，可点开）</li><li><strong>视频（备用）</strong>：今日头条文章页（含视频 + 全文）<a href="https://www.toutiao.com/article/6339942907877851393/" target="_blank" rel="noopener">https://www.toutiao.com/article/6339942907877851393/</a> ；海峡网报道页（含视频 + 个人资料）<a href="https://www.hxnews.com/news/yl/zyjm/201610/11/1082242.shtml" target="_blank" rel="noopener">https://www.hxnews.com/news/yl/zyjm/201610/11/1082242.shtml</a> ；腾讯视频官方单集直链<strong>待补充</strong>（多篇公众号均标注「来源：腾讯视频」，确认官方版存在）；B 站检索被同名电影《滚蛋吧！肿瘤君》内容淹没，周西演讲独立条目未确认（「转载滚蛋吧 肿瘤君 求硬币」16:27 未逐帧核验）</li><li><strong>文本来源比对</strong>：微信公众号（两版，平安类账号版 + 北京卫视我是演说家版）+ 今日头条 + 天达共和律所官网 + 爱范文（f42.cn）四源逐字稿互校，大众网泰安版为节选作交叉核对；个别用字差异见文末备注</li><li><strong>登记</strong>：2026-11-27 入库，名篇宝库第 13 篇</li></ul>
+<blockquote><strong>篇名 / 病情澄清</strong>：网络流传题名《滚蛋吧，肿瘤君》（节目内王刚亦高呼此语，故沿用）。<strong>重要</strong>：演讲中「卵巢癌」是当时的疑似诊断——B 超示「左侧卵巢 9.6cm×6.6cm 囊实性包块」、CA125 指标 207.8（正常 35），医生口头判断「恶性可能很大」。<strong>后续转上海专科医院复查，最终确诊为良性卵巢巧克力囊肿（子宫内膜样囊肿），并非恶性肿瘤</strong>，她接受了保留生育功能的手术、恢复良好。引用时绝不能把她说成「卵巢癌患者」或传播「周西因癌去世」的误传（详见文末备注）。</blockquote>
+<hr>
+<h2>一、原文（转写）</h2>
+<p>大家好，我是一名女生，大家一眼就能看到。我们女生每个月的那几天，最讨厌听到的四个字是什么？多喝热水。对。举个例子，就像我，一个月 25 天都雷厉风行，赤裸裸的女汉子一条；可是一到剩下的那 5 天，我就泪洒满地，然后痛得满地打滚，恨不得变成一个坐在马桶上的林黛玉。你说多喝热水有什么用啊，秋实哥。</p>
+<p>就在上周，我刚录完节目，我居然因为这件事，拨打了我人生的第一次 120。突然一阵熟悉的感觉从我下腹传来，我想：完了，又来了。可是这一次，好像跟以往每一次都不同。我三分钟之后就觉得眼前一黑，我立刻拨打了 120 电话。我特别害怕，因为我痛得站不起来。我一边匍匐着向前，因为我害怕我打不开那个门，他们进不来，就像一个身负重任的战士一样。</p>
+<p>等到他们来了之后，把我送到医院，我已经晕倒了。等我再醒来的时候，我床边围了特别多的人。他们问我怎么了，我说痛经，特别不好意思。男医生听了之后，笑一笑，然后走了；女护士听了之后，点点头，拼命地表示理解。然后我就挂了止痛水，挂了三个小时之后，我就想灰溜溜地逃跑。那天急诊的病人病情都特别严重，就我一个人跟那儿什么事儿都没发生一样。</p>
+<p>就在我这样子准备逃跑的时候，护士跟我说：站住，先去做一个 B 超。我想，我都到医院了，我怎么着也得消费吧，我说行，那我就去。我还心里想着第二天要去上海出差。躺在床上，突然护士跟我说：你别动。她说你这儿长了个包块。我非常不可思议，我都没反应过来。她说：你的左侧卵巢，长了一个 9.6 厘米乘以 6.6 厘米的囊实性包块。也就是说，此刻，这个跟拳头一样的小球，现在它就在我这个地方，跟我一样安静地站在这个舞台上。</p>
+<p>我拿着化验单去问医生，我说这什么意思，我看不懂。他说你刚送过来的是不是？我说是。他说：你这个包块特别大，它可能病变，你赶紧去做手术，去确定它是良性的还是恶性的。我脑子轰的一下就炸了。我说恶性是什么意思？他说：卵巢癌，先做检查吧，别想了。</p>
+<p>这个周一的凌晨三点，我拿着我的单子，坐在空无一人的医院走廊上，瘫倒在椅子上，脑子里只有一个字——「癌」。</p>
+<p>如果让我把时间再往回倒一点。一个星期前，我也在这录节目，我在试穿旗袍，第二轮讲的是工匠精神。当时我跟编导开玩笑，我说你看我都胖了。他们说哪有，你就是小肚子起来了。但是我从来没有意识到，腹胀，它可能是卵巢癌的症状之一。一个月前，我还是因为生理期疼痛在床上痛得直打滚，我没有想到，可能那个时候，这么大的石块，它可能还是个乒乓球大小。再往前，10 个月前，我做过一次体检，那个时候显示我子宫回声不均，需要吃一些中药去调理。我喝了一个月的中药，但是我没有去复检。</p>
+<p>而这一整年，我几乎没有在当天睡着过。熬夜一点、两点甚至到三点，都成了我的家常便饭。我好像永远放不下我的手机，关不掉我的电脑，丢不了我的工作。</p>
+<p>让我再想一想。2015 年的 1 月 16 日，34 岁的歌手姚贝娜，因为身患乳腺癌，永远地离开了这个世界；1 月 28 日，27 岁的女警杨先文，因为肠癌晚期，昏迷之后就再也没有醒过来；2015 年的 3 月，刚刚从中山大学毕业 4 个月、加入百度的程序师林涛海，因为连续工作 48 个小时，猝死在睡梦中；刚刚过去的 2016 年 6 月，天涯的副主编金波，猝死在地铁。</p>
+<p>而直到这个周一之前，26 岁的我，都从来没有想过，我和「癌」这个字，会有一丝一毫的关系。</p>
+<p>那天凌晨，我挂完水出来，因为打过止痛针，我什么事都没有。我觉得这一切，好像世界跟我开的一个玩笑，我做了一个梦。但是我脑子里有两个小人在打架。一个小人跟我说：没事，你年轻，说不定还误诊；就算真的有什么事，我们去做检查，是良性的，没关系。另外一个小人就待在角落里，他说：周西，你完了。</p>
+<p>我在那个时候特别想给我妈打电话。我拨出去刹那，我就点了取消。凌晨三点，我不想让她担心。但是我不知道我能做些什么。我一个晚上没有合眼。我甚至第二天照常去上海开了个会，然后晚上回到了苏州家里。</p>
+<p>我妈突然看到我，她已经不惊讶了，因为这一年我都在飞来飞去，她习以为常。她说：呦，我们家大明星回来了。我说：妈妈，我跟你说个事。她说：有屁快放。我说：妈，你觉得我肚子大吗？我妈一脸欣喜，她说：你刚刚被我催婚，你就有了？孩子爸是谁？我说：妈，我长了个肿块。我妈那笑，当时就僵住了，然后脸唰的一下下来。我头一次看到，一个人眼睛里的光，瞬间可以熄灭。</p>
+<p>她就不停地搓着手，她说：没事没事没事，妈妈的朋友长过这些东西，他们去做了手术都没事，咱们就是大了一点，没事没事。然后她说：你饿吗？你这么晚回来，要不妈妈去给你做点饭。转身进了厨房，我就看到她的肩膀，不停地在颤抖。</p>
+<p>第二天，我去拿我的血检报告。一个标注了癌症的指标，那个指标正常人的值是 35 单位每毫升，我是 207.8，6 倍。我妈看了之后说：我去上个厕所。一分钟、两分钟、十分钟，她都没有回来。等她再回来的时候，眼睛就肿得跟什么似的，然后说：哎呦，我刚刚洗了脸，水到眼睛里了。</p>
+<p>然后那天晚上她跟我一起。她问我，她看我在被子里写稿子，她说：要妈妈陪陪你吗？你是在写自己吗？她说：你写自己就对了。她说：你就要告诉那些听你演讲的那些观众们，什么都跟你反着来。我说：妈妈，他们还说我好看呢，这也跟我反着来吗？我妈就摸着我的手说：你就知道臭美。然后她说：我女儿这么好看，怎么会得癌症呢？然后她慢慢地就埋下去睡着了。因为前一天我知道她一定没有合眼。我看着她熟睡的样子，我的脑子里就跟电影小片一样，不停地在过。</p>
+<p>我有很爱的工作，有非常爱我的朋友，有非常爱我的父母。他们什么都好，就有一点不好，他们太爱哭了。不像我，特别铁石心肠，每次都是我安慰他们。我说：我这么可爱，怎么可能会得癌呢？</p>
+<p>我有特别喜欢的人，他像太阳一样闪闪发光。他帅气、幽默、内敛，他是所有一切美好的代名词。我一直想，我要努力让他看到：有这么一个女孩喜欢你，她还挺优秀的呢。但是我很庆幸他没有选择我，否则，我可能不能陪他很久。</p>
+<p>我希望我和卵巢癌没有任何关系，因为每一个关心我的人，他们就可以松口气，我也可以把我的路，走得更远一点；我希望我如果真的得了病，不要是中晚期，不要摘我的卵巢，因为我还有，对孕育一个生命最初的那份期待；我希望每一个人，认识我的、不认识我的、喜欢我的、甚至是讨厌我的，这一辈子，永远、永远、永远不要和「癌」有任何一个字沾边；我希望每一个在努力拼搏奋斗的人，在他们满满的行程表里面，留出那么一点点的空隙，为自己的健康考虑；我希望每一个跟我一起爱运动的人，你不要以为你练出了马甲线，你就可以没关系了。一年一次的体检，它已经是我们对自己生命最低的保障和门槛了。</p>
+<p>我希望那些一辈子给自己设下了无数目标的人——我们该上什么样的高中，该上什么样的大学，进什么样的企业——我希望他们问问自己：如果未来和意外，有一天是意外先来，你有没有想过你最想要的是什么？你有没有想过，你能承担得起这份责任吗？</p>
+<p>我更希望那些像我一样，畏首畏尾一辈子，可能都不会对自己喜欢的人说一句「我喜欢你」的人，今天给他发个微信吧；我也希望那些北漂、沪漂、深漂，那些在外为了自己的梦想不断追寻的人，想一想，如果一旦你出了一丁点的伤害，你离家五百里、一千里的父母，是最脆弱的人。</p>
+<p>这世间，没有如果，只有后果和结果。</p>
+<p>我做好了心理准备，不害怕任何结果；我也觉得，我惧怕去承担每一样后果。这也是为什么我觉得，在现在身体还允许的情况下，站在这里的原因。因为我没看开，我不想就此偷偷懒懒地过剩下的一生；我也没有释怀，因为我不能放弃对这世界的每一份喜欢和期待。</p>
+<p>我希望那些和我一样，一路都在迷茫、怀疑自己、甚至质疑自己整个人生的人，你们不要怕。因为我周西，带着一个球，在这儿陪着你们呢。我不怕。滚蛋吧，肿瘤君！</p>
+<p>因为我是周西，永远笑嘻嘻。</p>
+<p>（现场反应：周西讲到对爱情婚姻的向往、对母亲的牵挂时泪洒全场；导师鲁豫、乐嘉落泪；谏言团团长王刚情绪激动高呼「滚蛋吧，肿瘤君」；同组选手许吉如亦落泪。演讲以全场最高票赢得排位赛。）</p>
+<hr>
+<h2>二、类型定位：生命健康类·「现身说法型」</h2>
+<p><strong>一句话点支类</strong>：它不喊「健康很重要」的大道理，它把自己「凌晨三点，一张写满『癌』字的化验单」的真实现场搬上台，再用「我带着一个球站在这儿陪你们」现身说法——健康从一句人人都说、又人人都在熬的口号，变成一个每个人都躲不掉的具体处境。<strong>它靠「真事 + 一场正在进行、结局未卜的病」立住，不靠说教。</strong></p>
+<p><strong>这一篇在库里的位置——生命健康类第一篇，也是第一个「用疾病/生死当素材」的支类</strong>：</p>
+<div class="tw"><table><thead><tr><th>篇目</th><th>骨架</th><th>靠什么推进</th><th>悬念/对手是谁</th></tr></thead><tbody><tr><td>董仲蠡《教育的意义》</td><td>一句质问型（社会现象）</td><td>别人一句「这有啥用」逼我给出答案</td><td>一个质疑（可驳）</td></tr><tr><td><strong>周西《滚蛋吧，肿瘤君》</strong></td><td><strong>现身说法型（生命健康）</strong></td><td><strong>一场「我可能正在死」的真病，逼我把恐惧翻成祝福</strong></td><td><strong>命运本身（不可驳、不可退）</strong></td></tr></tbody></table></div>
+<p>它与励志类崔万志《不抱怨，靠自己》都讲「命运给的苦难」，但方向相反：崔万志是「苦难已过、我赢了」，周西是「结局未卜、我正在怕」。<strong>不确定性本身就是发动机</strong>——观众不知道她到底有没有事，所以每一句都揪着听。这是库里第一篇「演讲还没结束，人还站在生死中间」的稿子，也是最不能照抄的一篇。</p>
+<hr>
+<h2>三、构造结构</h2>
+<p><strong>一句口诀</strong>：<strong>痛经 120 → 查出包块 → 医生判「可能恶性」 → 凌晨三点「癌」字 → 回放（熬夜/腹胀/未复检） → 逝者名单 → 两个小人打架 → 不敢告诉妈 → 妈妈三幕（笑僵/肩膀颤/躲厕所哭） → 我拥有的（工作/朋友/父母/喜欢的人） → 一连串「我希望」排比 → 「没有如果只有后果和结果」 → 带着一个球陪你们 → 「滚蛋吧肿瘤君，永远笑嘻嘻」</strong></p>
+<div class="tw"><table><thead><tr><th>板块</th><th>功能</th><th>技术</th><th>篇幅占比</th></tr></thead><tbody><tr><td>痛经 120 开场</td><td>用「多喝热水」全场共鸣 + 自嘲（女汉子/林黛玉）破冰，再突然翻进「人生第一次 120」</td><td>幽默开场降防御，反差转沉重</td><td>约 10%</td></tr><tr><td>查出包块 + 医生判「可能恶性」</td><td>把「病」从抽象词变成一个具体尺寸（9.6×6.6cm）和一句判决</td><td>具体数字 + 医生原话，制造压强</td><td>约 12%</td></tr><tr><td>凌晨三点「癌」字</td><td>全篇情绪谷底，一个字的蒙太奇</td><td>短句压场，留白</td><td>约 3%</td></tr><tr><td>回放（熬夜/腹胀/未复检）</td><td>把「病」归因到「我自己的坏习惯」，从受害者变责任人</td><td>倒带式自省，三件小事排比</td><td>约 10%</td></tr><tr><td>逝者名单（姚贝娜/杨先文/林涛海/金波）</td><td>把「癌/猝死」从新闻拉近到「和我一样的人」</td><td>他人死亡清单做外部压强</td><td>约 7%</td></tr><tr><td>两个小人打架 + 不敢告诉妈</td><td>呈现真实的心理斗争，不装坚强</td><td>内心独白具象化（两个小人）</td><td>约 8%</td></tr><tr><td>妈妈三幕（笑僵/肩膀颤/躲厕所哭）</td><td>全篇最催泪处，把病痛转成「爱你的人的痛」</td><td>借他人之痛放大自己的痛，细节三幕递进</td><td>约 14%</td></tr><tr><td>我拥有的（工作/朋友/父母/喜欢的人）</td><td>从「怕失去」翻成「我拥有」，转调</td><td>清点式铺陈，为后面「希望」蓄力</td><td>约 8%</td></tr><tr><td>一连串「我希望」排比</td><td>全篇发动机：把个人恐惧翻成给全场每个人的祝福</td><td>排比 + 反身（我希望你…），升维到众生</td><td>约 20%</td></tr><tr><td>「没有如果只有后果和结果」</td><td>全篇金句压舱，从抒情转硬核</td><td>对偶金句，一句定调</td><td>约 3%</td></tr><tr><td>「带着一个球陪你们」 + 收尾</td><td>回到「我」这个活生生的病人，用自嘲收，不卖惨</td><td>首尾呼应「球」，落地一句口号</td><td>约 5%</td></tr></tbody></table></div>
+<p><strong>关键顺序</strong>（三条）：①<strong>先共鸣再翻进深渊</strong>——先让全场在「多喝热水」里笑，再突然「我拨打了人生第一次 120」；不先破冰，后面的「癌」砸下来没有落差。②<strong>先立「我很惨」再立「我拥有」</strong>——先写凌晨三点的癌字、妈妈的三幕泪，攒足「怕失去」；再清点「我有工作、朋友、父母、喜欢的人」，怕失去才有重量。③<strong>先铺「我希望你」再落「我陪你」</strong>——一连串「我希望」都是给别人的祝福，最后一句才回到「我带着一个球陪你们」；先利他再自证，说教翻成陪伴。</p>
+<hr>
+<h2>四、可学的优点</h2>
+<h3>结构层（5 条）</h3>
+<ol><li><strong>用「真病」当发动机</strong>。全篇悬念是「我可能正在死」，观众揪着心听，每一句都有压强。素人写「珍惜/健康/当下/告别」类稿，先找到那个「让你突然害怕失去」的真实瞬间——不一定是病，可以是亲人住院、体检红灯、一次意外。</li><li><strong>开场幽默破冰再翻沉重</strong>。「多喝热水」「女汉子」「林黛玉」先把全场逗笑，再「拨打了人生第一次 120」，反差极大。沉重的稿子更需要一个轻松的开头垫底。</li><li><strong>把抽象的病变成具体尺寸和原话</strong>。不写「我生病了」，写「9.6×6.6cm 的囊实性包块」「医生说可能恶性」「35 单位/毫升，我是 207.8，6 倍」。数字 + 原话是压强的来源，比形容词管用十倍。</li><li><strong>借他人之痛放大自己的痛</strong>。妈妈的三幕（笑僵→肩膀颤→躲厕所哭）比自己哭更有力；逝者名单（姚贝娜、金波）把新闻拉近到身边。写自己的苦，不如写「爱你的人因为你的苦有多苦」。</li><li><strong>把恐惧翻成祝福</strong>。「我希望你…」一连串排比，把「我得了病」的恐惧，翻成给全场每个人的具体提醒，从卖惨变成陪伴。</li></ol>
+<h3>句子层（6 条）</h3>
+<ul><li>开场反差：「我们女生每个月那几天最讨厌听到的四个字是什么？多喝热水。」</li><li>蒙太奇：「脑子里只有一个字——『癌』。」</li><li>自省排比：「我好像永远放不下我的手机，关不掉我的电脑，丢不了我的工作。」</li><li>催泪句：「我妈那笑当时就僵住了，然后脸唰的一下下来，我头一次看到一个人眼睛里的光，瞬间可以熄灭。」</li><li>金句压舱：「这世间，没有如果，只有后果和结果。」</li><li>收尾自嘲：「因为我周西，带着一个球，在这儿陪着你们呢。我不怕。滚蛋吧，肿瘤君！」</li></ul>
+<hr>
+<h2>五、不能照抄的部分（风险提示）</h2>
+<ul><li><strong>身份素材门槛（最硬）</strong>：真的查出肿瘤、被医生判「可能恶性」，是真实且极端的经历，素人绝对没有，也绝不能编。<strong>编造病痛是演讲的底线大忌</strong>，一旦穿帮就是信任崩塌、人设翻车——比写不出稿严重得多。</li><li><strong>健康焦虑边界</strong>：全篇靠「我怕死」压人，素人照搬容易滑向贩卖焦虑、吓唬观众；可迁移的是「珍惜当下 + 给一个具体提醒」，不是疾病和恐惧本身。</li><li><strong>医疗信息要谨慎</strong>：演讲中「卵巢癌」是当时的疑似诊断，<strong>后续确诊为良性巧克力囊肿（子宫内膜样囊肿），不是恶性肿瘤</strong>（见文末备注）。引用时绝不能把她说成「卵巢癌患者」，更不能传播「周西因癌去世」的误传。</li><li><strong>语境时效</strong>：姚贝娜（2015）、金波（2016）等逝者是当年新闻，现在照搬显旧；「北漂、沪漂、深漂」的语境偏老。</li><li><strong>时长压缩</strong>：原演讲约 12 分钟。5 分钟稿要砍——保留开场破冰 + 查出包块 + 妈妈一幕 + 金句 + 收尾；砍掉逝者名单和大部分「我希望」排比（留 2-3 句即可）。</li></ul>
+<hr>
+<h2>六、一句话特点</h2>
+<p>把「健康」这个最容易被说成口号的话题，用自己「凌晨三点一张写满『癌』字的化验单」的真实现场砸实，再靠「我带着一个球站在这儿陪你们」的现身说法，把健康从一个道理，变成一场人人都躲不掉的自我拷问。</p>
+<hr>
+<h2>七、备注（转写差异 + 病情澄清，未擅改）</h2>
+<ul><li>底本取「微信公众号（两版）+ 今日头条 + 天达共和律所官网 + 爱范文」四源完整逐字稿互校；大众网泰安版为节选，作交叉核对。</li><li>「秋实哥」一处：指谏言团成员陈秋实（央视网报道「谏言团成员陈秋实更表示自愧不如」可证），系现场称呼，公众号版、律所版保留，今日头条版省略，本范本按现场版保留。</li><li>「就像一个身负重任的战士一样」：公众号版、律所版有此句，今日头条版无，按完整版保留。</li><li>「跟拳头一样的小球」：今日头条版误作「跟去哪偷一样的小球」，系转写误差，按「拳头」校正。</li><li>「9.6 厘米乘以 6.6 厘米」：公众号版作「9.6 厘米×6.6 厘米」，语义一致。</li><li><strong>广告段已删</strong>：部分公众号版末尾有「保险，虽不能降低疾病发生概率……」一段，系晋级后应广告部要求后加的植入，<strong>非演讲原文</strong>（海峡网周西自述「录制现场并没有广告那一段」），本范本删去不录。</li><li><strong>病情澄清（重要）</strong>：周西演讲时「卵巢癌」为疑似诊断（B 超包块 + CA125 高 6 倍 + 医生口头判断「恶性可能很大」）；后续转上海专科医院复查，最终确诊为<strong>良性卵巢巧克力囊肿（子宫内膜样囊肿）</strong>，非恶性肿瘤，行保留生育功能手术后恢复良好。引用时以医学事实为准，勿把她说成「卵巢癌患者」或传播「周西因癌去世」的误传。</li><li><strong>按 2026-11-20 主人调整的目的，本篇只做名篇入库与拆解，不反推触发问题、不出候选题、不等定稿</strong>（题库已于 2026-11-19 闭环）。</li></ul></section><section id="f14"><h1>范本-社会现象类-林正疆《正义的温度》</h1>
+<ul><li><strong>成稿方向</strong>：社会现象类</li><li><strong>支类</strong>：个案撬动型（用律师亲历的一个真实个案，撬动「刑满释放人员受歧视」这个公共议题；<strong>库里「社会现象类」第二篇</strong>，与董仲蠡《教育的意义》的「一句质问型」凑成社会现象类两支类一对）</li><li><strong>作者 / 出处</strong>：林正疆（台湾律师，1995 年国际大专辩论会最佳辩手，就职台湾昭昀律师事务所），安徽卫视《超级演说家》第三季（2015-03-21 开播，2015-06-13 收官），窦文涛战队。本篇讲于总决赛冠军之夜第一轮，2015-06-13 播出</li><li><strong>战绩</strong>：凭此进入冠亚军争夺战，第二轮《法律的极限》夺冠（冠军林正疆、亚军崔万志、季军余崇正）。金星评价「能让人思考的演讲」；窦文涛本建议他第一轮讲《法律的极限》，他坚持先讲《正义的温度》——「想把这视频送给即将出狱的少年做礼物」</li><li><strong>视频（主）</strong>：<a href="https://www.bilibili.com/video/BV1ak4y1x7B5" target="_blank" rel="noopener">B站【演讲】林正疆：正义的温度</a>（07:15，19.4 万播放，UP主「辩论爱好者」2023-05-31，已核验为本场）</li><li><strong>视频（备用）</strong>：B站 <a href="https://www.bilibili.com/video/BV1pk4y1R7LN" target="_blank" rel="noopener">BV1pk4y1R7LN</a>（07:19）、<a href="https://www.bilibili.com/video/BV1Pc411u7sL" target="_blank" rel="noopener">BV1Pc411u7sL</a>（13:01 含点评）、搜狐视频合集页 <a href="https://my.tv.sohu.com/pl/9437946/index.shtml" target="_blank" rel="noopener">https://my.tv.sohu.com/pl/9437946/index.shtml</a> 。腾讯视频 v.qq.com 官方单集直链<strong>待补充</strong>；抖音/快手短链未取得稳定可点开直链，标<strong>待补充</strong></li><li><strong>文本来源比对</strong>：微信公众号「水清木华journal」版（最全）+「Dr CLUB」版 +「中国智慧」版 + 百度文库版 + 第一范文网版，五源逐字互校，主体完全一致（差异见文末备注）</li><li><strong>登记</strong>：2026-11-28 入库，名篇宝库第 14 篇</li></ul>
+<blockquote><strong>篇名 / 文本误标澄清（重要）</strong>：本篇正宗内容为「少年犯 + 黄丝带」版本，结尾金句「He's not bad, he's my brother 他不坏，他是我兄弟」。<strong>网上存在一篇同题异文</strong>：微信公众号「争鸣辩论网-阿辩」等标题也叫「正义的温度」，实为林正疆<strong>另一篇</strong>演讲——「医生与植物人妻子离婚案」，落点「胜败之外还有圆满」（即 B站《胜败之外》BV1is4y1T7Qn），被误冠「正义的温度」标题。引用时务必核对是否「少年犯 + 黄丝带」版本。</blockquote>
+<hr>
+<h2>一、原文（转写）</h2>
+<p>在律师生涯中，有个年轻人让我一直难以忘怀。第一次看到他，是在九年前，那年他十六岁，因为偷窃而被起诉。当时他神情漠然，他的母亲在一旁不断咒骂他，然后对我鞠躬，诚恳地说：「林律师，拜托你了。」</p>
+<p>之后几年，我和这个年轻人结下不解之缘。每隔一段时间，我总会接到他母亲的电话，一方面不断埋怨儿子为什么总是不学好，一方面再度请求我出手为这个年轻人辩护。从一开始九年前的偷窃案，到后来八年前的诈骗案，最后，五年前，他成了抢劫犯。我从一开始认为年轻人难免犯错，到后来苦口婆心劝他要好好改过，到了他第三次犯罪，看他一脸不在乎的表情，我终于动怒了。</p>
+<p>我严厉地对他说：「你为什么总是不学好？你以为你在打电动玩具啊？把犯罪当成是关卡，破了一关再挑战下一关吗？」</p>
+<p>他吓了一跳，有点尴尬地说：「林律师，你会帮我解决这一次的官司对不对？我知道你有本事帮我的，对吧？」</p>
+<p>我的怒气越来越高，对他说：「那可未必。我对你非常失望，我可以不接你的案子。」</p>
+<p>年轻人听了有点着急，对我说：「这样对我不公平。」</p>
+<p>我笑了笑，回答他说：「你的所作所为，对你妈妈难道就公平吗？她这么担心你，为什么你总是要让她失望？」</p>
+<p>年轻人愣了一会儿，眼神突然变得空洞又失落。他说：「就算我有勇气改过，可是也没人有勇气接受我。我犯过罪再回到学校，就像是个异类。我想好好做人，可是学校里谁的东西不见了，老师同学就怀疑是不是我拿的；我说不是，他们就逼我打开书包让他们搜；搜不到东西，不但没人要跟我道歉，反而还在我背后议论纷纷。邻居家里遭小偷，警察也跑来我家问是不是我干的。家人总是咒骂我，说我给家里丢脸、是个不肖子。毕业后出社会，连一份像样的工作都找不到。我的脸上，好像被刺了『不是好人』四个大字，永远都翻不了身。最讽刺的是，当我跟以前那些共同犯案的朋友混在一起的时候，感觉反而比较轻松，至少，他们没有看不起我。」</p>
+<p>听他说完，我的心里一阵刺痛，想说些什么。年轻人却摇了摇头，对我说：「林律师，我想通了，监狱才是我应该去的地方。这次不麻烦你了，我直接认罪。」说完，他深深一鞠躬，离开了事务所。</p>
+<p>转眼间过了几年。不久前，我接到他的来信。他在信上说：「林律师，我快要出狱了。前些日子，监狱的辅导员教我们唱一首英文歌，歌词是美国的一个真实故事，内容是说美国曾经有一个犯了错的人，在即将出狱之前，写信给他的老婆说：如果你仍然愿意接纳我的话，就请在镇上最大的那棵树上系上一条黄丝带；如果我没有看到那条黄丝带，代表你已经不再等我，那么我会安静地离开。后来，他出狱回家，在公交车上，他把这件事告诉司机以及其他乘客，请他们帮帮忙，看看树上有没有黄丝带，因为他没有勇气抬起头来，亲眼目睹被爱人放弃的事实。后来，车子慢慢经过那棵大树，忽然间全车的人都欢呼起来，原来妻子原谅了他，在树上系了满满的黄丝带。林律师，我也好希望有人愿意为我系上代表宽恕与接纳的黄丝带。我想通了，我不想再让你失望。出狱后，我想先当个街头表演艺人，存够了钱，我就去很远的地方。或许在那里，别人不知道我的过去，我不会被当成异类，可以重新开始。」</p>
+<p>看完他的信，我有无限的感慨。九年来，看着这个年轻人长大，从青春飞扬的少年，转变成落寞苍白的青年。我想，如果十六岁那年，曾经有人伸出一双信任温暖的手，那么或许这个年轻人会有完全不同的人生。</p>
+<p>刑满释放人员再度犯罪，始终是法治社会的重大课题。然而遗憾的是，这个课题很少获得大家的重视，多数人只希望罪犯得到报应，却完全不在意报应之后，还有更多问题需要解决。扣除某些病态性质的案例，其他仍然有许多只是一时糊涂、并且已经付出代价的出狱人员，他们渴望改过自新，但却在社会的许多角落普遍受到歧视，大家习惯认定他们是坏人，往往直接把他们拒于门外，让他们完全失去就业、竞争甚至重生的机会。福建省监狱局曾经调查再度犯罪的刑满释放人员，发现其中竟然高达将近百分之六十完全找不到工作，这说明了他们的处境无比艰困。然而，对他们施加歧视、让他们走投无路的结果，到头来等于是逼他们再度走上犯罪的道路，再度伤害我们，也伤害社会。</p>
+<p>我们热爱并且坚持正义，但是正义应该要有更多的温度。正义，既要像锋利的宝剑斩断罪恶、维护公理，也要有温暖的胸襟去怀抱、去接纳一时糊涂但是后来真心改过的人。如果忽略了这一点，那么，我们所追求的正义将如同一支没有握把的尖刀，寒冷且锋利，刺伤别人却也割伤自己。</p>
+<p>每个人都难免会犯错，当你已经为错误付出代价并且真心感到懊悔的时候，你，期待得到什么样的眼神？所以，各位，当你面对真心改过的朋友，请给他一份尊重，请给他一条生路。让正义的温度，能够因为你的宽容而真实存在。罪恶令人感到恐惧，信任需要时间累积，但至少在最大可能的范围内，我们可以给他们一个机会证明自己。不要攻击他，不要侮辱他，不要剥夺他作为一个人的尊严与权利。爱德华神父收留无依无靠的孩子时，曾经说过：He is not heavy, he is my brother——「他不重，他是我兄弟」。但愿我们的正义能有更多的温度，当真心改过的朋友获得重生的时候，我们可以对世界说一声：He's not bad, he's my brother——他不坏，他是我兄弟。</p>
+<p>各位，让正义的温度，因你我而真实存在。</p>
+<p>（现场反应：林正疆讲到少年自白「脸上被刺了『不是好人』四个大字」时全场安静；金星评价「能让人思考的演讲」；窦文涛称他「有情怀的律师」。演讲凭此进入冠亚军争夺战。）</p>
+<hr>
+<h2>二、类型定位：社会现象类·「个案撬动型」</h2>
+<p><strong>一句话点支类</strong>：它不空谈「刑满释放人员受歧视」这个社会议题，它把律师九年亲历的一个少年犯个案搬上台，用少年一句「我的脸上被刺了『不是好人』四个大字」和一个黄丝带寓言，把「正义」从冷冰冰的法条改写成「有温度的胸襟」。<strong>它靠「真案件 + 一个走投无路的具体的人」立住，不靠评论员腔。</strong></p>
+<p><strong>这一篇在库里的位置——社会现象类第二篇，与董仲蠡凑成两支类一对</strong>：</p>
+<div class="tw"><table><thead><tr><th>篇目</th><th>骨架</th><th>靠什么推进</th><th>悬念/对手是谁</th></tr></thead><tbody><tr><td>董仲蠡《教育的意义》</td><td>一句质问型（社会现象）</td><td>别人一句「这有啥用」逼我给出答案</td><td>一个当面质疑（可驳）</td></tr><tr><td><strong>林正疆《正义的温度》</strong></td><td><strong>个案撬动型（社会现象）</strong></td><td><strong>一个「九年三次犯罪、被社会拒之门外」的个案，逼全场正视一个被忽视的群体</strong></td><td><strong>社会的偏见本身（无言的墙）</strong></td></tr></tbody></table></div>
+<p>董仲蠡是在场被质疑的那个人（「他在场、他有损失、他必须给答案」），林正疆是主动把个案摆上台的那个人（「他是见证者，他手里有一个人九年的起落」）。<strong>同属社会现象类，一个靠「被问」启动，一个靠「主动讲」启动</strong>——素人讲公共议题，如果拿不出被质疑的现场（董仲蠡式），就拿一个你亲历的、具体的人（林正疆式），两条路都能避开评论员腔。</p>
+<hr>
+<h2>三、构造结构</h2>
+<p><strong>一句口诀</strong>：<strong>立亲历 → 押个案 → 逼自白 → 借寓言 → 上数据 → 重定义 → 呼吁收</strong></p>
+<div class="tw"><table><thead><tr><th>板块</th><th>功能</th><th>技术</th><th>篇幅占比</th></tr></thead><tbody><tr><td>立亲历（开场）</td><td>「律师生涯里一个难忘的年轻人」亮出身份 + 悬念，母亲鞠躬「林律师拜托你了」</td><td>职业身份当资格，一句原话立人</td><td>约 5%</td></tr><tr><td>押个案（九年三次犯罪）</td><td>偷窃→诈骗→抢劫，我的态度「认为难免犯错→苦口婆心→动怒」</td><td>递进式犯罪清单 + 态度同步升级，把个案「越陷越深」的实感压出来</td><td>约 15%</td></tr><tr><td>逼自白（交锋对话）</td><td>我骂他「打电动」，他反驳「不公平」，我反问「对你妈公平吗」，逼出他大段自白</td><td>当事人直接引语当发动机，律师只反问、不替他说</td><td>约 25%</td></tr><tr><td>借寓言（来信 + 黄丝带）</td><td>少年的信里嵌套美国黄丝带故事，「我也好希望有人为我系上黄丝带」</td><td>寓言嵌套，把「改过」变成一个画面（满树黄丝带）</td><td>约 22%</td></tr><tr><td>上数据（福建省监狱局）</td><td>再犯罪者近 60% 找不到工作，歧视＝逼人再犯罪</td><td>情感之后补理性，把个案升成社会问题</td><td>约 12%</td></tr><tr><td>重定义（正义的两个比喻）</td><td>「正义要像宝剑斩断罪恶，也要像胸襟接纳改过的人」「没有握把的尖刀」</td><td>重新定义大词 + 一正一反两个比喻</td><td>约 12%</td></tr><tr><td>呼吁收（他不坏他是我兄弟）</td><td>从「你期待什么眼神」到「请给他一条生路」，落到一句外语原话</td><td>反问带全场自查 + 落点可复述</td><td>约 9%</td></tr></tbody></table></div>
+<p><strong>关键顺序</strong>（三条）：①<strong>先押个案再上议论</strong>——先让听众陪这个少年走九年，再谈「刑满释放人员」这个抽象群体；反过来就成了社论，没人听得进去。②<strong>先让当事人开口，再让律师发言</strong>——少年的大段自白（「脸上被刺四个大字」）是全篇最重的一段，林正疆只用一句「对你妈妈公平吗」把它逼出来，绝不替他说；当事人自己说的话，比律师转述有力十倍。③<strong>先给负面的后果，再给正面的出路</strong>——数据（60% 找不到工作）垫在黄丝带寓言之后、呼吁之前：先证明「歧视真的会逼死一个人」，再开口「请给他一条生路」，才有分量。</p>
+<hr>
+<h2>四、可学的优点</h2>
+<h3>结构层（5 条）</h3>
+<ol><li><strong>用一个亲历个案撬动公共议题</strong>。不写「社会歧视有多严重」，写「一个我九年里看着长大的少年」。抽象议题落到一个具体的人身上，才有人听。素人讲任何「社会问题」，先找到你亲历的那个人、那件事。</li><li><strong>当事人直接引语当发动机</strong>。少年的大段自白是全篇最重的一段，律师全程只负责「反问」。让对方自己开口，是转述永远比不上的力量。</li><li><strong>嵌套一个寓言做情感支点</strong>。黄丝带故事不是律师自己的经历，是少年信里转述的「一个美国真实故事」——用别人的故事替当事人说出「我想要被接纳」。抽象情绪借一个画面落地。</li><li><strong>数据放在情感之后、呼吁之前</strong>。先让听众为少年心疼，再甩出「60% 找不到工作」的理性数据，最后才开口呼吁。顺序一乱，数据冷、呼吁空。</li><li><strong>重新定义一个大词</strong>。「正义」被拆成一正一反两个比喻：宝剑（斩断罪恶）+ 胸襟（接纳改过的人），再补一个反面——「没有握把的尖刀，刺伤别人也割伤自己」。把一个大词改写出温度，比喊「正义要有温度」管用。</li></ol>
+<h3>句子层（5 条）</h3>
+<ul><li>当事人原话（全篇最重）：「我的脸上，好像被刺了『不是好人』四个大字，永远都翻不了身。」</li><li>重定义正喻：「正义，既要像锋利的宝剑斩断罪恶、维护公理，也要有温暖的胸襟去怀抱、去接纳一时糊涂但是后来真心改过的人。」</li><li>重定义反喻：「我们所追求的正义将如同一支没有握把的尖刀，寒冷且锋利，刺伤别人却也割伤自己。」</li><li>反问带自查：「当你已经为错误付出代价并且真心感到懊悔的时候，你，期待得到什么样的眼神？」</li><li>落点可复述：「He's not bad, he's my brother——他不坏，他是我兄弟。」</li></ul>
+<hr>
+<h2>五、不能照抄的部分（风险提示）</h2>
+<ul><li><strong>身份素材门槛</strong>：律师身份 + 九年跟踪一个少年犯的真实案件，是专业者才有的素材，素人编不出来、绝不能编。可迁移的是「我身边一个被误解、被拒绝的人」——你未必是律师，但一定见过「脸上被刺了标签、翻不了身」的人。</li><li><strong>舆论风险（最要小心）</strong>：为「刑满释放人员」说话是敏感话题，稍一用力就被误解成「同情罪犯、替坏人开脱」。林正疆做对的关键一步是<strong>先承认「正义要像宝剑斩断罪恶」，再谈「也要接纳真心改过的人」</strong>——分寸感极强。素人照搬若漏了前半句，直接滑向「为罪犯开脱」，翻车。</li><li><strong>语境时效</strong>：福建省监狱局「近 60% 找不到工作」是 2015 年之前的数据，照搬会过期，引用需核实最新数据或模糊处理为「大量」。</li><li><strong>文本误标（引用前必核）</strong>：网上存在同题异文（「医生与植物人妻子离婚案」，落点「圆满」），系林正疆另一篇演讲被误冠此标题。引用务必核对是否「少年犯 + 黄丝带」版本。</li><li><strong>时长压缩</strong>：原稿约 7 分钟。5 分钟稿要砍——保留押个案 + 逼自白 + 黄丝带 + 重定义 + 收尾；砍掉福建省监狱局数据段和部分自白细节。</li></ul>
+<hr>
+<h2>六、一句话特点</h2>
+<p>用律师九年亲历的一个少年犯个案，借少年一句「我的脸上被刺了『不是好人』四个大字」和一个黄丝带寓言，把「正义」从冷冰冰的法条改写成「有温度的胸襟」，最后落到一句「他不坏，他是我兄弟」。</p>
+<hr>
+<h2>七、备注（转写差异 + 文本误标澄清，未擅改）</h2>
+<ul><li>底本取微信公众号「水清木华journal」版（最全），「Dr CLUB」版、「中国智慧」版、百度文库版、第一范文网版作交叉核对，五源主体完全一致。</li><li>「当时他神情漠然，他的母亲在一旁不断咒骂他，然后对我鞠躬」：水清木华版有，其余四版省略，按最全版保留。</li><li>「福建省监狱局曾经调查再度犯罪的刑满释放人员，发现其中竟然高达将近百分之六十完全找不到工作」：水清木华版有，其余四版省略，按最全版保留。</li><li>「爱德华神父……『他不重，他是我兄弟』」：水清木华版有，其余四版省略，按最全版保留（这是结尾「他不坏，他是我兄弟」的化用来源，有结构价值）。</li><li>「打电动玩具」一处：部分转载作「打电动」，语义一致。</li><li><strong>同题异文澄清（重要）</strong>：微信公众号「争鸣辩论网-阿辩」等标题亦为「正义的温度」，实为林正疆另一篇演讲（医生与植物人妻子离婚案，落点「胜败之外还有圆满」，即 B站《胜败之外》BV1is4y1T7Qn），被误冠此标题。本范本以「少年犯 + 黄丝带」为准。</li><li><strong>按 2026-11-20 主人调整的目的，本篇只做名篇入库与拆解，不反推触发问题、不出候选题、不等定稿</strong>（题库已于 2026-11-19 闭环）。</li></ul></section></main>
+</div><section id="f15"><h1>范本-励志类-张卫健《说话改变命运》</h1>
+<blockquote>类型：<strong>励志类（一句话复仇型）</strong>｜场合：北京卫视《我是演说家》第一季第三期（2014-10-18）X 导师开题演讲<br><strong>视频（主）</strong>：<a href="https://www.bilibili.com/video/BV1dx41187ED" target="_blank" rel="noopener">https://www.bilibili.com/video/BV1dx41187ED</a> （B站 07:57 超清，6.6 万播放，简介标「转自央视网《我是演说家第一季》（20141018）」）<br>备用：B站 <a href="https://www.bilibili.com/video/BV1dx411e7rt" target="_blank" rel="noopener">BV1dx411e7rt</a>（07:52，47 万播放）、<a href="https://www.bilibili.com/video/BV1UZ4y1N714" target="_blank" rel="noopener">BV1UZ4y1N714</a>（07:56，标题标「第一季第3期 20141018」）；优酷转载 <a href="https://v.youku.com/v_show/id_XMTM5Mzk1NDk0NA==.html" target="_blank" rel="noopener">id_XMTM5Mzk1NDk0NA</a>（07:53）；好看视频切片 <a href="https://haokan.baidu.com/v?vid=4080961467380159234" target="_blank" rel="noopener">00:40</a>。官方单集页全网未见可播（央视网原址已 404）；抖音/快手/视频号直链<strong>待补充</strong><br>原文来源：微信公众号「星话筒口才」「演说公社」+ 新浪博客 + 百度文库 + 新都网 + 刀豆文库，五源以上逐字互校，主体一致（差异见文末备注）</blockquote>
+<p>成稿方向：<strong>励志类</strong>；支类：<strong>一句话复仇型</strong>。<strong>库里「励志类」第三篇</strong>，与刘媛媛《寒门贵子》的「判决反驳型」、崔万志《不抱怨，靠自己》的「命运抗争型」凑成励志类三支类。</p>
+<p><strong>先记一句处境</strong>：这批名篇里，多数人手里有一件「事」（案子、病人、军功章）；张卫健手里只有一件「说话的经历」。全篇不靠某个完整场景压场，靠的是<strong>同一句话在不同年纪反复出现</strong>——16 岁说给经理听换来机会、30 多岁被制作人一句话钉死、40 多岁用一辈子去回它。</p>
+<h2>一、原文（转写）</h2>
+<p>我是如来佛祖玉皇大帝观音菩萨指定取西经特派使者花果山水帘洞美猴王齐天大圣孙悟空帅到掉渣，怎么了，说的不好吗？怎么掌声那么少啊？（掌声）谢谢！</p>
+<p>我很适合这个舞台，我这么说并不是因为我演过很多角色，曾经说过很多到现在为止大家可能还记得的对白，并不是这样子的。是因为这个舞台是一个用说话改变命运的舞台，我在我的人生当中，曾经试过很多次用说话亲手改变了自己的命运。</p>
+<p>19 岁的那一年，我加入了香港的 TVB 成为一名演员，当时我跟所有的年轻人一样，目标只有一个，就是成为一名独当一面的男一号。可是我日复日、年复年地拍，拍着拍着差不多十年的时间过去了，我回头一看，还在演那些配角、跑龙套的角色。</p>
+<p>有一天又到了我要续约的时候了，我就对着那位艺人部经理说：「经理，可能您不知道在咱们公司里面有这个人存在，我叫张卫健，我在公司里边已经有十年时间了，我几乎所有角色我都演过，我准备好了，我准备好红了，现在我只是欠缺一个机会，一个当男一号的机会。如果您能给我这个机会的话，我肯定将来我一定可以帮 TVB 赚大钱的。」他直直的看着我，眼睛里边写着两个字，「白痴」。接着我就说：「如果你问我续约之后我要求的工资是多少，我无所谓，真的无所谓，你随时给我一份合约，上面没有填工资的，我先签，签完之后您拿回去再填。因为对我来说，今天我要的并不是钞票，我要的是机会啊！」经理！我余光看到他盯着我的头顶看——当时我还是有头发的——抬起头来我看到他的双眼，写着两个字「感动」。他被我深深地感动到了。</p>
+<p>果然，三个月之后，第一个演男一号的机会终于来临在我的身上了，很快第二个、第三个、第四部、第五部，我演的电视剧的收视率一部比一部好，终于我可以在香港尝到红的滋味了。拍电影，票房相当不错，我发唱片销量非常高，在努力之下我终于可以存够钱，买我人生中的第一个房子。我记得那一天，我第一步踏进这个房子的时候，是我第一眼看到这个家，远远我的妈坐在沙发上跟我说：「怎么了儿子，还满意吗？咱们的家哦，挺好的嘛，行啊！不过我们很快就搬了。」「发什么神经啊，才搬进来怎么又搬呢？」「妈，四个字，如日中天。您儿子现在的事业可是如日中天，能不搬去一个更大的房子吗？」</p>
+<p>万万没想到，一年时间不到，我有一部电视剧播出，收视率很差，接着下一部更差，再下一部依然差，电影的票房一个字「烂」，唱片的销量低得不能再低。那一刻我承认了我的事业正式踏入了寒冬，完全掉进了谷底。我默默地跟自己说：如果有机会给我，再一次爬回去的话，我以后不要再做一个那么骄傲的艺人，我要做一个踏踏实实、谦虚的人。</p>
+<p>终于机会再一次来临到我身上了。我接到一通从 TVB 打来的电话，他们问我有没有兴趣回去履行跟 TVB 最后一部戏的合约。可能大家没有办法想象，当时我是多么地渴望工作，多么地渴望再一次站在镜头前面演戏，所以我就欣然接受了这份工作，拍了这个戏，而这个戏的名字叫《西游记》，我演的角色是孙悟空，戏播出收视率打破了香港电视界很多的纪录。</p>
+<p>我再一次在香港起来了。接下来我选择了离开这个让我长大的母校，我希望出去闯一闯，试试看自己的实力。当时我碰到一位香港的制作人，他找我拍一部戏，让我开一个价钱，我就给了他一个很合理的价格。然后他是这么跟我说的：「多少钱？卫健，你不要以为你演完孙悟空，在香港很红，我告诉你，你在中国内地的知名度是零。送你一句话吧，记住——你的脸上没毛呢，你是不值钱的！」</p>
+<p>听了这句话之后，我感觉好像有把刀插进我的心脏一样。我就马上收拾行李，毅然离开香港到了北京，成为一名北漂。我跟自己说：放下！放下你以前在香港做出的一切的成绩。以前——你是一个腕儿，现在——不是，将来——不知道。如果你想再一次成为一个腕儿的话，现在你要做的事只有八个字，就是努力、努力、努力和努力！</p>
+<p>皇天不负有心人，在第三个年头，一个被誉为北京四十年来最热的一个夏天，我拍了一部戏叫《少年英雄方世玉》。（记得吗？）接下来等着我的，并不是最热的夏天，而是四十年来最冷的一个北京，我演了一个角色叫韦小宝。（凉风有信、秋月无边，亏我思娇的情绪好比度日如年……记得吗？）</p>
+<p>接下来我的事业，可以说是进入了一个稳定期。突然有一个晚上，我想起当年那位制作人跟我说的那句话——「你的脸上没毛呢，你是不值钱的！」</p>
+<p>行啊。那么就从现在开始，我不再粘毛。我不只不再粘毛，我就连头顶剩下的那几根，我都先把它剃光。我要证明给你看：我的脸上一根毛都没有，我还是可以爬回去的；我就要证明给你看：我的脸上一根毛都没有，还是可以有那么一点点价值的；我就要证明给全世界的人看：一个男人头顶一根毛都没有，都可以很有魅力的。</p>
+<p>我相信我能做到了，我能做到你们也能做到。所以在这个舞台上，我很期待，期待着一帮年轻人，带着你们的激情，凭着你们的勇气、口才与智慧，挽起你们的袖子——来，咱们大干一场，用说话改变你们的命运吧！</p>
+<p>谢谢大家！</p>
+<p><em>（现场反应：开场一句美猴王长台词把全场逗笑，随后一句「怎么掌声那么少啊」把笑声接成掌声；讲经理眼神「白痴→感动」时全场爆笑；「我的脸上一根毛都没有，我还是可以爬回去的」三连证明句每句一顿，掌声起。多家报道记「几起几落、一波三折的经历引来了多次现场掌声」。2015 年这段视频被冠《我为什么剃光头？》在网上疯传，登微博热搜第一五六个小时。）</em></p>
+<h2>二、类型定位：励志类·「一句话复仇型」</h2>
+<p><strong>一句话点支类</strong>：它不写「我很努力」，也不反抗一个社会判决，它认死一句外人的贬低——「你的脸上没毛呢，你是不值钱的」——然后用一生的三次翻身去回它，最后把「回话」变成一辈子的动作（剃光）。<strong>它靠「一句被记住的羞辱 + 一句按字面兑现的承诺」立住，不靠苦难清单，也不靠成功炫耀。</strong></p>
+<div class="tw"><table><thead><tr><th>篇目</th><th>骨架</th><th>对手是谁</th><th>靠什么推进</th><th>落到哪一步</th></tr></thead><tbody><tr><td>刘媛媛《寒门贵子》</td><td>判决反驳型</td><td>一篇帖子《寒门再难出贵子》（抽象判决）</td><td>自证 + 第三方证据</td><td>落到「我成了什么」</td></tr><tr><td>崔万志《不抱怨，靠自己》</td><td>命运抗争型</td><td>命运本身（残疾、被赶、被拒、屡败）</td><td>苦难清单 + 一次登顶</td><td>落到「世界是一面镜子」</td></tr><tr><td><strong>张卫健《说话改变命运》</strong></td><td><strong>一句话复仇型</strong></td><td><strong>一位制作人的一句骂（具体的人、具体的词）</strong></td><td><strong>同一句话在三个人生节点反复出现 + 三个「用说话换来东西」的例子</strong></td><td><strong>落到「我把它变成了一个动作」</strong></td></tr></tbody></table></div>
+<p>刘媛媛是「反驳一篇文字」，崔万志是「接住一生的重拳」，张卫健是「记住一个人说的话，并用一辈子那句话的字面意思去兑现」。<strong>三篇凑在一起，励志稿的三种对手全齐了：抽象的舆论、无名的命运、具体的一个人的一句话。</strong> 对素人来说，最容易拿到的恰恰是第三种——谁这辈子没被一个人一句话钉过。</p>
+<h2>三、构造结构</h2>
+<p>一句口诀：<strong>念旧词 → 换机会 → 翻车 → 被辱 → 北上 → 剃头 → 证明</strong>。</p>
+<div class="tw"><table><thead><tr><th>板块</th><th>功能</th><th>技术</th><th>篇幅占比</th></tr></thead><tbody><tr><td>念旧词（开场）</td><td>一段美猴王长台词 + 「怎么掌声那么少啊」</td><td>用观众共同记忆的台词破冰，再用调侃把笑声转成掌声</td><td>约 4%</td></tr><tr><td>立命题（设擂台）</td><td>「这个舞台是一个用说话改变命运的舞台」</td><td>一句命题先行，把后面三个故事全部框进「说话」这条线</td><td>约 4%</td></tr><tr><td>换机会（第一次用说话）</td><td>TVB 十年配角 → 续约谈判 → 眼神「白痴」→「我不要钞票，我要机会」→ 眼神「感动」</td><td>直接引语把谈判演出来；用一次「眼神变字」的喜剧动作做转折</td><td>约 20%</td></tr><tr><td>翻车（如日中天 → 谷底）</td><td>买房、「四个字如日中天」→ 一年不到收视、票房、唱片全垮</td><td>先给一个得意的小场面，再四连败；「如日中天」就是后面跌下来的高度</td><td>约 12%</td></tr><tr><td>被辱（第二次被说话）</td><td>《西游记》翻身 → 制作人一句「你的脸上没毛呢，你是不值钱的」</td><td>全篇发动机：一句原话、一个具体的人、一个具体的身体部位</td><td>约 12%</td></tr><tr><td>北上（自我下命令）</td><td>「放下」→「以前是腕儿，现在不是，将来不知道」→「八个字」</td><td>用排比把处境切换讲成命令；「八个字」给听众一个可复述的锚</td><td>约 10%</td></tr><tr><td>兑现（两个夏天 + 两句台词）</td><td>《少年英雄方世玉》最热的夏天 → 韦小宝最冷的北京 → 两句剧里台词引全场</td><td>用观众记得的角色台词做「回声」，把成果变成共鸣</td><td>约 10%</td></tr><tr><td>剃头（第三次用说话）</td><td>想起那句话 →「行啊」→ 剃光 → 三连「我要证明给你看」</td><td>落点从一个「想法」变成一个「动作」；三连排比逐级放大对象（你→你→全世界）</td><td>约 18%</td></tr><tr><td>证明（递话筒）</td><td>「我能做到你们也能做到」→「挽起袖子」→「用说话改变你们的命运吧」</td><td>把个人的复仇转成对全场的邀请，收在演讲命题上</td><td>约 10%</td></tr></tbody></table></div>
+<p><strong>关键顺序（三条）</strong>：</p>
+<ol><li><strong>先立命题，再摆故事</strong>——第二段就把「用说话改变命运」说成一句判断，后面三个故事都挂在这根线上。顺序反了，三个故事就变成明星回忆录。</li><li><strong>先抬高再摔下，羞辱才疼</strong>——「如日中天」那套房、那句「能不搬去一个更大的房子吗」必须先讲；不先给高度，后面一句「你是不值钱的」掉下来没有落差。</li><li><strong>先把羞辱压到最后，才动手</strong>——「不值钱」这句话出现两次：第一次是被骂，第二次是多年后「突然有一个晚上，我想起」。中间隔了整整一段北漂的成功，仇恨才发酵成行动。</li></ol>
+<h2>四、可学的优点</h2>
+<h3>结构层（5 条）</h3>
+<ol><li><strong>一句话当全篇的钉子和回响</strong>。全篇三次出现「说话」：16 岁说给经理听换来机会、被制作人一句话钉死、最后用一辈子去回那句话。同一句话反复出现，稿子就有了骨架，不必靠堆事件。</li><li><strong>把羞辱写成一个具体的身体部位</strong>。「你的脸上没毛呢，你是不值钱的」——不是「他说我不行」，是「他说我这张脸不值钱」。<strong>越具体的贬低，越好回；越笼统的否定，越没法还击。</strong></li><li><strong>每个回合都用一次「眼神／字」的喜剧动作</strong>。经理眼里先是「白痴」、抬头一看变成「感动」——一个动作把谈判的胜负演完，不用解释。素人也能用：把对方的反应写成一个具体的表情变化。</li><li><strong>答案先藏后出</strong>。剃头这个「答案」压到倒数第三段才出现，前面只反复埋「脸上没毛」这句话。「想起」两个字就是转折的开关——先听后用，隔得越久越有力（崔万志篇同法）。</li><li><strong>登顶前必须先有一个「翻车段」</strong>。买房、如日中天、一年归零——这一跌让后面的翻身可信，也让那句「你是不值钱的」扎得进去。只写成功不写翻车的励志稿，听众只会觉得你在炫耀。</li></ol>
+<h3>句子层（5 条）</h3>
+<ul><li>立命题句：「这个舞台是一个用说话改变命运的舞台，我在我的人生当中，曾经试过很多次用说话亲手改变了自己的命运。」</li><li>全篇钉子（对方原话）：「你不要以为你演完孙悟空，在香港很红，我告诉你，你在中国内地的知名度是零。送你一句话吧，记住——你的脸上没毛呢，你是不值钱的！」</li><li>自我下命令（排比 + 三连否定）：「以前——你是一个腕儿，现在——不是，将来——不知道。……现在你要做的事只有八个字，就是努力、努力、努力和努力！」</li><li>三连证明（对象逐级放大）：「我要证明给你看：我的脸上一根毛都没有，我还是可以爬回去的；我就要证明给你看：我的脸上一根毛都没有，还是可以有那么一点点价值的；我就要证明给全世界的人看：一个男人头顶一根毛都没有，都可以很有魅力的。」</li><li>递话筒收尾：「我能做到你们也能做到。……来，咱们大干一场，用说话改变你们的命运吧！」</li></ul>
+<h2>五、不能照抄的部分（风险提示）</h2>
+<ul><li><strong>身份素材门槛</strong>：TVB 十年龙套、续约谈「不要工钱要机会」、《西游记》收视纪录、被制作人当面贬低、北上当「北漂」——这是演艺圈二十年的运气与位置，素人没有，绝不能编。可迁移的是骨架：「我人生中有没有一个时刻，是用一张嘴／一句话，把一件本来不属于我的事，要到了手？」</li><li><strong>「复仇」语气要收</strong>：全篇底色是「我要证明给你看」。体制内、家长会、单位比赛的场合原样搬上台，容易变成记仇。安全做法是把「向那个人证明」改成「向那件事证明」——不点人名、不提羞辱者身份，只留那句话和那句回话。</li><li><strong>明星自夸风险</strong>：后半段大量出现「收视率一部比一部好」「票房相当不错」「唱片销量非常高」。素人照搬这个清单就成简历汇报——他能这么写，是因为这些数字观众早已认账；你的成绩必须换成别人能替你作证的部分。</li><li><strong>语境时效（最容易翻车）</strong>：TVB 续约、粘毛演孙悟空、北漂、《少年英雄方世玉》与韦小宝的台词——都是港剧黄金年代的共同记忆，2014 年的现场一听就笑。今天听众大半没看过，照念「凉风有信，秋月无边」全场只会安静。可迁移的是「用观众共同记得的一句台词做回声」，台词要换成你这场听众的共同记忆。</li><li><strong>两类稿子容易混，引用前必核</strong>：张卫健在《我是演说家》讲过两个题目——第一季 2014-10-18《说话改变命运》（<strong>本篇</strong>，含「脸上没毛」与剃头全段）；第二季 2015-12-13《叔中鲜》（三十而立、还房贷、青春的载体是心）。网上常把两篇混拼，本篇以第一季「脸上没毛」版本为准。</li><li><strong>时长压缩</strong>：原稿约 8 分钟。5 分钟稿保留「换机会 → 翻车 → 被辱那一句 → 剃头三连」；砍掉《西游记》前的铺垫、两个夏天的年份细节、韦小宝台词整段。</li></ul>
+<h2>六、一句话特点</h2>
+<p>用一位制作人一句「你的脸上没毛呢，你是不值钱的」，把一段明星生涯压成一句话的账：16 岁用说话换来机会，30 多岁被一句话钉进谷底，最后把回应写成一辈子剃光的头——<strong>励志稿的对手不一定是一整个社会，一个人、一句话就够，只要你把它记住一辈子。</strong></p>
+<h2>七、备注（转写差异 + 用字校正，未擅改）</h2>
+<ul><li>底本取微信公众号「北京星话筒口才」版（2018-05-12，完整逐字稿），以「演说公社」版、新浪博客版、百度文库版、新都网版、刀豆文库版交叉核对，主体完全一致。</li><li>「我余光看到他盯着我的头顶看，当时我还是有头发的」及「眼睛里边写着两个字，白痴／感动」：完整版有，部分转载省略，按完整版保留（这是「换机会」板块的转折动作，删了谈判就没了）。</li><li>制作人那一句，各版略有出入：本范本作「你在中国内地的知名度是零」；中国网财经转述《南方都市报》作「你在内地的知名度是『0』」，文意一致。</li><li>「来时拍电影，票房相当不错」：公众号原文作「来时」，语义应为「后来」，本范本未改原字，仅标注。</li><li>「我不只不在粘毛」：各版均作「不在粘毛」，现场口语应为「不再粘毛」，按原字保留，不擅改。</li><li>「唱片的销量地的不能再低」：原文如此，语义为「低得不能再低」，保留原字。</li><li><strong>按 2026-11-20 主人调整的目的，本篇只做名篇入库与拆解，不反推触发问题、不出候选题、不等定稿</strong>（题库已于 2026-11-19 闭环）。</li></ul>
+</section><script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a'));
+  function show(id){
+    var sec=document.getElementById(id)||document.getElementById('total');
+    [].slice.call(document.querySelectorAll('main section')).forEach(function(s){s.classList.toggle('on',s===sec);});
+    links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+sec.id);});
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(location.hash!=='#'+sec.id){history.replaceState(null,'','#'+sec.id);}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a'); if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('#')===0&&h.length>1){e.preventDefault();show(h.slice(1));}
+    if(a.classList.contains('dead')){e.preventDefault();}
+  });
+  window.addEventListener('hashchange',function(){show(location.hash.slice(1)||'total');});
+  show(location.hash.slice(1)||'total');
+})();
+</script>
+<script>
+/* 总表自动合并：按第一列「成稿方向」聚组，合并单元格并标注该类篇数。以后新篇往 tbody 末尾追加行即可，打开页面自动归组合并。 */
+(function(){
+  var t=document.querySelector('.tw table');if(!t)return;
+  var tb=t.querySelector('tbody');if(!tb)return;
+  var rows=[].slice.call(tb.querySelectorAll('tr')),groups=[],map={};
+  rows.forEach(function(r){
+    var td=r.querySelector('td');if(!td)return;
+    var key=td.textContent.replace(/\s+/g,'').trim();
+    if(!map[key]){map[key]={name:key,html:td.innerHTML,rows:[]};groups.push(map[key]);}
+    map[key].rows.push(r);
+  });
+  if(groups.length>=rows.length)return;
+  tb.innerHTML='';
+  groups.forEach(function(g){
+    g.rows.forEach(function(r,i){
+      var td=r.querySelector('td');
+      if(i===0){
+        td.setAttribute('rowspan',g.rows.length);
+        td.setAttribute('style','vertical-align:middle;');
+        td.innerHTML=g.html+'<br><span style="display:inline-block;background:#ecdfc5;border-radius:9px;padding:0 7px;font-size:12px;color:#8a5a2b;margin-top:4px;">'+g.rows.length+' 篇</span>';
+      }else{td.remove();}
+      tb.appendChild(r);
+    });
+  });
+})();
+</script></body></html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的素材库 · 演讲 / 脱口秀</title>
+<style>
+:root{--paper:#f7f1e3;--paper2:#fbf7ee;--ink:#33291d;--ink2:#6b5c47;
+ --line:#dcceb2;--accent:#8a5a2b;--new:#b8392b;--newbg:#fff2d4;}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);
+ font-family:"Songti SC","STSong","SimSun","Source Han Serif SC",Georgia,serif;}
+.top{height:58px;display:flex;align-items:center;gap:9px;padding:0 18px;
+ background:var(--paper2);border-bottom:1px solid var(--line);position:fixed;top:0;left:0;right:0;z-index:20;}
+.brand{font-size:17px;font-weight:700;letter-spacing:2px;margin-right:4px;white-space:nowrap;}
+.chip{border:1px solid var(--line);background:var(--paper2);color:var(--ink);
+ padding:6px 13px;font-size:14px;cursor:pointer;border-radius:6px;white-space:nowrap;transition:.15s;}
+.chip:hover{border-color:var(--accent);}
+.chip b{color:var(--accent);font-size:14.5px;margin-left:3px;}
+.spacer{flex:1;}
+.stat{font-size:13px;color:var(--ink2);white-space:nowrap;}
+.stat em{font-style:normal;color:var(--new);font-weight:700;font-size:14.5px;}
+.btn{border:1px solid var(--line);background:var(--paper2);color:var(--ink2);font-size:12px;
+ padding:5px 9px;border-radius:5px;cursor:pointer;white-space:nowrap;}
+.btn:hover{border-color:var(--accent);color:var(--accent);}
+.side{position:fixed;top:58px;left:0;bottom:0;width:342px;overflow-y:auto;
+ background:var(--paper2);border-right:1px solid var(--line);padding:14px 0 70px;}
+.main{position:fixed;top:58px;left:342px;right:0;bottom:0;}
+.frame{border:0;width:100%;height:100%;background:#fff;}
+.fresh{background:#fff6e1;border:1px solid #e6c98a;border-radius:6px;margin:0 13px 18px;padding:11px 12px 8px;}
+.fh{font-size:13.5px;color:var(--new);font-weight:700;margin-bottom:6px;}
+.fh b{background:var(--new);color:#fff;border-radius:9px;padding:0 7px;font-size:12px;margin-left:4px;}
+.frow{display:block;padding:5px 7px;margin:3px -4px;border-radius:4px;cursor:pointer;font-size:13px;
+ border-left:3px solid var(--new);background:var(--newbg);}
+.frow:hover{background:#ffe9bb;}
+.frow .fk{color:var(--ink2);font-size:11px;margin-right:5px;}
+.frow .fd{color:var(--ink2);font-size:11px;float:right;}
+.fempty{font-size:12.5px;color:var(--ink2);padding:4px 2px;}
+.tip{font-size:11.5px;color:var(--ink2);margin:8px 0 0;line-height:1.6;}
+.libh{background:#ecdfc5;padding:8px 15px;font-size:15px;font-weight:700;letter-spacing:.5px;
+ position:sticky;top:0;z-index:2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.libh b{background:var(--paper2);border:1px solid var(--line);border-radius:9px;
+ padding:0 8px;font-size:12.5px;margin-left:5px;color:var(--accent);}
+.lb{font-size:11.5px;color:var(--new);font-weight:400;margin-left:8px;}
+.grp{margin:11px 14px 4px;}
+.gname{display:block;font-size:12.5px;color:var(--accent);font-weight:700;
+ border-bottom:1px dashed var(--line);padding-bottom:3px;margin-bottom:3px;}
+.gname b{background:#ecdfc5;border-radius:9px;padding:0 7px;font-size:11.5px;margin-left:4px;}
+.row{display:block;padding:5px 12px;cursor:pointer;font-size:13.5px;
+ border-left:3px solid transparent;border-radius:3px;}
+.row:hover{background:#f1e8d4;}
+.row.unread{background:var(--newbg);border-left-color:var(--new);}
+.row.unread .ttl{font-weight:700;}
+.row.read .ttl{color:var(--ink2);}
+.ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-block;max-width:calc(100% - 42px);vertical-align:bottom;}
+.new{display:inline-block;background:var(--new);color:#fff;font-size:10.5px;
+ border-radius:3px;padding:0 5px;margin-right:5px;vertical-align:2px;}
+.row small{display:block;font-size:11px;color:var(--ink2);margin-top:1px;}
+.note{font-size:11px;color:var(--ink2);line-height:1.7;margin:20px 16px 0;
+ border-top:1px dashed var(--line);padding-top:10px;}
+@media(max-width:900px){.side{width:280px}.main{left:280px}.brand{display:none}}
+</style></head>
+<body>
+<div class="top">
+  <span class="brand">📚 我的素材库</span>
+  <button class="chip" data-lib="yj">🎤 演讲名篇 <b id="cy">0</b></button>
+  <button class="chip" data-lib="tk">😄 脱口秀段子 <b id="ct">0</b></button>
+  <span class="spacer"></span>
+  <span class="stat" id="stat"></span>
+  <span class="stat" id="store" style="opacity:.65;font-size:11px"></span>
+  <button class="btn" id="markAll">全部标为已读</button>
+  <button class="btn" id="reset">重置未读</button>
+  <button class="btn" id="copyLink" title="把已读状态写进链接，收藏后打开不会再变回未读">复制带状态链接</button>
+</div>
+<div class="side" id="side"></div>
+<div class="main"><iframe class="frame" id="view" title="素材库内容"></iframe></div>
+<script>
+/* ===== 新篇维护：每天自动化在 CATALOG 末尾加一行即可 =====
+   格式：{id:'库前缀-序号', lib:'yj|tk', sec:'fN', cat:'大类', sub:'支类', title:'演员《篇名》', added:'YYYY-MM-DD'}
+   id 必须唯一；sec 必须与对应库网页 section id 一致；added 写当天日期；cat 用已有大类名，同类才会合并。
+   ========================================================== */
+var CATALOG=[
+ // 演讲名篇（yanjiang.html）
+ {id:'yj-f1', lib:'yj',sec:'f1', cat:'励志类',    sub:'判决反驳型',        title:'刘媛媛《寒门贵子》',           added:'2026-11-19'},
+ {id:'yj-f2', lib:'yj',sec:'f2', cat:'亲情类',    sub:'问题骨架型',        title:'陈铭《父亲》',                 added:'2026-11-19'},
+ {id:'yj-f3', lib:'yj',sec:'f3', cat:'育儿觉醒类',sub:'代际循环型',        title:'赖佩霞《幸福为什么那么难》',   added:'2026-11-19'},
+ {id:'yj-f4', lib:'yj',sec:'f4', cat:'奉献爱国类',sub:'海外亲历',          title:'魏畅《我心中的中国》',         added:'2026-11-04'},
+ {id:'yj-f5', lib:'yj',sec:'f5', cat:'奉献爱国类',sub:'他人典范',          title:'熊浩《万世师表》',             added:'2026-10-30'},
+ {id:'yj-f6', lib:'yj',sec:'f6', cat:'自我觉醒类',sub:'格子突围型',        title:'刘媛媛《不作不会活》',         added:'2026-11-08'},
+ {id:'yj-f7', lib:'yj',sec:'f7', cat:'社会现象类',sub:'一句质问型',        title:'董仲蠡《教育的意义》',         added:'2026-11-13'},
+ {id:'yj-f8', lib:'yj',sec:'f8', cat:'婚姻关系类',sub:'比喻框架型',        title:'陈铭《女人永远是最佳辩手》',   added:'2026-11-16'},
+ {id:'yj-f9', lib:'yj',sec:'f9', cat:'亲情类',    sub:'反哺陪伴型',        title:'王帆《做一个怎样的子女》',     added:'2026-11-19'},
+ {id:'yj-f10',lib:'yj',sec:'f10',cat:'奉献爱国类',sub:'镜像对照型',        title:'许吉如《国强则少年强》',       added:'2026-11-20'},
+ {id:'yj-f11',lib:'yj',sec:'f11',cat:'自我觉醒类',sub:'重新定义型',        title:'房琪《我们毕业了》',           added:'2026-11-24'},
+ {id:'yj-f12',lib:'yj',sec:'f12',cat:'励志类',    sub:'命运抗争型',        title:'崔万志《不抱怨，靠自己》',     added:'2026-11-25'},
+ {id:'yj-f13',lib:'yj',sec:'f13',cat:'生命健康类',sub:'现身说法型',        title:'周西《滚蛋吧，肿瘤君》',       added:'2026-11-27'},
+ {id:'yj-f14',lib:'yj',sec:'f14',cat:'社会现象类',sub:'个案撬动型',        title:'林正疆《正义的温度》',         added:'2026-11-28'},
+ {id:'yj-f15',lib:'yj',sec:'f15',cat:'励志类',    sub:'一句话复仇型',      title:'张卫健《说话改变命运》',       added:'2026-11-29'},
+ // 脱口秀段子（tuokouxiu.html）——按演员分组（2026-11-25 主人定：演讲按类型、段子按人）
+ {id:'tk-f1', lib:'tk',sec:'f1', cat:'命名型',  sub:'造词梗',            actor:'鸟鸟',   title:'鸟鸟《愿你快乐不止五分钟》',   added:'2026-11-21'},
+ {id:'tk-f2', lib:'tk',sec:'f2', cat:'呈现型',  sub:'what if 场景叠加',  actor:'呼兰',   title:'呼兰《人生比鬼屋可怕多了》',   added:'2026-11-22'},
+ {id:'tk-f3', lib:'tk',sec:'f3', cat:'优越型',  sub:'自嘲＋压力释放',    actor:'徐志胜', title:'徐志胜《我这个长相》',         added:'2026-11-24'},
+ {id:'tk-f4', lib:'tk',sec:'f4', cat:'呈现型',  sub:'模仿（拟声）＋命名', actor:'周奇墨', title:'周奇墨《我、我、我的房子呀》', added:'2026-11-26'}
+];
+var LIBS={
+ yj:{name:'🎤 演讲名篇',   file:'yanjiang.html',   cats:['励志类','亲情类','育儿觉醒类','奉献爱国类','自我觉醒类','社会现象类','婚姻关系类','生命健康类']},
+ tk:{name:'😄 脱口秀段子', file:'tuokouxiu.html',  key:'actor', cats:['鸟鸟','呼兰','徐志胜','周奇墨']}
+};
+/* 已读状态：四级存取 localStorage → cookie → URL链接 → 内存，任一可用都能跨刷新。
+   存的是按 CATALOG 顺序的 01 位串，短且跨版本兼容（新篇只追加在末尾）。
+   2026-11-28 加固；2026-11-29 修：① 基线改为按 CATALOG 动态计算，绝不写死日期
+   ——写死日期会把「当天新篇」直接判成已读；② 旧 v3 状态已被污染，升级 key 并清除。 */
+var KEY='sucai_read_v4',mem={};
+function pack(){return CATALOG.map(function(x){return read[x.id]?'1':'0';}).join('');}
+function unpack(str){for(var i=0;i<CATALOG.length&&i<str.length;i++){if(str.charAt(i)==='1')read[CATALOG[i].id]=1;}}
+function lsOK(){try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return true;}catch(e){return false;}}
+var HAS_LS=lsOK();
+function wCookie(v){try{document.cookie='sr4='+v+'; path=/; max-age=31536000; SameSite=Lax';}catch(e){}}
+function rCookie(){try{var m=document.cookie.match(/(?:^|;\s*)sr4=([01]+)/);return m?m[1]:null;}catch(e){return null;}}
+function wHash(v){try{history.replaceState(null,'','#r4='+v);}catch(e){}}
+function rHash(){try{var m=location.hash.match(/^#r4=([01]+)/);return m?m[1]:null;}catch(e){return null;}}
+function g(){var v=null;
+ if(HAS_LS){try{v=localStorage.getItem(KEY);}catch(e){}}
+ if(v&&/^[01]+$/.test(v))return {v:v,from:'localStorage'};
+ v=rCookie(); if(v)return {v:v,from:'浏览器 cookie'};
+ v=rHash();   if(v)return {v:v,from:'链接'};
+ return {v:mem[KEY]||null,from:'内存'};}
+function s(v){
+ if(HAS_LS){try{localStorage.setItem(KEY,v);}catch(e){}}
+ wCookie(v);wHash(v);mem[KEY]=v;}
+/* 清理 11-29 被污染的旧状态：写死的基线曾把当天新篇记为已读，并写进了 v3 */
+try{if(HAS_LS)localStorage.removeItem('sucai_read_v3');}catch(e){}
+try{document.cookie='sr3=; path=/; max-age=0; SameSite=Lax';}catch(e){}
+/* 动态基线：取 CATALOG 里最新的合法入库日期。早于它的默认已读；
+   等于它的（当天新篇）一律保留未读。每天只追加一行，LATEST 自动推进，无需改任何常量。
+   ⚠ 自动化只准在 CATALOG 末尾追加一行，禁止修改本段任何代码或常量。 */
+var LATEST='0000-00-00';
+CATALOG.forEach(function(x){if(/^\d{4}-\d{2}-\d{2}$/.test(x.added)&&x.added>LATEST)LATEST=x.added;});
+var read={},SRC=g();
+if(SRC.v)unpack(SRC.v);
+else{
+ CATALOG.forEach(function(it){if(it.added<LATEST)read[it.id]=1;});
+ s(pack());SRC={v:pack(),from:'文件基线'};
+}
+function unread(it){return !read[it.id];}
+function byDate(a,b){return b.added.localeCompare(a.added);}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function openFrame(lib,sec){
+ var f=document.getElementById('view'),url=LIBS[lib].file+'#'+sec;
+ f.src='about:blank';
+ setTimeout(function(){f.src=url;},0);
+}
+function openItem(el){
+ var id=el.getAttribute('data-id'),lib=el.getAttribute('data-lib'),sec=el.getAttribute('data-sec');
+ read[id]=1;s(pack());
+ openFrame(lib,sec);render();
+}
+function rowHTML(it,fresh){
+ var u=unread(it);
+ return '<div class="row '+(u?'unread':'read')+'" data-id="'+it.id+'" data-lib="'+it.lib+'" data-sec="'+it.sec+'">'
+  +(u?'<span class="new">NEW</span>':'')
+  +'<span class="ttl">'+esc(it.title)+'</span>'
+  +'<small>'+esc(it.sub)+' · '+it.added.slice(5)+(fresh?'':'')+'</small></div>';
+}
+function render(){
+ var un=CATALOG.filter(unread).sort(byDate);
+ document.getElementById('cy').textContent=CATALOG.filter(function(x){return x.lib==='yj';}).length;
+ document.getElementById('ct').textContent=CATALOG.filter(function(x){return x.lib==='tk';}).length;
+ document.getElementById('stat').innerHTML='共 '+CATALOG.length+' 篇 · 未读 <em>'+un.length+'</em> 篇';
+ var h='';
+ h+='<div class="fresh"><div class="fh">未读 / 最新入库 <b>'+un.length+'</b></div>';
+ if(un.length===0){
+   var last=CATALOG.slice().sort(byDate)[0];
+   h+='<div class="fempty">当前无未读。</div>';
+   if(last){h+='<div class="frow" data-id="'+last.id+'" data-lib="'+last.lib+'" data-sec="'+last.sec+'">'
+     +'<span class="fk">最近入库</span>'+esc(last.title)
+     +'<span class="fd">'+last.added.slice(5)+' · 已读</span></div>';}
+ }
+ else{un.forEach(function(it){
+   h+='<div class="frow" data-id="'+it.id+'" data-lib="'+it.lib+'" data-sec="'+it.sec+'">'
+    +'<span class="fk">'+(it.lib==='yj'?'演讲':'段子')+'</span>'+esc(it.title)
+    +'<span class="fd">'+it.added.slice(5)+'</span></div>';
+ });}
+ h+='<p class="tip">新增且没点开过的都在这里，点一条即打开全文并自动记为已看。下面按大类合并的目录里也同样标红。</p></div>';
+ ['yj','tk'].forEach(function(lk){
+   var items=CATALOG.filter(function(x){return x.lib===lk;});
+   var nu=items.filter(unread).length;
+   h+='<div class="libh">'+LIBS[lk].name+' <b>'+items.length+'</b>'
+     +(nu?'<span class="lb">未读 '+nu+'</span>':'')+'</div>';
+   var gk=LIBS[lk].key||'cat';
+   var order=LIBS[lk].cats.slice();
+   items.forEach(function(x){if(order.indexOf(x[gk])<0)order.push(x[gk]);});
+   order.forEach(function(c){
+     var g=items.filter(function(x){return x[gk]===c;}).sort(byDate);
+     if(!g.length)return;
+     var gu=g.filter(unread).length;
+     h+='<div class="grp"><span class="gname">'+esc(c)+' <b>'+g.length+'</b>'
+       +(gu?' <span class="lb">· '+gu+' 未读</span>':'')+'</span>';
+     g.forEach(function(it){h+=rowHTML(it,false);});
+     h+='</div>';
+   });
+ });
+ h+='<div class="note">数字＝该大类现存稿件数，同类已合并成一组。<br>'
+   +'标 NEW 的＝没点开过；点左侧篇目、或在右侧翻到某篇，都会自动记为已看。<br>'
+   +'已读状态来源：<b>'+esc(SRC.from)+'</b>；localStorage '+(HAS_LS?'可用':'不可用（已自动降级到浏览器／链接）')+'。<br>'
+   +'基线：<b>'+LATEST+'</b> 之前入库的默认已看，当天新篇一律标 NEW（按目录自动算，不写死日期）。<br>'
+   +'若换个环境打开又变回未读，点顶部「复制带状态链接」收藏后打开即可固定；「重置未读」可全部重标。</div>';
+ var side=document.getElementById('side');side.innerHTML=h;
+ side.querySelectorAll('.row[data-id],.frow[data-id]').forEach(function(el){
+   el.addEventListener('click',function(){openItem(el);});
+ });
+}
+document.getElementById('store').textContent='已读：'+SRC.from+' · 基线 '+LATEST;
+document.getElementById('copyLink').addEventListener('click',function(){
+ s(pack());
+ var url=location.href.split('#')[0]+'#r4='+pack();
+ var ok=false;
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url);ok=true;}}catch(e){}
+ if(!ok){try{var ta=document.createElement('textarea');ta.value=url;document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');document.body.removeChild(ta);}catch(e){}}
+ var btn=document.getElementById('copyLink');
+ if(ok){var t=btn.textContent;btn.textContent='已复制 ✓';setTimeout(function(){btn.textContent=t;},1800);}
+ else{prompt('复制这个链接，以后用它打开：',url);}
+});
+document.querySelectorAll('.chip').forEach(function(b){
+ b.addEventListener('click',function(){openFrame(b.getAttribute('data-lib'),'total');});
+});
+document.getElementById('markAll').addEventListener('click',function(){
+ CATALOG.forEach(function(it){read[it.id]=1;});s(pack());render();
+});
+document.getElementById('reset').addEventListener('click',function(){
+ read={};s(pack());render();
+});
+render();
+openFrame('yj','total');
+
+/* 右侧栏翻到哪篇就自动标已读：同源 iframe 监听 hash，解决「在右边看过、左侧仍标未读」的问题 */
+(function(){
+ var _v=document.getElementById('view');
+ function hit(){
+  try{
+   var w=_v.contentWindow; if(!w||!w.location)return;
+   var h=(w.location.hash||'').replace('#','');
+   if(!h||h==='total')return;
+   var f=(w.location.pathname||'').split('/').pop();
+   var lib=f.indexOf('tuokouxiu')>=0?'tk':(f.indexOf('yanjiang')>=0?'yj':null);
+   if(!lib)return;
+   var it=null;
+   for(var i=0;i<CATALOG.length;i++){if(CATALOG[i].lib===lib&&CATALOG[i].sec===h){it=CATALOG[i];break;}}
+   if(it&&!read[it.id]){read[it.id]=1;s(pack());render();}
+  }catch(e){}
+ }
+ setInterval(hit,600);
+ _v.addEventListener('load',function(){setTimeout(hit,150);});
+})();
+</script>
+</body></html>
