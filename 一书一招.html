@@ -141,10 +141,11 @@ function syncBarHtml(){
     synced: ['#E9F3EE','#1F6E4E','已存上云'],
     error:  ['#FBE9E7','#B4463C','没存上']
   })[cloud.status] || ['#FBF1DF','#8A5A20','本机模式'];
+  /* 平时只有一行状态字，全自动不用点；只有缺 Token 连不上云端时才出现「设置」兜底 */
+  const btn = (!cloud.token && location.protocol!=='file:')
+    ? '<button data-act="settings">⚙️ 设置</button>' : '';
   return '<div class="syncbar" style="background:'+m[0]+';color:'+m[1]+'">'
-    + '<span class="txt"><b>'+m[2]+'</b>　'+esc(cloud.msg)+'</span>'
-    + '<button data-act="syncNow">立即同步</button>'
-    + '<button data-act="settings">⚙️ 设置</button>'
+    + '<span class="txt"><b>'+m[2]+'</b>　'+esc(cloud.msg)+'</span>' + btn
     + '</div>';
 }
 async function cloudPull(){
@@ -312,7 +313,6 @@ function viewHome(){
     + '<button class="btn-main" data-act="new">+ 新增一本书</button>'
     + '<button data-act="export">导出备份</button>'
     + '<button data-act="import">导入备份</button>'
-    + '<button data-act="settings">⚙️ 设置</button>'
     + '</div>'
     + '<div class="foot">'
     + '跟「主人计划」同一套规矩：你填的内容自动存进自己的仓库（单独一个文件，不碰 planner-data.json）。<br>'
@@ -431,10 +431,7 @@ function viewSettings(){
     + (hasToken ? '<p>✅ 已经沿用「主人计划」里设好的 Token，不用再填。</p>'
                 : '<p>还没检测到 Token。在 planner.html 里设置过一次，这边就自动能用；也可以直接填在下面。</p>')
     + '<input type="password" data-set="token" placeholder="GitHub Token（Classic，需 repo 权限）">'
-    + '<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;">'
-    + '<button class="btn-line" data-act="saveToken">保存 Token</button>'
-    + '<button data-act="pullNow">从云端取回</button>'
-    + '<button data-act="pushNow">把本机传上去</button></div></div>'
+    + '<div style="margin-top:10px;"><button class="btn-line" data-act="saveToken">保存 Token</button></div></div>'
     + '<div class="setbox"><h3>2　备份</h3>'
     + '<p>云端会自动存，但偶尔导出一份留底更踏实。换设备、清缓存前点一下。</p>'
     + '<p style="margin-top:12px;">同步规矩：打开网页 → 以云端为准取回；你一改动 → 5 秒后自动存上去；'
@@ -534,12 +531,6 @@ document.addEventListener('click', function(e){
   else if(act==='import') document.getElementById('importFile').click();
 
   else if(act==='settings'){ state.view='settings'; render(); }
-  else if(act==='syncNow'){
-    if(cloud.token){ cloudPush(); }
-    else { state.view='settings'; render(); toast('先在设置里填一次 Token'); }
-  }
-  else if(act==='pullNow'){ cloudPull().then(()=>{ render(); toast('已从云端取回'); }); }
-  else if(act==='pushNow'){ cloudPush(); toast('正在把本机传上去'); }
   else if(act==='saveToken'){
     const v=(state.settings.token||'').trim();
     if(!v){ toast('先填 Token'); return; }
