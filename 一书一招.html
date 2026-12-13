@@ -13,565 +13,381 @@
   *{box-sizing:border-box;}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
-    font-size:17px;line-height:1.8;-webkit-font-smoothing:antialiased;}
-  .wrap{max-width:1060px;margin:0 auto;padding:0 24px;}
-  .top{background:var(--deep);color:#fff;padding:26px 0 22px;}
-  .top h1{margin:0;font-size:32px;letter-spacing:2px;}
-  .top .sub{margin:4px 0 0;font-size:17px;color:#CFE3D8;}
-  .top .right{float:right;font-size:15px;color:#9FC4B2;padding-top:12px;}
-  .clear{clear:both;}
-  main{padding:26px 0 60px;}
-  .today{background:var(--warm);border-left:5px solid #D89A3C;border-radius:8px;
-    padding:14px 20px;margin-bottom:18px;color:var(--warmink);font-size:17px;}
-  .today b{color:#6B4312;}
-  .intro{color:var(--muted);font-size:16px;margin:0 0 22px;line-height:1.9;}
-  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
-  @media(max-width:760px){.grid{grid-template-columns:1fr;} .top .right{display:none;}}
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:10px;
-    padding:22px 22px 18px;box-shadow:0 2px 8px rgba(30,60,45,.05);display:flex;flex-direction:column;}
-  .card .book{font-size:15px;color:var(--muted);margin-bottom:6px;}
-  .card .move{font-size:23px;font-weight:bold;color:var(--deep);line-height:1.5;margin:0 0 10px;}
-  .card .when{font-size:15px;color:#55655E;background:var(--soft);border-radius:6px;
-    padding:8px 12px;margin-bottom:12px;}
-  .card .meta{font-size:14px;color:var(--muted);margin-bottom:14px;}
-  .card .ops{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;}
-  button{font-family:inherit;font-size:16px;cursor:pointer;border-radius:7px;
-    padding:9px 16px;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);}
-  button:hover{filter:brightness(.97);}
-  .btn-main{background:var(--green);border-color:var(--green);color:#fff;font-weight:bold;}
-  .btn-ghost{background:transparent;color:var(--muted);border-color:transparent;font-size:15px;padding:6px 8px;min-height:36px;}
-  .btn-warm{background:#D89A3C;border-color:#D89A3C;color:#fff;}
-  .btn-line{background:#fff;border-color:var(--green);color:var(--green);}
-  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 16px;}
-  .foot{font-size:14px;color:var(--muted);border-top:1px dashed var(--line);
-    padding-top:14px;line-height:1.9;}
-  .back{background:none;border:none;color:var(--green);font-size:16px;padding:0;margin-bottom:14px;min-height:0;}
-  h2{font-size:27px;color:var(--deep);margin:0 0 6px;}
-  .lead{font-size:17px;color:#55655E;margin:0 0 22px;line-height:1.9;}
-  .panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:24px;margin-bottom:18px;}
-  .q{margin-bottom:20px;}
-  .q label{display:block;font-size:18px;font-weight:bold;color:var(--deep);margin-bottom:8px;}
-  .q .hint{font-size:15px;color:var(--muted);font-weight:normal;margin-left:8px;}
-  textarea,input[type=text],input[type=password]{width:100%;font-family:inherit;font-size:17px;line-height:1.8;
-    color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:12px 14px;
-    background:#FCFDFC;resize:vertical;}
-  textarea:focus,input:focus{outline:none;border-color:var(--green);background:#fff;}
-  textarea{min-height:88px;}
-  .row{display:flex;gap:10px;align-items:center;margin-bottom:10px;}
-  .row input{flex:1;}
-  .result{background:var(--soft);border-left:5px solid var(--green);border-radius:8px;
-    padding:20px 22px;margin:22px 0 0;}
-  .result h3{margin:0 0 12px;font-size:20px;color:var(--deep);}
-  .result .line{margin:0 0 10px;font-size:17px;line-height:1.9;}
-  .result .line b{color:var(--green);}
-  .result .close{background:#fff;border-radius:7px;padding:14px 16px;margin-top:14px;
-    font-size:17px;line-height:1.9;}
-  .result .step{background:var(--deep);color:#fff;border-radius:7px;padding:14px 16px;
-    margin-top:12px;font-size:18px;font-weight:bold;line-height:1.8;}
-  .result .note{font-size:15px;color:var(--muted);margin-top:14px;line-height:1.9;}
-  .prompt{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;}
-  .prompt h4{margin:0 0 8px;font-size:17px;color:var(--deep);}
-  .prompt textarea{min-height:150px;font-size:15px;color:#44534C;}
-  .log{background:#fff;border:1px solid var(--line);border-radius:9px;padding:18px 20px;margin-bottom:14px;}
-  .log .date{font-size:15px;color:var(--muted);margin-bottom:10px;}
-  .log .qa{font-size:16px;line-height:1.9;margin-bottom:6px;}
-  .log .qa b{color:var(--green);}
-  .empty{color:var(--muted);font-size:16px;padding:20px 0;}
-  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);
-    background:var(--deep);color:#fff;padding:12px 22px;border-radius:8px;font-size:16px;
-    opacity:0;pointer-events:none;transition:opacity .25s;z-index:99;}
-  .toast.on{opacity:1;}
-  .syncbar{border-radius:8px;padding:12px 18px;margin:20px 0 0;font-size:15px;
-    display:flex;align-items:center;gap:10px;flex-wrap:wrap;line-height:1.7;}
-  .syncbar .txt{flex:1;min-width:210px;}
-  .syncbar button{min-height:36px;font-size:14px;padding:6px 12px;}
-  .setbox{background:#fff;border:1px solid var(--line);border-radius:9px;padding:20px 22px;margin-bottom:16px;}
-  .setbox h3{margin:0 0 10px;font-size:19px;color:var(--deep);}
-  .setbox p{font-size:15px;color:var(--muted);line-height:1.9;margin:0 0 12px;}
-  .notice{background:var(--warm);border-left:5px solid #D89A3C;border-radius:8px;
-    padding:14px 18px;font-size:16px;color:var(--warmink);margin-bottom:18px;line-height:1.9;}
+    font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px 80px;}
+  a{color:inherit;text-decoration:none;}
+
+  /* 品牌 */
+  header{padding:38px 0 22px;border-bottom:1px solid var(--line);}
+  .brand{font-size:13px;letter-spacing:.08em;color:var(--muted);}
+  .brand b{color:var(--green);font-weight:700;}
+  h1{font-size:38px;margin:14px 0 6px;letter-spacing:.04em;}
+  .slogan{font-size:16px;color:var(--muted);margin:0;}
+  .stat{margin-top:18px;font-size:13px;color:var(--muted);}
+  .stat b{color:var(--deep);font-weight:700;}
+
+  /* 分类主索引 */
+  .section-title{font-size:15px;letter-spacing:.14em;color:var(--green);
+    margin:34px 0 4px;font-weight:700;}
+  .section-hint{font-size:13px;color:var(--muted);margin:0 0 16px;}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;}
+  .tab{background:var(--paper);border:1px solid var(--line);color:var(--ink);
+    border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer;
+    font-family:inherit;transition:.15s;}
+  .tab i{font-style:normal;color:var(--muted);font-size:12px;margin-left:4px;}
+  .tab:hover{border-color:var(--green);}
+  .tab.on{background:var(--green);border-color:var(--green);color:#fff;}
+  .tab.on i{color:#CFE8DC;}
+  .pane{display:none;} .pane.on{display:block;}
+  .subgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;}
+  .subcard{display:block;background:var(--paper);border:1px solid var(--line);
+    border-radius:14px;padding:18px 20px;transition:.16s;}
+  .subcard:hover{border-color:var(--green);transform:translateY(-2px);
+    box-shadow:0 8px 24px rgba(31,110,78,.09);}
+  .subcard-top{display:flex;justify-content:space-between;align-items:center;}
+  .subtag{background:var(--warm);color:var(--warmink);border-radius:6px;
+    padding:2px 10px;font-size:13px;font-weight:700;}
+  .cat-tag{background:var(--soft);color:var(--deep);border-radius:6px;
+    padding:2px 10px;font-size:13px;font-weight:700;}
+  .prog{font-size:12px;color:var(--green);background:var(--soft);
+    border-radius:999px;padding:2px 10px;}
+  .prog.warn{color:var(--red);background:#FBE9E7;}
+  .subcard-book{font-size:19px;font-weight:700;margin:14px 0 8px;line-height:1.5;}
+  .subcard-problem{font-size:14px;color:var(--muted);line-height:1.75;min-height:3.5em;}
+  .subcard-go{font-size:13px;color:var(--green);margin-top:14px;font-weight:700;}
+  .empty-cat{background:var(--paper);border:1px dashed var(--line);border-radius:14px;
+    padding:28px;color:var(--muted);font-size:14px;}
+
+  /* 书详情 */
+  .book{margin-top:56px;scroll-margin-top:20px;}
+  .book.flash .book-head{background:var(--soft);}
+  .book-head{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:24px 26px;transition:.4s;}
+  .book-tags{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .book h2{font-size:25px;margin:16px 0 4px;line-height:1.5;}
+  .author{font-size:13px;color:var(--muted);}
+  .problem-box{margin-top:16px;padding:12px 16px;background:var(--soft);
+    border-left:3px solid var(--green);border-radius:0 8px 8px 0;font-size:15px;}
+  .problem-box span{display:block;font-size:12px;color:var(--green);
+    letter-spacing:.1em;font-weight:700;margin-bottom:2px;}
+  .note{font-size:12px;color:var(--muted);margin-top:12px;}
+  .ctrl{display:flex;gap:10px;margin:18px 0 10px;}
+  .ctrl button{background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:5px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;}
+  .ctrl button:hover{border-color:var(--green);color:var(--green);}
+  .daylist{margin-top:14px;}
+  .day{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    margin-bottom:10px;overflow:hidden;}
+  .day[open]{border-color:#C9DED3;}
+  .day summary{list-style:none;cursor:pointer;padding:14px 20px;display:flex;
+    align-items:center;gap:14px;font-size:15px;}
+  .day summary::-webkit-details-marker{display:none;}
+  .day summary:hover{background:#FAFCFB;}
+  .daynum{font-size:12px;font-weight:700;color:var(--green);background:var(--soft);
+    border-radius:5px;padding:2px 8px;white-space:nowrap;}
+  .daytitle{font-weight:700;flex:1;}
+  .chev{color:var(--muted);font-size:18px;transition:.2s;}
+  .day[open] .chev{transform:rotate(45deg);}
+  .daybody{padding:2px 20px 20px;border-top:1px solid var(--line);}
+  .block{margin-top:18px;}
+  .block-label{font-size:13px;font-weight:700;color:var(--deep);margin-bottom:6px;
+    padding-left:10px;border-left:3px solid var(--green);}
+  .block.todo .block-label{border-left-color:var(--red);color:var(--red);}
+  .txt{white-space:pre-wrap;word-break:break-word;font-size:14.5px;
+    line-height:1.95;color:#33443D;background:#FBFCFB;border:1px solid #EDF2EF;
+    border-radius:8px;padding:14px 16px;}
+  .block.todo .txt{background:#FFF9F8;border-color:#F3DED9;}
+  .backtop{display:inline-block;margin-top:16px;font-size:13px;color:var(--green);}
+
+  footer{margin-top:70px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--muted);line-height:2;}
+  footer b{color:var(--deep);}
+  @media(max-width:600px){
+    h1{font-size:30px;} .wrap{padding:0 14px 60px;}
+    .book-head{padding:18px;} .book h2{font-size:21px;}
+    .daybody{padding:2px 14px 16px;} .day summary{padding:12px 14px;gap:10px;}
+  }
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="wrap">
-    <div class="right">每本书，只带走一招</div>
-    <h1>一书一招</h1>
-    <p class="sub">把书读薄 · 把书用起来</p>
-    <div class="clear"></div>
-  </div>
+<div class="wrap" id="top">
+<header>
+  <div class="brand"><b>一书一招</b> · 把书读薄，把书用起来</div>
+  <h1>一书一招</h1>
+  <p class="slogan">每本书，只带走一招</p>
+  <div class="stat">按问题找：<b>1 个大类</b> · <b>2 个小类</b> · <b>2 本书</b> · 每本走完 9 课</div>
+</header>
+
+<main>
+  <div class="section-title">按问题找</div>
+  <p class="section-hint">大类 → 小类 → 书 → 这一遍的九课成果。词尽量短，只用来找东西。</p>
+  <div class="tabs"><button class="tab on" data-cat="心理">心理 <i>2</i></button><button class="tab " data-cat="经济">经济 <i>待加</i></button><button class="tab " data-cat="教育">教育 <i>待加</i></button><button class="tab " data-cat="职场">职场 <i>待加</i></button></div>
+  <div class="pane" data-cat="心理"><div class="subgrid"><a class="subcard" href="#book-weixiguan" data-book="weixiguan"><div class="subcard-top"><span class="subtag">习惯</span><span class="prog ">9 / 9 全齐</span></div><div class="subcard-book">《微习惯：简单到不可能失败的自我管理法则》</div><div class="subcard-problem">我想帮现在的自己，解决读了很多书、道理都懂，却迟迟不行动、落地不了的问题。</div><div class="subcard-go">看这一遍的九课成果 →</div></a><a class="subcard" href="#book-yingdui" data-book="yingdui"><div class="subcard-top"><span class="subtag">焦虑</span><span class="prog warn">7 课成品 · 2 处待补</span></div><div class="subcard-book">《应对焦虑：九种消除焦虑、恐惧和忧虑的简单方法（第2版）》</div><div class="subcard-problem">我想帮现在的自己，解决一到晚上躺下，一件小事就一路想到最坏、越想越睡不着的问题。</div><div class="subcard-go">看这一遍的九课成果 →</div></a></div></div>
+<div class="pane" data-cat="经济"><div class="empty-cat">「经济」这个大类先留着，等真读到这一类的书再往里放。不预设小类。</div></div>
+<div class="pane" data-cat="教育"><div class="empty-cat">「教育」这个大类先留着，等真读到这一类的书再往里放。不预设小类。</div></div>
+<div class="pane" data-cat="职场"><div class="empty-cat">「职场」这个大类先留着，等真读到这一类的书再往里放。不预设小类。</div></div>
+
+  <div class="section-title" style="margin-top:52px">全部成果</div>
+  <p class="section-hint">点开 Day 2 ~ Day 9 看定稿；标红的块是还没补的真事。</p>
+  <div class="ctrl"><button id="openAll">展开全部</button><button id="closeAll">折叠全部</button></div>
+  <section class="book" id="book-weixiguan"><div class="book-head"><div class="book-tags"><span class="cat-tag">心理</span><span class="subtag">习惯</span><span class="prog ">9 / 9 全齐</span></div><h2>《微习惯：简单到不可能失败的自我管理法则》</h2><div class="author">[美]斯蒂芬·盖斯（桂君译，江西人民出版社）</div><div class="problem-box"><span>问题格</span>我想帮现在的自己，解决读了很多书、道理都懂，却迟迟不行动、落地不了的问题。</div><div class="note">电子书 · 署名：雨季 · 第 7 课只做了单节 5 页 PPT，整套 18 页按意愿跳过</div></div><div class="daylist"><details class="day" id="weixiguan-day2"><summary><span class="daynum">Day 2</span><span class="daytitle">选书 · 问题格与锁定书目</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">起点</div><div class="txt">情况 1：有想解决的问题，不知道选哪本书。痛点归为「知行不合一」。</div></div><div class="block "><div class="block-label">问题格 2 选 1，定 A</div><div class="txt">A. 我想帮现在的自己，解决读了很多书、道理都懂，却迟迟不行动、落地不了的问题。
+B. 我想帮现在的自己，解决知道一堆方法却用不起来，读过的书变不成能照做的一小步的问题。</div></div><div class="block "><div class="block-label">三本候选</div><div class="txt">1《知道做到》[美]肯·布兰佳等｜拆「知道却做不到」的三大症结：信息过载、消极过滤、缺少跟进
+2《认知觉醒》周岭｜从认知科学讲「为什么想改变却行动力弱」，给「早冥读写跑」清单
+3《微习惯》[美]斯蒂芬·盖斯｜最小行动启动，「每天一个俯卧撑／读一页书」
+锁定《微习惯》：把「落地」拆得最小、今天就能试、最好做成微课。</div></div><div class="block "><div class="block-label">打卡定稿 2 行</div><div class="txt">【问题格】：我想帮现在的自己，解决读了很多书、道理都懂，却迟迟不行动、落地不了的问题。
+【锁定书目】：《微习惯：简单到不可能失败的自我管理法则》（作者：[美]斯蒂芬·盖斯）</div></div></div></details><details class="day" id="weixiguan-day3"><summary><span class="daynum">Day 3</span><span class="daytitle">找方法 · 三镜法定稿方法格</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">望远镜 · 真实目录</div><div class="txt">前言、本书结构
+第1章 微习惯是什么｜第2章 大脑的工作原理｜第3章 动力 vs 意志力｜第4章 微习惯策略｜第5章 微习惯的独特之处｜第6章 彻底改变只需八步｜第7章 八大规则｜结语
+只圈 2 章：★第4章 微习惯策略（破「落地不了」的核心）★第6章 彻底改变只需八步（手把手 8 步）</div></div><div class="block "><div class="block-label">照妖镜 · 换个想法</div><div class="txt">1. 以前以为落地靠「大目标＋意志力硬扛」，其实把目标缩到「小到不可能失败」，每天只做一点点，反而能天天做、不靠打鸡血。（第4章）
+2. 以前以为「坚持不下去是我意志力差」，其实不是人不行，是目标定太大、策略不对。（第4章）</div></div><div class="block "><div class="block-label">放大镜 · 定稿</div><div class="txt">【锁定章节】：第6章「彻底改变只需八步」＋第4章「微习惯策略」
+【换个想法】：以前以为落地靠「大目标＋意志力硬扛」，其实把目标缩到「小到不可能失败」，每天只做一点点，反而能天天做、不靠打鸡血。
+【具体动作（3步）】：① 挑1件想落地的事，缩到小到不可能失败（如「每天读1页书」），写下来——第6章第1步 ② 挂到固定场景并设提醒（如「每晚睡前读1页」）——第6章第3步 ③ 做完当天打勾打卡，还想读就自由加量，目标始终守1页——第6章第5、6步
+【避坑提醒】：①一次只定2~3个，别贪多；②别偷偷提高目标，超额是自愿不是任务。</div></div><div class="block "><div class="block-label">砍掉的</div><div class="txt">第8步「留意习惯养成的标志」（太抽象、要观察几十天）＋第2步「挖掘内在价值」（偏自我剖析、普通人难上手）。</div></div></div></details><details class="day" id="weixiguan-day4"><summary><span class="daynum">Day 4</span><span class="daytitle">实测边界 · 四格卡的实测格与边界格</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">实测格</div><div class="txt">每天 1 分钟平板支撑，固定在「打开社群小程序之前」做，做完打勾，到今天连续 68 天。
+真实画面：昨天工作失误被上级追责、心情特别郁闷，又赶上单位换届，连日常必须的午休都没来得及，加班到 21 点多、回家吃完饭 22 点，又累又困心情又不好；就因为舍不得断更、1 分钟又很容易度过，还是自然而然趴到地上做完了，洗漱躺床上很快睡着，任务没断。</div></div><div class="block "><div class="block-label">边界格</div><div class="txt">🟢 绿灯：目标小到「好像压根没跟自己商量过今天到底做不做」，到点人就直接下去了；参照物得是已经稳了的固定动作（挂在打开社群小程序前），到了就能想起；加上 68 天的勾，更不想中途断更。
+🔴 红灯：以前每天加 2 秒、从 1 分钟慢慢攒到 5 分钟，一想到要做 5 分钟就头疼、迟迟不想开始，最后放弃；参照物本身还没养成习惯时，还得先费心记住它做没做，再拿它接平板，很容易就忘了。
+小补丁：参照物只挑已经养成习惯的固定动作，刷牙前后、上床睡觉前后都行；目标就锁死 1 分钟，一秒都别加。</div></div><div class="block "><div class="block-label">300 字真人实测故事</div><div class="txt">我练的不是读书，是平板支撑。
+
+早先每天给自己加 2 秒，真不多，慢慢从 1 分钟攒到 5 分钟，那会儿挺有成就感。可后来一想到「今天要做 5 分钟」就头疼，迟迟不想开始，最后还是放弃了。隔了大概一年重来，这回只定 1 分钟，一秒不加，几个呼吸就结束，一点不往后缩，反倒更好坚持。
+
+做法也简单：每天参加一个社群活动，固定「打开小程序之前」先趴下做 1 分钟，做完打勾。到今天连续 68 天，更不想断更。
+
+最悬是昨天。工作上一个失误被上级追责，心情特别郁闷，又赶上单位换届，连日常必须的午休都没来得及，加班到 21 点多，回家吃完饭 22 点，又累又困又憋屈。就因为舍不得断更，加上 1 分钟太容易度过，我还是自然而然趴到地上做完了，洗漱躺床上很快睡着，任务没断。
+
+绿灯是：这 1 分钟小到我好像压根没跟自己商量过「今天做不做」，到点人就直接下去了；参照物也得稳，挂在「打开社群小程序前」，到了就能想起。红灯是以前那次，一点点加量加到 5 分钟，一想到就头大；还有参照物自己要是没养成习惯，你还得先费心记它做没做，再拿它接平板，很容易忘。
+
+补丁就一条：参照物挑已经稳了的固定动作，刷牙前后、上床睡觉前后都行；目标就定 1 分钟，一秒都别加。</div></div></div></details><details class="day" id="weixiguan-day5"><summary><span class="daynum">Day 5</span><span class="daytitle">搭框架 · 课程大纲 1.0（讲课用）</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">骨架</div><div class="txt">【大主题】：懂了道理却动不起来，不是意志力差，是目标定大了——缩到小得不用跟自己商量，天天做得到，还别偷偷加回去。
+【排法】：按步骤走（起步前 → 起步后 → 做久了）
+【总时长】：90 分钟</div></div><div class="block "><div class="block-label">卡一（补，20 分钟）凭什么肯把目标定这么小</div><div class="txt">要解的问题：多数人卡在「1 分钟太丢人、做了也没用」，压根没起步，还以为是自己没动力。
+具体动作：① 本子画一条竖线，左边写下上次给自己定的那个数（如「每天读 30 页」「平板 5 分钟」），右边划掉，改成小到不好意思说出口的数（读 1 页／平板 1 分钟）。（第1章·一切的源头：挑战 1 个俯卧撑；第3章·「激发动力」策略的诸多问题）② 当场就做一次那个小动作，做完在纸角打个勾，纸对折只留右边、揣兜里。（第3章·为什么意志力能打败动力）</div></div><div class="block "><div class="block-label">卡二（已做好，原样不动，45 分钟）把「1 分钟」挂到固定参照物上，做完打勾</div><div class="txt">方法格 3 步＋实测格＋边界格全放这，全场只有这张卡讲平板支撑和 68 天。</div></div><div class="block "><div class="block-label">卡三（补，25 分钟）做久了，什么时候算成、断了一天怎么办</div><div class="txt">具体动作：① 拿张纸画 30 个格子，每天做完只打勾、不写做了多少。（第5章·微习惯没有截止时间；第7章·满意每一个进步）② 写便签「断一天，第二天照做 1 分钟，不补、不加」，贴在参照物旁；哪天强烈抵触，就把当天目标再往后缩，而不是硬扛。（第7章·感到强烈抵触时，后退并缩小目标）</div></div><div class="block "><div class="block-label">过渡话两句</div><div class="txt">数字是改小了，可新问题来了——怎么才能天天不跟自己商量就把它做了？下面这张卡，是我自己真做了 68 天的。
+68 天听着挺长，可真到某天累得不想动、或者手痒想加回 5 分钟的时候，怎么办？最后一张卡就管这个。</div></div></div></details><details class="day" id="weixiguan-day6"><summary><span class="daynum">Day 6</span><span class="daytitle">升级标题 · 对外版大纲 2.0</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">终稿</div><div class="txt">【主标题】：老半途而废，真不怪没毅力
+【副标题】：90 分钟，告别每次立志都落空
+
+卡一｜起头难｜为什么还没开始，人先累了？
+卡二｜天天做｜为什么道理都懂，人还是没动？
+卡三｜做得久｜为什么越使劲，越撑不下去？
+
+【听完手里能带走】：1 张写着自己那个「小到不好意思」数字的纸、1 张只打勾不记数量的 30 格纸、1 张贴在固定位置的「断更怎么办」便签</div></div><div class="block "><div class="block-label">微信 3 秒测试话术</div><div class="txt">我最近整理了一门读书会大纲，你别客气夸我，帮我泼盆冷水，顺手答我 3 个小问题行吗？
+
+老半途而废，真不怪没毅力
+90 分钟，告别每次立志都落空
+
+卡一｜起头难｜为什么还没开始，人先累了？
+卡二｜天天做｜为什么道理都懂，人还是没动？
+卡三｜做得久｜为什么越使劲，越撑不下去？
+
+听完手里能带走：1 张写着自己那个「小到不好意思」数字的纸、1 张只打勾不记数量的 30 格纸、1 张贴在固定位置的「断更怎么办」便签。
+
+① 哪句最心动？② 哪块看着晕？③ 真开讲，最想听哪步讲细？</div></div></div></details><details class="day" id="weixiguan-day7"><summary><span class="daynum">Day 7</span><span class="daytitle">做 PPT · 单节 5 页关键词</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">喂给做 PPT 工具的整段</div><div class="txt">请严格只按下面 5 页和原关键词生成极简浅底 PPT，严禁增加页数、严禁扩写长句、不要塞无关配图，每页大面积留白：
+
+第 1 页
+为什么道理都懂，人还是没动？
+《微习惯》 雨季
+
+第 2 页
+别靠硬扛，缩到小得不可能失败
+缩小目标、挂参照物、打勾
+
+第 3 页
+又累又困 → 舍不得断更 → 1分钟做完
+
+第 4 页
+绿灯：目标小、参照物稳、不商量
+红灯：加量就崩、参照物生疏就忘
+补丁：老习惯，锁死1分钟
+
+第 5 页
+写下：今天只做1分钟的那1件事</div></div><div class="block "><div class="block-label">状态</div><div class="txt">整套 18 页未出：卡一、卡三缺主人真实实测与红绿灯，留【待补】，绝不代编。后按意愿跳过，不影响后面两课。</div></div></div></details><details class="day" id="weixiguan-day8"><summary><span class="daynum">Day 8</span><span class="daytitle">做视频 · 60 秒口播稿（C）与图文</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">C 涨信任真粉 · 口播稿</div><div class="txt">【段 1】
+《微习惯》写得挺实在。不过有一招照抄容易踩坑：做完那一点点，有劲就多做点。听着挺好。
+
+【段 2】
+我试过。练平板，每天多 2 秒，从 1 分钟攒到 5 分钟，当时挺有成就感。后来一想到要做 5 分钟就头疼，迟迟不想开始，最后放弃了。
+
+【段 3】
+什么时候管用？目标小到不用跟自己商量，挂在我打开社群小程序前。什么时候别硬套？偷偷加量，或者参照物自己没养成。我就守一条：只挑刷牙、上床这种稳动作，锁死 1 分钟，一秒不加。以后每读完一本书，我都会先替你试一遍，把管用的和容易踩坑的都挑出来讲给你听。</div></div><div class="block "><div class="block-label">拍摄参考</div><div class="txt">开头小动作：手指在电子书那一行轻轻划一下。纸条 3 个关键词：写得实在 → 多做一点 → 锁死 1 分钟。【露脸】手机齐眼高平放，人坐着像跟人对面聊；【不露脸】俯拍桌面，手写本上那张「锁死 1 分钟」的便签，手指点一下，电子书屏幕露一角当背景，别演翻书。</div></div><div class="block "><div class="block-label">转图文 · 封面与配文</div><div class="txt">【封面标题】《微习惯》挺实在，可那句「有劲就多做点」，我照做，反倒放弃了
+
+【3 张大字备忘录】
+图1｜书挺实在／就一句我照抄错了／「有劲就多做点」／每天多 2 秒／1 分钟攒到 5 分钟／后来，不想开始了
+图2｜什么时候管用／小到不用跟自己商量／挂在已经稳了的老动作上／什么时候别硬套／偷偷加量／参照物自己都没养成
+图3｜我的补丁只有一条／只挑刷牙、上床这种稳动作／锁死 1 分钟，一秒不加／以后每读完一本书／我先替你试一遍／管用的、容易踩坑的／都挑出来讲给你听
+
+【配文】《微习惯》写得挺实在。就一句「有劲就多做点」，我照着练平板，每天多 2 秒，从 1 分钟攒到 5 分钟，后来一想到 5 分钟就头疼，不想开始，放弃了。隔一年重来，只定 1 分钟、一秒不加，到今天 68 天。昨天被追责、加班到 22 点，又累又困，还是趴地上做完了。书没错，是「多做点」得看人。你有没有把「再加一点」加成了负担？</div></div></div></details><details class="day" id="weixiguan-day9"><summary><span class="daynum">Day 9</span><span class="daytitle">读书会 · 30 分钟单卡 · 线下</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">成品 1｜微信约人话术</div><div class="txt">我这周想约你试跑一场半小时的小读书会，真不用提前看书，也不用准备啥。我们就围坐一起，聊一个你最近卡住的小事，比如想做又迟迟没动的那种，当场给它琢磨出个一步就能试的小办法，你带着走就行。地方我挑个安静的小空间，咱们四五个人围一圈坐，大概半小时。你哪天方便，提前一天跟我说一声，我好确认地方和人数。</div></div><div class="block "><div class="block-label">成品 2｜现场底板</div><div class="txt">①《人手半页单》正面
+标题：为什么道理都懂，人还是没动？——《微习惯》第 6 章「彻底改变只需八步」·第 1 步
+共读原文约 220 字（第6章第1步，桂君译）：「可是如果你已经有点累了……当某件事听起来『小得不可思议』时，大脑会认为它毫无威胁。」
+画面问句：想想你上一次拖到很晚还没做的那件小事——那会儿，你是真不想做，还是已经累得不想跟自己较劲了？
+
+②《人手半页单》背面｜左右分栏，3 分钟写完
+【我以前】想做的一件事：＿＿／我给自己定的数：每天＿＿／我总卡在：＿＿
+【我今天改】缩到：每天只做＿＿／挂在：＿＿之后／做完就：＿＿／底线：目标锁＿＿，不加。
+
+③《桌心共创四格纸底板》｜大白纸画十字
+第一格【今日片段】贴半页单正面，中央写「小得不可思议」，四角留白。
+第二格【大家卡在哪：名字＋卡点】每人一条：××｜卡在××。
+第三格【书友土办法＋红绿灯】土办法：××／绿灯：××／红灯：××
+第四格【当场成品】每人一句：我叫××，明天在××之后，只做××。右下角画小框：【问题停车场】</div></div><div class="block "><div class="block-label">成品 3｜逐字主持单（四格，5／7／9／9）</div><div class="txt">第一格·破防备（5 分钟）：发半页纸，请大家拿笔，先一人一句，再慢读圈词。
+🗣️「欢迎来啊。今天不用提前看书，咱们就拿这半页纸，聊一件你最近想做、又迟迟没动的小事。先认识一下，一人 15 秒，说个称呼，再加一个词——你最近最想做成什么？……好，每人都有词了，挺好。现在看正面那段原文，不用逐字念，慢慢读一遍，像平时刷手机那样读也行。读到一个让你心里『咯噔』一下的词，就用笔圈起来。圈好先别说，抬头看我。」
+
+第二格·织成网（7 分钟，只抓 2～3 人聊透）：我先打样，请第一位说，记名字和卡点，追问过去 7 天的小事，再点 2 人搭桥。
+🗣️「我先打个样。我以前练平板支撑，每天加 2 秒，从 1 分钟慢慢攒到 5 分钟，当时挺有成就感。可后来一想到『今天要做 5 分钟』就头疼，迟迟不想开始，最后还是放弃了。你看，道理我都懂，人就是没动。××，你先说，你圈的是哪个词？……嗯。你最近 7 天里，哪一件小事，让你又觉得『我又没动』？……（听完）我记一下：你叫××，卡在××。下一位××，你刚才点头了，是也有差不多的事，还是有不一样的办法？……（再点一人）你说。……行了，今天就抓咱们这几个聊透。你看，大家卡的点不一样，可绕来绕去，不是事太大，就是那会儿人太累。」
+
+第三格·碰真招（9 分钟）：先请书友支招，没人接我自己兜底，再讲实测和边界，质疑就写进红灯区。
+🗣️「咱们先不翻书找标准答案。你们身边有没有人，用过一个特别笨、可真能让自己动起来的办法？谁先说？……（若没人）都没招？那我先说一个我最笨的。我这次练平板，只定 1 分钟，一秒不加，几个呼吸就结束。我把它挂在每天打开社群小程序之前，做完打个勾，到今天连续 68 天。以前我不是没试过，每天加 2 秒，加到 5 分钟，后来一看就头疼，崩了。这次为什么没崩？我后来想，绿灯就两条：目标小到好像不用跟自己商量，参照物得是已经稳了的老动作。红灯也两条：偷偷加量，或者参照物自己都没养成，你还得先记着它，那就容易忘。我的补丁只有一条：只挑刷牙、上床这种稳动作，目标锁死 1 分钟，一秒别加。最悬的是昨天，工作失误被追责，心里郁闷，又赶上单位换届，午休没顾上，加班到 21 点多，回家吃完饭 22 点，又累又困。可我还是趴地上做了，因为舍不得断更，1 分钟太容易过去。你要是觉得『我这人行，你不行』，也行，把你那个例外说出来，我给它写进红灯区，看看它到底卡在哪。」
+
+第四格·留成品（9 分钟）：翻面写 3 分钟，顺时针每人晒一句，跑题写右下角，最后拍照发群问反馈。
+🗣️「现在翻到背面，给你 3 分钟，把刚才那个办法写成你明天就能做的一步。左边写你以前怎么卡的，右边写你今天准备怎么改，最后把那条底线圈出来，别写大话，就写一个你抬脚就能够着的小动作。……好，笔停。咱们顺时针，每人一句话：我叫××，我明天准备在××之后，只做××，做完就××。……（若有人跑题）这个事重要，但它不是今天的成品，我先替你写到右下角『问题停车场』，散场再接着聊。……最后把这张四格纸举起来，我拍张照发群里，留个今天做成的样子。走之前顺手帮我一句：哪儿听着晕，哪儿你想让我改？明天谁先试出结果，也往群里扔一句，让咱们看看这半页纸到底管不管用。」</div></div></div></details></div><a class="backtop" href="#top">↑ 回到按问题找</a></section>
+<section class="book" id="book-yingdui"><div class="book-head"><div class="book-tags"><span class="cat-tag">心理</span><span class="subtag">焦虑</span><span class="prog warn">7 课成品 · 2 处待补</span></div><h2>《应对焦虑：九种消除焦虑、恐惧和忧虑的简单方法（第2版）》</h2><div class="author">埃德蒙·伯恩、洛娜·加拉诺</div><div class="problem-box"><span>问题格</span>我想帮现在的自己，解决一到晚上躺下，一件小事就一路想到最坏、越想越睡不着的问题。</div><div class="note">epub 电子书全文在手 · 第 7 课 PPT 主动跳过 · 第 9 课卡一、卡三实测与红绿灯留空</div></div><div class="daylist"><details class="day" id="yingdui-day2"><summary><span class="daynum">Day 2</span><span class="daytitle">选书 · 情况 3，反推痛点</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">起点</div><div class="txt">直接上传 epub 全文 = 已认准 1 本书，反推最戳人的痛点。九章＝九种方法：放松身体、放松精神、思考问题从现实出发、正视恐惧、经常运动、呵护自己、简化生活、停止忧虑、即刻应对。</div></div><div class="block "><div class="block-label">反推 3 个痛点</div><div class="txt">A. 一到晚上躺下，脑子停不下来，反复琢磨明天那件事，越想越清醒（第8章、第9章）
+B. 一件小事还没发生，就一路想到最坏结果，越想越慌（第3章）
+C. 心慌、胸口发紧、喘不上气，一紧张身体先垮（第1章）
+主人觉得 A 和 B 都有点像 → 合并：A 卡在停不下来、B 卡在越想越坏。</div></div><div class="block "><div class="block-label">选书 3 道关</div><div class="txt">① 对不对症：过。第3章把灾难化定义成「不合理地高估风险、低估自己应对的能力」；第8章说焦虑是「思维飞速旋转不受控制的自然反应」。具体动作有第3章质疑灾难化三步、第8章延迟忧虑和制订计划 6 步练习。
+② 能不能试：过。今晚躺下脑子又转，就试「2 分钟后再想」或问一次「实际上，可能性有多高？」；也能拿上礼拜那件「一路想到最坏」的事回头对照。
+③ 手边好不好拿＋难度：最好拿，低～中。epub 全文在手，核过第3、8 章原文；低在「延迟忧虑」「质疑三步」今天就能试，中在九章方法多、一铺开就散——只锁第3章＋第8章。</div></div><div class="block "><div class="block-label">打卡定稿 2 行</div><div class="txt">【问题格】：我想帮现在的自己，解决一到晚上躺下，一件小事就一路想到最坏、越想越睡不着的问题。
+【锁定书目】：《应对焦虑：九种消除焦虑、恐惧和忧虑的简单方法（第2版）》（作者：埃德蒙·伯恩、洛娜·加拉诺）</div></div></div></details><details class="day" id="yingdui-day3"><summary><span class="daynum">Day 3</span><span class="daytitle">找方法 · 三镜法定稿方法格</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">望远镜 · 九章各治什么病</div><div class="txt">第1章 放松身体：一紧张身体先垮，渐进式肌肉放松、腹式呼吸
+第2章 放松精神：思绪飞转、专注不了当下，引导式内观、冥想
+第3章 思考问题从现实出发：一件小事一路想到最坏，识别灾难化、质疑扭曲想法
+第4章 正视恐惧：一直躲着某个场合、越躲越怕，暴露疗法
+第5章 经常运动：战或逃反应没处宣泄、老找借口不动
+第6章 呵护自己：忙得停不下来、睡不好、不肯少做
+第7章 简化生活：物品承诺太多、生活过载
+第8章 停止忧虑：躺下脑子还在绕圈关不掉，转移注意力、解离、延迟忧虑、制订计划
+第9章 即刻应对：焦虑当下这一刻硬扛不住，应对陈述、肯定话语
+只圈 2 章：★第3章（越想越坏）★第8章（脑子关不掉）。第1、2、9 章看着最像，但治的是身体症状、精神放松、当下发作，这一轮别碰。</div></div><div class="block "><div class="block-label">照妖镜 · 换个想法</div><div class="txt">1. 以前以为躺下越想越睡不着是「自己想不开、劝自己别想就行」，其实书里说那是「感觉思维飞速旋转不受控制之后的自然反应」，得靠有意识的举动把注意力挪开，不是靠硬压。（第8章·迷失在忧虑的漩涡中）
+2. 以前以为「一件小事一路想到最坏」是在理性推演风险，其实书里叫灾难化思维——「不合理地高估某种风险以及低估应对这种风险的能力」。（第3章·灾难化思维）</div></div><div class="block "><div class="block-label">照妖镜 · 具体动作与踢出的水</div><div class="txt">① 把脑子里那句「如果……怎么办」改写成一句肯定陈述，写下来。（第3章·质疑灾难化思维·第1步）
+② 用书里现成的问句「实际上，可能性有多高？」「如果最糟的情况发生，我真的没有任何办法吗？」问自己一遍，写下一句更符合现实的想法。（第3章·第2、3 步）
+③ 躺下又开始绕圈，告诉自己「5 分钟后再想」，设个倒计时，到点再延一次。（第8章·延迟忧虑）
+④ 写下现在最担忧的具体情境，列出能做的所有事，给可行的打勾、规定完成日期。（第8章·制订计划解决烦忧）
+踢出的水／伪动作：第3章三个大例子、第8章「解离」和「迷失在忧虑的漩涡中」的原理段；「保持心态、拉开距离、学会接纳」这类写不出画面的，一律不进具体动作。</div></div><div class="block "><div class="block-label">放大镜 · 定稿</div><div class="txt">【锁定章节】：第3章「思考问题从现实出发」＋第8章「停止忧虑」
+【换个想法】：以前以为躺下越想越睡不着是自己想不开、劝自己别想就行，其实那是「思维飞速旋转不受控制之后的自然反应」，得靠有意识的举动把注意力挪开；而「一件小事一路想到最坏」也不是理性推演，是灾难化思维——不合理地高估风险、低估自己应对的能力。
+【具体动作（3 步）】：① 把「如果……怎么办」改写成一句肯定陈述写下来 ② 用「实际上，可能性有多高？」问一次，写下一句更符合现实的想法 ③ 「5 分钟后再想」，到点再延一次
+【避坑提醒】：①延迟首次只 1～5 分钟，做不到就换转移注意力，别硬扛；②停止用「糟透了、我受不了了」给自己加码，改说「我可以应付困难」。
+砍掉：④「制订计划解决烦忧」6 步（躺床上做不了）＋第8章「焦虑暴露法／解离」（成体系、偏专业）。</div></div></div></details><details class="day" id="yingdui-day4"><summary><span class="daynum">Day 4</span><span class="daytitle">实测边界 · 四格卡的实测格与边界格</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">归档说明</div><div class="txt">「汇报白紧张一个周末」是【回头套】，不是当晚照做；那个周末并没照着 3 步做过，是事后自己合计想开的。先做 5 分钟短路：① 把「要是汇报不好被局长批评怎么办」改写成一句肯定陈述写在纸上 ② 对着它问「实际上，可能性有多高？」「如果最糟的情况发生，我真的没有任何办法吗？」，写下一句更符合现实的想法。第③步这次不用。</div></div><div class="block "><div class="block-label">采访 4 轮真话</div><div class="txt">第1问：第一下最顺——「汇报不好被局长批评」就是最坏情况，也没什么大不了，因为最坏结果的后续处理受你自己控制；第二下卡住了，「实际上，可能性有多高？」没法判断，它在对方手里。
+第2问（重出）：换成一件后果真的很严重、后续也不全在你手里的事，「最坏情况也没什么大不了」这句，还说得出口吗？→ 说不出口。上次一件自查报告，向纪检组报了零报告，后续纪检组查出来说有很大问题，一直追问是谁写的稿、是谁审批的；一旦说出是谁就把同事卖了，最后的结果不控制在我手里。
+第3问：绿灯是最坏情况落在自己身上——我这么大年龄了，过去也有很多坎坷，随着时光过去，没什么大不了；小时候因为一点小事被老师叫起来训斥，觉得是天塌了，可如今回头看，当年的这点事又有什么？
+第4问：去真实面对，不能逃避——和纪检组、以及写报告的处室积极面对，找到局领导协调，最后这件事不了了之了。我并没装鸵鸟不管，让焦虑自然发酵。</div></div><div class="block "><div class="block-label">实测格</div><div class="txt">拿《应对焦虑》第 3 章的两步回头套一件已经过去的事：我是纪检组在我局的联络员，接到纪检组一个微信通知，需要另外处室配合，该处室领导想让我周一一起去跟大局长汇报；我紧张了一个周末，生怕汇报不好被局长批评，结果周一局长只是简单听了下，事情就过去了，白焦虑了一个周末。后来我合计，真被批评又能咋滴，我这么大年龄了，批评一下又掉不了肉。
+套的时候第一下最顺：把「要是汇报不好被局长批评怎么办」改成一句肯定陈述、写下一句更符合现实的想法——最坏情况也没什么大不了，后续处理受我自己控制；第二下卡住了，「实际上，可能性有多高？」我没法判断，它在对方手里。
+另一件的真实画面：上一次一件自查报告，我们向纪检组报了零报告，后续纪检组查出来说我们有很大问题、自己却报了零报告，一直追问是谁写的稿、是谁审批的；那件事让我很纠结很焦虑，因为一旦说出是谁就把同事卖了，最后的结果不控制在我手里，「最坏情况大不了」这句说不出口。后来我和纪检组、以及写报告的处室积极面对，找到局领导协调，最后这件事不了了之了，我并没装鸵鸟不管，让焦虑自然发酵。</div></div><div class="block "><div class="block-label">边界格</div><div class="txt">🟢 绿灯：最坏情况落在自己身上——我这么大年龄了，过去也有很多坎坷，随着时光过去，没什么大不了；小时候因为一点小事被老师叫起来训斥，觉得是天塌了，可如今回头看，当年的这点事又有什么？「发生最坏结果的后续处理受我自己控制」时，那句肯定陈述一说就顺。
+🔴 红灯：后果要落到别人身上、结果不控制在我手里时（自查报告被追问谁写的稿、谁审批的，说出是谁就把同事卖了），「最坏情况也没什么大不了」说不出口；「实际上，可能性有多高？」也没法判断，它在对方手里。
+小补丁：去真实面对，不能逃避——和纪检组、写报告的处室积极面对，找到局领导协调；不装鸵鸟不管，不让焦虑自然发酵。</div></div><div class="block "><div class="block-label">300 字真人实测故事</div><div class="txt">我是纪检组在我局的联络员。有回接到通知，另外处室领导想让我周一一起去跟大局长汇报。我紧张了一个周末，生怕汇报不好被批评；结果周一局长只简单听了下就过去了，白焦虑一个周末。后来合计，真被批评又能咋滴，批评一下又掉不了肉。
+
+拿《应对焦虑》第 3 章那两步回头套：把「要是汇报不好被批评怎么办」改成肯定陈述最顺，最坏情况没什么大不了，后续处理受我自己控制；可「实际上，可能性有多高？」卡住了，它在对方手里。
+
+绿灯是最坏情况落在自己身上：这么大年龄，过去很多坎坷，时光过去没什么大不了；小时候被老师叫起来训斥觉得天塌了，如今回头看又有什么？
+
+红灯是上一件自查报告：我们报了零报告，后来纪检组查出很大问题，一直追问谁写的稿、谁审批的；说出是谁就把同事卖了，结果不控制在我手里，这句说不出口。
+
+补丁就一条：去真实面对，不能逃避。那回我和纪检组、写报告的处室积极面对，找局领导协调，最后不了了之。我并没装鸵鸟不管，让焦虑自然发酵。</div></div></div></details><details class="day" id="yingdui-day5"><summary><span class="daynum">Day 5</span><span class="daytitle">搭框架 · 课程大纲 1.0（90 分钟读书会）</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">骨架</div><div class="txt">【大主题】：躺下越想越睡不着，不是想不开，是脑子把一件小事一路推到了最坏；真碰上后果重的，光靠「想开」也不够。
+【排法】：按步骤走（躺下那一刻 → 脑子绕圈时 → 想开不管用时）
+【总时长】：90 分钟</div></div><div class="block "><div class="block-label">卡一（补，20 分钟）躺下那一刻，人先慌了</div><div class="txt">要解的问题：还没开始讲道理，身体先紧、呼吸浅又急，脑子根本拉不回来。
+具体动作：① 当场做一轮：一只手放在腹部（胸腔正下方），慢慢深吸气让手被顶起、胸腔只微动，屏住片刻再慢慢呼出，吸呼各从 1 数到 4，做 10 次；呼吸慢下来后从 20 倒数到 1，每数一个数完成一次「吸气—屏住—呼气」。（第1章·练习：腹式呼吸 第1～5 步）② 写张卡片：「每天两次、每次 5 分钟、固定时间」，贴在床头；书里要求至少坚持 2 周。（第1章·坚持很重要）</div></div><div class="block "><div class="block-label">卡二（已做好，原样不动，45 分钟）脑子绕圈时，把想法拉回现实</div><div class="txt">方法格 3 步＋实测格＋边界格全放这。全场只有这张卡讲汇报和自查报告。</div></div><div class="block "><div class="block-label">卡三（补，25 分钟）想不管用时，既不硬扛也不躲</div><div class="txt">要解的问题：后果重、结果不在自己手里，光靠「想开」撑不住；书里那句「既不要与焦虑正面斗争，也不要无所作为」正好是出路。
+具体动作：① 写一张应对陈述卡片：从书里挑一句自己顺口的抄在卡片上（如「我可以应付这些症状和感觉」「我以前能处理这个情况，现在也可以」「只是些焦虑的想法，仅此而已，没什么大不了」），放钱包或贴在固定位置，焦虑冒头时拿出来读一遍。（第9章·应对陈述／把应对陈述写在卡片上）② 纸上画左右两栏：左边写「我不硬扛、也不躲」，右边写「今天我能做的一件小事：＿＿」——从书里那几样里选一个真能做的（打个电话跟人倾谈／到室外走动 10 分钟／把烦忧写成行动计划），写上一个具体时间，当场就去做。（第9章·采取积极有益的行动）</div></div><div class="block "><div class="block-label">过渡话两句</div><div class="txt">身体是慢下来了，可躺下脑子还在把一件小事一路推到最坏，怎么办？下面这张卡，是我自己白焦虑了一个周末、也真撞过红灯的那张。
+可真碰上后果重、结果还不在自己手里的事，「最坏情况大不了」就说不出口了。想不管用的时候，最后一张卡讲该做点什么。</div></div></div></details><details class="day" id="yingdui-day6"><summary><span class="daynum">Day 6</span><span class="daytitle">升级标题 · 对外版大纲 2.0 终稿</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">终稿</div><div class="txt">【主标题】：想压压不住，想躲躲不掉
+【副标题】：90 分钟，告别一件事在脑子里滚一整夜
+
+卡一｜躺下时｜为什么还没想啥，人先慌了？
+卡二｜绕圈时｜为什么一件小事，越想越坏？
+卡三｜真摊上｜为什么越劝自己，越不管用？
+
+【听完手里能带走】：1 张贴床头的小卡片、1 张写着自己那句话的纸、1 张写着「今天能做的一件小事」的两栏纸</div></div><div class="block "><div class="block-label">标题推敲过程</div><div class="txt">原拟 30 字主标「正在为解决焦虑问题而辛苦努力的人，想压压不住，想躲躲不掉」判 7/10：后半句大白话、现在就痛、一个动作没露；前半句书面语堆人群标签、扫不完、剧透。整段砍掉只留后半句，10 字正好卡进 8～14 字。三句统一「为什么……，……？」问句型，3 字卡名、字数齐、不露动作。</div></div><div class="block "><div class="block-label">微信 3 秒测试话术</div><div class="txt">我最近整理了一门读书会大纲，你别客气夸我，帮我泼盆冷水，顺手答我 3 个小问题行吗？
+
+想压压不住，想躲躲不掉
+90 分钟，告别一件事在脑子里滚一整夜
+
+卡一｜躺下时｜为什么还没想啥，人先慌了？
+卡二｜绕圈时｜为什么一件小事，越想越坏？
+卡三｜真摊上｜为什么越劝自己，越不管用？
+
+听完手里能带走：1 张贴床头的小卡片、1 张写着自己那句话的纸、1 张写着「今天能做的一件小事」的两栏纸。
+
+① 哪句最心动？② 哪块看着晕？③ 真开讲，最想听哪步讲细？</div></div></div></details><details class="day" id="yingdui-day7"><summary><span class="daynum">Day 7</span><span class="daytitle">做 PPT · 主动跳过</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">状态</div><div class="txt">本轮选了「整套全课、署名：雨季」，按规矩停在卡一、卡三缺主人真实实测与红绿灯这一步；主人随后选择「先不用做 PPT」，直接跳到 Day8、Day9。这一课没有产出，不编、不补。</div></div></div></details><details class="day" id="yingdui-day8"><summary><span class="daynum">Day 8</span><span class="daytitle">做视频 · 一张卡拍三条（A / B / C）</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">A · 拉流量互动｜先聊生活，再亮书</div><div class="txt">【段 1】有件事我白紧张了整个周末。接到纪检组的通知，要跟大局长汇报，我怕汇报不好挨批评，从周五想到周一。结果去了，局长简单听了一下，就过去了。
+【段 2】[此时顺手拿起手写本] 后来翻《应对焦虑》，里面有句话挺点醒我：灾难化思维，就是不合理地高估风险，又低估自己应对的本事。我那个周末，正好两头都占了。
+【段 3】你有没有过这种，一件小事在脑子里滚了两天，最后啥也没发生？
+拍摄参考：手指在电子书那一行轻轻划一下；纸条 3 个关键词：白紧张 → 高估风险 → 啥也没发生；【露脸】手机齐眼高平放，人坐着像跟人对面聊；【不露脸】俯拍桌面，手写本摊开，电子书屏幕露一角当背景，别演翻书。</div></div><div class="block "><div class="block-label">B · 种草卖书｜只讲一半，留个钩子</div><div class="txt">【段 1】躺下之后，一件小事在脑子里一路往最坏滚，越想越睡不着。这种晚上，大概谁都有过。
+【段 2】《应对焦虑》里有个说法挺反常识：焦虑不是想不开，硬压反而更糟，得先接住它，再去做点事。我拿一件已经过去的事回头套了一遍，那个白紧张的周末，一下就说得通了。至于具体怎么套，第 3 章到第 9 章写得挺细，翻目录挑你卡住那章就行。
+【段 3】其实这书不用从头看到尾，放桌边当工具书，哪一步卡住了翻哪一章，光这一页就值回书价了。
+拍摄参考：拿笔在便签上点一下，再放下；纸条 3 个关键词：躺下滚 → 先接住 → 翻目录；【露脸】手机齐眼高平放，人坐着，手写本放桌角不入镜；【不露脸】俯拍桌面，便签压在手写本上，手指点一下「翻目录」那行，电子书露一角。</div></div><div class="block "><div class="block-label">C · 涨信任真粉｜夸完书，再替人避个坑</div><div class="txt">【段 1】《应对焦虑》这本书写得挺实在的，不过里面有一招，普通人直接照抄很容易踩坑。
+【段 2】那招是问自己「最坏情况又能咋滴」。我拿跟大局长汇报那件事试，挺顺，批评一下又掉不了肉。可换成一件自查报告，纪检组追着问谁写的稿、谁审批的，说出谁就把同事卖了，这句说不出口了。
+【段 3】什么时候管用？最坏情况落在自己身上，后续自己能兜。什么时候别硬套？后果落到别人身上、结果不归我管。补丁就一条：去真实面对，不能逃避，找局领导协调，别装鸵鸟。以后每读完一本书，我都会先替你试一遍，把管用的和容易踩坑的都挑出来讲给你听。
+拍摄参考：合上手写本，手掌在封面上停一下；纸条 3 个关键词：写得实在 → 说不出口 → 真实面对；【露脸】手机齐眼高平放，坐着平视，语速放慢；【不露脸】俯拍桌面，手写本上那张「真实面对」便签，电子书屏幕露一角，别演翻书。</div></div></div></details><details class="day" id="yingdui-day9"><summary><span class="daynum">Day 9</span><span class="daytitle">读书会 · 90 分钟全场 · 线下（含 2 处待补）</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">成品 1｜微信约人话术</div><div class="txt">我这周想约你试跑一场 90 分钟的小读书会，真不用提前看书，也不用准备啥。我们就围坐一起，聊一个你最近卡住的小事，比如躺下了脑子还在绕的那种，当场给它琢磨出个一步就能试的小办法，你带着走就行。地方我挑个安静的小空间，咱们四五个人围一圈坐。你哪天方便，提前一天跟我说一声，我好确认地方和人数。</div></div><div class="block "><div class="block-label">成品 2｜直接打印的现场底板</div><div class="txt">①《人手半页单》正面
+想压压不住，想躲躲不掉——《应对焦虑》第 3 章「思考问题从现实出发」
+共读原文 240 字（第3章「过高估计与估计不足」，epub 原文；电子书里「障低」为排印错字，印作「降低」）：
+「退一步来说，即使最糟糕的情况真的发生，你一定没有能力解决吗？人们总是在经历各种各样的困难和难关。在我们认识的人里，有人战胜了癌症，有人克服了养育子女的难题。当然，这些经历确实很辛苦，让人感到不快或厌烦，但是在现实生活中你无法克服这些困难的可能性有多大呢？感到恐惧的你在审视加重这种恐惧的思维方式之后就会发现，常常都是灾难化思维在作祟。如果能克服扭曲思维，用符合现实的方式思考问题，焦虑水平通常会降低。基本上，灾难化思维可以定义为『不合理地高估某种风险以及低估应对这种风险的能力』。」
+画面问句：想想你上一次躺下还在绕的那件小事——那会儿你怕的，是它真会发生，还是自己兜不住？
+
+②《人手半页单》背面｜左右分栏，3 分钟写完
+【我以前】那件小事：＿＿／我脑子里那句「如果……怎么办」：＿＿
+【我今天改】划掉，改成一句肯定陈述：＿＿／「实际上，可能性有多高？」→ 一句更符合现实的想法：＿＿／今晚躺下又绕圈，就告诉自己：5 分钟后再想 □／底线：到点再延一次，不硬扛 □
+
+③《桌心共创四格纸底板》｜大白纸画十字
+第一格【今日片段】贴半页单正面，中央写「退一步来说」，四角留白。
+第二格【大家卡在哪：名字＋卡点】每人一条：××｜卡在××。
+第三格【书友土办法＋红绿灯】土办法：××／绿灯（打样，卡二真话）：最坏情况落在自己身上、后续处理受自己控制／红灯（打样，卡二真话）：后果落到别人身上、结果不控制在我手里／【留空：卡一、卡三的绿灯／红灯，等补真事再填】
+第四格【当场成品】每人一句：我叫××，今晚躺下，先××。右下角画小框：【问题停车场】</div></div><div class="block "><div class="block-label">成品 3｜逐字主持单 · 结构</div><div class="txt">开场·第一格 破防备（5 分钟，全场共用，也是卡一的破防备）→ 卡一（20 分钟：破防备 5／织成网 4／碰真招 6／留成品 5）→ 卡二（45 分钟：5／10／20／10）→ 过渡话 → 卡三（25 分钟：3／5／10／7）→ 总收尾（不另占时长）。
+全篇线下词：半页纸、配笔、桌心大白纸、顺时针、拍照发群。</div></div><div class="block todo"><div class="block-label">成品 3｜开场破冰与卡一（含 2 处留空）</div><div class="txt">■ 开场·第一格 破防备（5 分钟）
+🗣️「欢迎来啊。今天不用提前看书，咱们就拿这半页纸，聊一件你最近躺下还在绕的小事。先认识一下，一人 15 秒，说个称呼，再加一个词——你最近最想把它放下的，是什么？……好，每人都有词了，挺好。现在看正面那段原文，不用逐字念，慢慢读一遍，像平时刷手机那样读也行。读到一个让你心里『咯噔』一下的词，用笔圈起来。圈好先别说，抬头看我。」
+
+■ 卡一·第二格 织成网（4 分钟）
+🗣️「【留空：卡一的 20 秒自嘲打样原话，等你补一两句真事我填，不替你编】××，你先说，你圈的是哪个词？……嗯。你过去 7 天里，哪一件小事，让你躺下又绕了半天？……（听完）我记一下：你叫××，卡在××。下一位××，你刚才点头了，是也有差不多的事，还是有不一样的办法？……（再点一人）你说。……行了，今天就抓咱们这几个聊透。你看，大家卡的点不一样，可绕来绕去，要么那件事还没影儿就先怕上了，要么那会儿人已经累得不想跟自己较劲。」
+
+■ 卡一·第三格 碰真招（6 分钟）
+🗣️「咱们先不翻书找标准答案。你们身边有没有人，用过一个特别笨、可真能让自己松下来的办法？谁先说？……（若没人）都没招？那我先说一个书里最笨的。我照着试的时候，是把一只手放在腹部，慢慢深吸气，让手被顶起来，吸和呼各从 1 数到 4，做 10 次；呼吸慢下来以后，再从 20 倒数到 1，每数一个数完成一次『吸气—屏住—呼气』。做完写张小卡片：每天两次、每次 5 分钟、固定时间，贴床头。就这么点事，不用想通道理，先把身体放下来。【留空：卡一的实测＋红绿灯 3 分钟第一人称分享稿，等你补真事我填，不替你编】你要是觉得『我这人行，你不行』，也行，把你那个例外说出来，我给它写进红灯区，看看它到底卡在哪。」
+
+■ 卡一·第四格 留成品（5 分钟）
+🗣️「现在翻到背面，给你 3 分钟，把刚才那个办法写成你今晚就能做的一步。左边写你以前怎么卡的，右边写你今天准备怎么改，最后把那条底线打个勾，别写大话，就写一个你抬脚就能够着的小动作。……好，笔停。咱们顺时针，每人一句话：我叫××，我今晚躺下，先××，做完就××。……（若有人跑题）这个事重要，但它不是今天的成品，我先替你写到右下角『问题停车场』，散场再接着聊。……最后把这张四格纸举起来，我拍张照发群里，留个今天做成的样子。走之前顺手帮我一句：哪儿听着晕，哪儿你想让我改？明天谁先试出结果，也往群里扔一句，让咱们看看这半页纸到底管不管用。」</div></div><div class="block "><div class="block-label">成品 3｜卡二（完整实测与边界格）</div><div class="txt">■ 第一格 破防备（5 分钟）：翻回半页纸正面，顺时针一人一句「刚才那 20 分钟里，你手上多出来的那个小动作，是哪个？」，再慢读圈第二个词——找一个让你觉得「说的就是我」的地方。
+
+■ 第二格 织成网（10 分钟）：我先打样「我是我们局纪检组的联络员，有回接到纪检组一个微信通知，需要另外处室配合，那处室领导想让我周一一起去跟大局长汇报。我紧张了整整一个周末，生怕汇报不好被局长批评。结果周一去了，局长只是简单听了一下，事情就过去了。我白焦虑了一个周末。后来我合计，真被批评又能咋滴，我这么大年龄了，批评一下又掉不了肉。你看，道理我都懂，人还是绕了两天。」再抓 2～3 人聊透，记名字卡点、追问过去 7 天。
+
+■ 第三格 碰真招（20 分钟）：先请书友支招，没人接我兜底讲真事。核心串词——「我是拿书里那两步，回头套了一件已经过去的事。我把脑子里那句『要是汇报不好被局长批评怎么办』划掉，改成一句肯定陈述，再写下一句更符合现实的想法。第一下最顺：最坏情况也没什么大不了，后续处理受我自己控制。可第二下卡住了——书里让我问自己『实际上，可能性有多高？』，我没法判断，它在对方手里。……可这套不是回回都灵。上一次一件自查报告，我们向纪检组报了零报告，后续纪检组查出来说我们有很大问题，一直追问是谁写的稿、是谁审批的。那件事让我很纠结很焦虑，因为我一旦说出是谁，就把同事卖了，最后的结果不控制在我手里。所以『最坏情况大不了』这句，我那回说不出口。后来我和纪检组、以及写报告的处室积极面对，找到局领导协调，最后这件事不了了之了。我并没装鸵鸟不管，让焦虑自然发酵。绿灯是：最坏情况落在自己身上，过去也有很多坎坷，随着时光过去没什么大不了；小时候被老师叫起来训斥觉得天塌了，如今回头看又有什么？红灯是：后果要落到别人身上、结果不控制在我手里时，说不出口；『实际上，可能性有多高？』也没法判断。小补丁就一条：去真实面对，不能逃避。」质疑写进红灯区。
+
+■ 第四格 留成品（10 分钟）：翻面写 3 分钟，顺时针每人晒一句「我叫××，我今晚躺下，先××，做完就××。」，跑题写右下角，最后拍照发群问反馈。
+
+↓ 过渡话：「到这儿，脑子绕圈那一段算是走完了。可真碰上后果重、结果还不在自己手里的事，『最坏情况大不了』就说不出口了。最后 25 分钟，讲这个。」</div></div><div class="block todo"><div class="block-label">成品 3｜卡三与总收尾（含 2 处留空）</div><div class="txt">■ 卡三·第一格 破防备（3 分钟）：发一张小卡片，顺时针一人一句「前面两轮，你手上现在多了哪样东西？」，我念第 9 章原文「简单来说，既不要与焦虑正面斗争，也不要无所作为。」
+
+■ 第二格 织成网（5 分钟）：「【留空：卡三的 20 秒自嘲打样原话，等你补一两句真事我填，不替你编】××，你先说，刚才那句里，哪个字戳着你了？……你过去 7 天里，具体哪一件小事，是你既压不住、也躲不掉的？……」只抓 2～3 人聊透。
+
+■ 第三格 碰真招（10 分钟）：先请书友支招，没人接我兜底讲书里两个最笨的动作——① 写一张应对陈述卡片，从书里挑一句自己顺口的抄上（「我可以应付这些症状和感觉」「我以前能处理这个情况，现在也可以」「只是些焦虑的想法，仅此而已，没什么大不了」），放钱包或贴固定位置，焦虑冒头时读一遍；② 纸上画左右两栏，左边写「我不硬扛、也不躲」，右边写「今天我能做的一件小事：＿＿」，从打个电话跟人倾谈／到室外走动 10 分钟／把烦忧写成行动计划里挑一个，写具体时间，当场就去做。「【留空：卡三的实测＋红绿灯 3 分钟第一人称分享稿，等你补真事我填，不替你编】」
+
+■ 第四格 留成品（7 分钟）：写 3 分钟两栏纸，顺时针晒一圈「我叫××，我今天在××之后，只做××，做完就××。」，跑题写右下角，拍照发群问反馈。
+
+■ 总收尾：「今天就到这儿。低头看看你手上：一张贴床头的小卡片、一张写着自己那句话的纸、一张写着『今天能做的一件小事』的两栏纸。三样都不厚，回去不用从头看书，哪一步卡住了翻哪一章就行。桌心这张四格纸我拍了照发群里，右下角『问题停车场』那几条，散场谁想接着聊，随时找我。明天谁先试出结果，往群里扔一句，让咱们看看这半页纸到底管不管用。谢谢你们来坐这一晚上。」</div></div><div class="block todo"><div class="block-label">待补清单</div><div class="txt">1. 卡一的 20 秒自嘲打样原话
+2. 卡一的实测＋红绿灯 3 分钟第一人称分享稿
+3. 卡三的 20 秒自嘲打样原话
+4. 卡三的实测＋红绿灯 3 分钟第一人称分享稿
+另：桌心四格纸第三格【卡一、卡三的绿灯／红灯】留空。以上一律等主人补真事再填，绝不代编。</div></div></div></details></div><a class="backtop" href="#top">↑ 回到按问题找</a></section>
+</main>
+
+<footer>
+  <b>分类规矩</b>：大类要宽（心理、经济……），小类只用一个词概括这本书解决什么（习惯、焦虑）；加新书 = 挂一个小类，不重排旧内容。<br>
+  <b>红线</b>：只用真实经历与主人原话，不代编实测、红绿灯与小补丁；不用营销词；平实短句、不喊口号。<br>
+  <b>内容来源</b>：李佳老师 AI 荐书 4.0，Day2 ~ Day9 逐课定稿；《应对焦虑》章节与原文据 epub 全文核对。<br>
+  整理：雨季 · 更新日期：2026-12-13
+</footer>
 </div>
-<div class="wrap"><div id="syncbar"></div><main id="app"></main></div>
-<input type="file" id="importFile" accept=".json,application/json" style="display:none">
-<div class="toast" id="toast"></div>
-
 <script>
-const KEY = 'yishuyizhao_db_v1';
-
-/* ===== 云端保存：完全沿用「主人计划」的规矩 —— 自动同步、没有口令 ===== */
-const CLOUD_REPO = 'rain60s/rain60s.github.io';
-const CLOUD_FILE = 'yishuyizhao-data.json';   /* 绝不碰 planner-data.json */
-const CLOUD_API  = 'https://api.github.com/repos/' + CLOUD_REPO + '/contents/' + CLOUD_FILE;
-const TOKEN_KEY  = 'xx_github_token';          /* 与 planner.html 共用，同域名自动读到 */
-
-let cloud = { token:'', sha:'', status:'local', msg:'',
-              timer:null, busy:false, dirty:false };
-
-/* GitHub Contents API 的 content 是 base64，这里做 UTF-8 与 base64 互转 */
-function b64(u){ let s=''; for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); }
-function unb64(s){ const bin=atob(String(s).replace(/\s/g,'')); const a=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return a; }
-function u8(s){ return new TextEncoder().encode(s); }
-function fromU8(u){ return new TextDecoder().decode(u); }
-function ghHeaders(withJson){
-  const h = {'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
-  if(cloud.token) h['Authorization'] = 'token ' + cloud.token;
-  if(withJson) h['Content-Type'] = 'application/json';
-  return h;
-}
-function setStatus(s, msg){
-  cloud.status=s; cloud.msg=msg;
-  const el=document.getElementById('syncbar');
-  if(el) el.innerHTML = syncBarHtml();
-}
-function syncBarHtml(){
-  const m = ({
-    local:  ['#FBF1DF','#8A5A20','本机模式'],
-    syncing:['#E9F3EE','#1F6E4E','正在存'],
-    synced: ['#E9F3EE','#1F6E4E','已存上云'],
-    error:  ['#FBE9E7','#B4463C','没存上']
-  })[cloud.status] || ['#FBF1DF','#8A5A20','本机模式'];
-  /* 平时只有一行状态字，全自动不用点；只有缺 Token 连不上云端时才出现「设置」兜底 */
-  const btn = (!cloud.token && location.protocol!=='file:')
-    ? '<button data-act="settings">⚙️ 设置</button>' : '';
-  return '<div class="syncbar" style="background:'+m[0]+';color:'+m[1]+'">'
-    + '<span class="txt"><b>'+m[2]+'</b>　'+esc(cloud.msg)+'</span>' + btn
-    + '</div>';
-}
-async function cloudPull(){
-  if(!cloud.token){ setStatus('local','还没连上云端：在「主人计划」里设过 Token 就会自动连上'); return false; }
-  try{
-    const r = await fetch(CLOUD_API+'?t='+Date.now(), {headers:ghHeaders(false),cache:'no-store'});
-    if(r.status===404){ cloud.sha=''; setStatus('synced','云端还没有匣子，你一填就自动建一个'); return true; }
-    if(!r.ok) throw new Error('HTTP '+r.status);
-    const j = await r.json();
-    cloud.sha = j.sha;
-    let d;
-    try{ d = JSON.parse(fromU8(unb64(j.content))); }catch(e){ throw new Error('云端文件读不出来'); }
-    if(d && d.cipher){
-      setStatus('error','云端是旧版加密存档，已跳过；你一改动就会自动换成新格式');
-      return false;
-    }
-    if(!d || !Array.isArray(d.cards)) throw new Error('云端数据格式不对');
-    if(!Array.isArray(d.logs)) d.logs=[];
-    db = d;
-    localStorage.setItem(KEY, JSON.stringify(db));
-    if(db.cards.length && !cardById(state.todayId)) state.todayId = db.cards[0].id;
-    setStatus('synced','已从云端取回 · '+now());
-    return true;
-  }catch(err){ setStatus('error','取不下来：'+err.message+'（本机数据没动）'); return false; }
-}
-async function cloudPush(){
-  if(!cloud.token){
-    setStatus('local','还没连上云端，数据先存在本机，不会丢'); return;
+  var tabs = document.querySelectorAll('.tab');
+  var panes = document.querySelectorAll('.pane');
+  function pick(cat){
+    tabs.forEach(function(t){ t.classList.toggle('on', t.dataset.cat === cat); });
+    panes.forEach(function(p){ p.classList.toggle('on', p.dataset.cat === cat); });
   }
-  if(cloud.busy){ cloud.dirty=true; return; }
-  cloud.busy=true; setStatus('syncing','正在把改动存到云端…');
-  try{
-    let sha = cloud.sha;
-    const g = await fetch(CLOUD_API+'?t='+Date.now(), {headers:ghHeaders(false),cache:'no-store'});
-    if(g.ok){ const j=await g.json(); sha=j.sha; }
-    else if(g.status!==404) throw new Error('取版本失败 HTTP '+g.status);
-    const body = { message:'一书一招 自动保存 '+now(),
-                   content: b64(u8(JSON.stringify(db))), branch:'main' };
-    if(sha) body.sha = sha;
-    const r = await fetch(CLOUD_API, {method:'PUT', headers:ghHeaders(true), body:JSON.stringify(body)});
-    if(r.status===409){
-      cloud.busy=false; await cloudPull();
-      setStatus('error','云端刚被别的设备改过，已重新取回；刚才那一步请再做一次');
-      return;
-    }
-    if(!r.ok) throw new Error('HTTP '+r.status+' '+(await r.text()).slice(0,100));
-    const j = await r.json();
-    cloud.sha = (j.content && j.content.sha) ? j.content.sha : sha;
-    setStatus('synced','已存到云端 · '+now());
-  }catch(err){
-    setStatus('error','没存上：'+err.message+'（数据仍在本机，没丢）');
-  }finally{
-    cloud.busy=false;
-    if(cloud.dirty){ cloud.dirty=false; schedulePush(); }
-  }
-}
-function schedulePush(){ clearTimeout(cloud.timer); cloud.timer=setTimeout(cloudPush, 5000); }
-async function boot(){
-  cloud.token = localStorage.getItem(TOKEN_KEY) || '';
-  render();
-  if(location.protocol==='file:'){
-    setStatus('local','本地文件版：数据只存这台设备；用网页版打开就会自动存到云上'); return;
-  }
-  if(!cloud.token){ setStatus('local','还没检测到 Token；在「主人计划」里设过一次，这边就自动能用'); return; }
-  setStatus('syncing','正在连云端…');
-  await cloudPull();
-  render();
-}
-/* ===== 云端保存结束 ===== */
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ pick(t.dataset.cat); }); });
+  pick(tabs[0] ? tabs[0].dataset.cat : '');
 
-function seed(){
-  return {
-    version: 1,
-    cards: [{
-      id: 'c-anxiety',
-      book: '《应对焦虑》',
-      author: '埃德蒙·伯恩 / 洛娜·加拉诺',
-      move: '焦虑一来，写三行，做一步',
-      when: '汇报、上台、等结果、夜里翻来覆去睡不着的时候',
-      questions: [
-        '我怕什么？把「如果……怎么办」改写成一句「我认定会发生」。',
-        '事实是什么？真发生的概率多大？以前真出过几次？我有哪些准备和应对经验？',
-        '真发生了，我怎么接？'
-      ],
-      lastStep: '立刻做一个最小行动（读一遍提纲、备三句救场话），然后停止反复预演。',
-      createdAt: '2026-11-29'
-    }],
-    logs: []
+  document.querySelectorAll('.subcard').forEach(function(a){
+    a.addEventListener('click', function(){
+      var el = document.querySelector(a.getAttribute('href'));
+      if(!el) return;
+      el.classList.add('flash');
+      setTimeout(function(){ el.classList.remove('flash'); }, 1600);
+      var first = el.querySelector('details');
+      if(first) first.open = true;
+    });
+  });
+  document.getElementById('openAll').onclick = function(){
+    document.querySelectorAll('details.day').forEach(function(d){ d.open = true; });
   };
-}
-function load(){
-  try{
-    const raw = localStorage.getItem(KEY);
-    if(!raw) return seed();
-    const d = JSON.parse(raw);
-    if(!d || !Array.isArray(d.cards)) return seed();
-    if(!Array.isArray(d.logs)) d.logs = [];
-    return d;
-  }catch(e){ return seed(); }
-}
-function save(){
-  localStorage.setItem(KEY, JSON.stringify(db));
-  if(cloud.token && location.protocol!=='file:') schedulePush();
-}
-function esc(s){
-  return String(s == null ? '' : s)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-}
-function now(){
-  const d = new Date(), p = n => String(n).padStart(2,'0');
-  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
-}
-function uid(){ return 'x'+Date.now()+Math.floor(Math.random()*1000); }
-function toast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('on');
-  clearTimeout(window._tt); window._tt = setTimeout(()=>t.classList.remove('on'), 1900);
-}
-
-let db = load();
-let state = { view:'home', cardId:null, logCardId:null, editId:null,
-              answers:{}, form:null, settings:{}, todayId:null, result:null };
-if(db.cards.length) state.todayId = db.cards[Math.floor(Math.random()*db.cards.length)].id;
-if(!localStorage.getItem(KEY)) localStorage.setItem(KEY, JSON.stringify(db));
-
-function cardById(id){ return db.cards.find(c=>c.id===id); }
-function countLogs(id){ return db.logs.filter(l=>l.cardId===id).length; }
-
-function render(){
-  const app = document.getElementById('app');
-  if(state.view==='home') app.innerHTML = viewHome();
-  else if(state.view==='call') app.innerHTML = viewCall();
-  else if(state.view==='logs') app.innerHTML = viewLogs();
-  else if(state.view==='edit') app.innerHTML = viewEdit();
-  else if(state.view==='settings') app.innerHTML = viewSettings();
-  window.scrollTo(0,0);
-}
-
-function viewHome(){
-  const today = cardById(state.todayId);
-  const todayHtml = today ?
-    '<div class="today">今天随手看一眼：<b>'+esc(today.book)+'</b> → '+esc(today.move)+'</div>' : '';
-  let cards = db.cards.map(c=>{
-    const n = countLogs(c.id);
-    return '<div class="card">'
-      + '<div class="book">'+esc(c.book)+(c.author?' · '+esc(c.author):'')+'</div>'
-      + '<div class="move">'+esc(c.move)+'</div>'
-      + '<div class="when">什么时候用：'+esc(c.when||'想用就用')+'</div>'
-      + '<div class="meta">'+c.questions.length+' 行引导问题 · 已经用过 '+n+' 次</div>'
-      + '<div class="ops">'
-      + '<button class="btn-main" data-act="call" data-id="'+c.id+'">调用这一招</button>'
-      + '<button class="btn-line" data-act="logs" data-id="'+c.id+'">看记录'+ (n? '('+n+')':'') +'</button>'
-      + '<button class="btn-ghost" data-act="edit" data-id="'+c.id+'">编辑</button>'
-      + '<button class="btn-ghost" data-act="del" data-id="'+c.id+'">移除</button>'
-      + '</div></div>';
-  }).join('');
-  if(!db.cards.length) cards = '<div class="empty">匣子还是空的。点下面「+ 新增一本书」，把第一招放进来。</div>';
-
-  return todayHtml
-    + '<p class="intro">这里只放一样东西：每本书你真正要用的那一招。<br>'
-    + '平时打开就能看见；真遇上了，点开、填几行、收一句能落地的话。用完留个痕，能回头看。</p>'
-    + '<div class="grid">'+cards+'</div>'
-    + '<div class="toolbar">'
-    + '<button class="btn-main" data-act="new">+ 新增一本书</button>'
-    + '<button data-act="export">导出备份</button>'
-    + '<button data-act="import">导入备份</button>'
-    + '</div>'
-    + '<div class="foot">'
-    + '跟「主人计划」同一套规矩：你填的内容自动存进自己的仓库（单独一个文件，不碰 planner-data.json）。<br>'
-    + '打开网页自动取回，一改动 5 秒后自动存上；换电脑、换手机，打开就看见同一份，没有口令、不会锁死自己。<br>'
-    + '偶尔点「导出备份」留一份存档。一个匣子就够了，别再另开笔记。'
-    + '</div>';
-}
-
-function viewCall(){
-  const c = cardById(state.cardId);
-  if(!c){ state.view='home'; return viewHome(); }
-  const qs = c.questions.map((q,i)=>
-    '<div class="q"><label>第 '+(i+1)+' 行　'+esc(q)+'</label>'
-    + '<textarea data-q="'+i+'" placeholder="照着问题，把心里那句话如实写下来……">'+esc(state.answers[i]||'')+'</textarea></div>'
-  ).join('');
-
-  return '<button class="back" data-act="home">← 回到匣子</button>'
-    + '<h2>'+esc(c.book)+'</h2>'
-    + '<p class="lead">这一招：<b>'+esc(c.move)+'</b><br>'
-    + '<span style="color:#7A8A83;font-size:16px;">什么时候用：'+esc(c.when||'想用就用')+'</span></p>'
-    + '<div class="panel">'+qs
-    + '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;">'
-    + '<button class="btn-main" data-act="reflect">照一照事实</button>'
-    + '<button class="btn-line" data-act="store">存下这次</button>'
-    + '</div></div>'
-    + '<div id="result">'+(state.result||'')+'</div>';
-}
-
-function buildResult(c, a){
-  const lines = c.questions.map((q,i)=>
-    '<div class="line"><b>第'+(i+1)+'行　'+esc(q)+'</b><br>'+esc(a[i]||'（还没写）')+'</div>'
-  ).join('');
-  const prompt =
-    '我在用「一书一招」调用《'+c.book.replace(/[《》]/g,'')+'》这一招：'+c.move+'\n'
-    + '我填了这几行：\n'
-    + c.questions.map((q,i)=>(i+1)+'. '+q+'\n   我的回答：'+(a[i]||'（空）')).join('\n')
-    + '\n\n虾虾，请你照咱们一起读书的老规矩：帮我看这几行里有没有「把可能当成必然」、'
-    + '「把后果想得太大」的地方；举一个反例或另一种解读，该抬杠就抬杠，别顺着我；'
-    + '最后给我一句更贴近现实的话，和今天就能做的那一小步。';
-
-  return '<div class="result">'
-    + '<h3>照过事实之后</h3>'
-    + lines
-    + '<div class="close">把上面这几句连起来读一遍：原来它不是一团「怕」，'
-    + '是一件有边界、说得清、也接得住的事。</div>'
-    + '<div class="step">现在只做那一小步：'+esc(c.lastStep||'立刻做一个最小行动，然后停止预演。')+'</div>'
-    + '<div class="note">页面不替你判断对错——它只把你脑子里那团怕，收成一句站得住的话。'
-    + '真想有人跟你抬杠、举反例、换个角度，把下面这段复制给虾虾。</div>'
-    + '<div class="prompt"><h4>交给虾虾（复制后粘到对话里就行）</h4>'
-    + '<textarea id="promptBox" readonly>'+esc(prompt)+'</textarea>'
-    + '<div style="margin-top:10px;"><button class="btn-warm" data-act="copy">复制这段提问</button></div>'
-    + '</div></div>';
-}
-
-function viewLogs(){
-  const c = cardById(state.logCardId);
-  if(!c){ state.view='home'; return viewHome(); }
-  const logs = db.logs.filter(l=>l.cardId===c.id).slice().reverse();
-  let body = logs.map(l=>{
-    const qa = c.questions.map((q,i)=>
-      '<div class="qa"><b>'+esc(q)+'</b><br>'+esc(l.answers[i]||'（空）')+'</div>'
-    ).join('');
-    return '<div class="log"><div class="date">'+esc(l.at)
-      + '　<span style="color:#B4463C;">'+(l.outcome?'已回看':'待回看')+'</span></div>'
-      + qa
-      + '<div class="q" style="margin:12px 0 0;"><label style="font-size:16px;">后来怎么样了？'
-      + '<span class="hint">过几天回来补一句，这一招才算真用上</span></label>'
-      + '<textarea data-outcome="'+l.id+'" style="min-height:64px;" placeholder="比如：其实没那么糟 / 那一小步真管用了……">'
-      + esc(l.outcome||'')+'</textarea></div></div>';
-  }).join('');
-  if(!logs.length) body = '<div class="empty">这一招还没用过。回到匣子点「调用这一招」，填一次就会留在这里。</div>';
-
-  return '<button class="back" data-act="home">← 回到匣子</button>'
-    + '<h2>'+esc(c.book)+' · 用过的痕迹</h2>'
-    + '<p class="lead">'+esc(c.move)+'</p>' + body;
-}
-
-function viewEdit(){
-  const f = state.form;
-  const rows = f.questions.map((q,i)=>
-    '<div class="row"><input type="text" data-qf="'+i+'" value="'+esc(q)+'" placeholder="第'+(i+1)+'行问自己什么？">'
-    + '<button class="btn-ghost" data-act="qdel" data-id="'+i+'">删</button></div>'
-  ).join('');
-  return '<button class="back" data-act="home">← 回到匣子</button>'
-    + '<h2>'+(state.editId?'编辑这一招':'新增一本书')+'</h2>'
-    + '<p class="lead">一本书只填一招。写不下、说不清的，就说明还没读薄。</p>'
-    + '<div class="panel">'
-    + '<div class="q"><label>书名</label><input type="text" data-field="book" value="'+esc(f.book)+'" placeholder="《书名》"></div>'
-    + '<div class="q"><label>作者<span class="hint">可留空</span></label><input type="text" data-field="author" value="'+esc(f.author)+'"></div>'
-    + '<div class="q"><label>带走的那一招<span class="hint">一句话，能背下来最好</span></label>'
-    + '<input type="text" data-field="move" value="'+esc(f.move)+'" placeholder="比如：焦虑一来，写三行，做一步"></div>'
-    + '<div class="q"><label>什么时候用</label><input type="text" data-field="when" value="'+esc(f.when)+'" placeholder="什么场景会想起它"></div>'
-    + '<div class="q"><label>引导问题<span class="hint">想用的时候，照着一行行填</span></label>'
-    + rows
-    + '<button class="btn-line" data-act="qadd" style="margin-top:6px;">+ 加一行问题</button></div>'
-    + '<div class="q"><label>最后一小步<span class="hint">填完就去做，别再预演</span></label>'
-    + '<input type="text" data-field="lastStep" value="'+esc(f.lastStep)+'"></div>'
-    + '<div style="display:flex;gap:10px;margin-top:8px;">'
-    + '<button class="btn-main" data-act="saveCard">保存进匣子</button>'
-    + '<button data-act="home">取消</button></div>'
-    + '</div>';
-}
-
-function viewSettings(){
-  const hasToken = !!localStorage.getItem(TOKEN_KEY);
-  return '<button class="back" data-act="home">← 回到匣子</button>'
-    + '<h2>设置</h2>'
-    + '<p class="lead">跟「主人计划」同一套同步规矩：打开自动取回，改动自动存上，不用你操心。</p>'
-    + '<div class="notice">'
-    + '用的是「主人计划」同一套 Token，数据单独放在 <b>yishuyizhao-data.json</b>，'
-    + '跟 planner-data.json 完全分开，你的三级同步一个字都不会动。<br>'
-    + '传输走 HTTPS 自动加密；仓库里存的是明文，跟 planner-data.json 一样，靠你自己的仓库权限保管。<br>'
-    + '没有口令，也不会有「忘了口令进不去」这回事。'
-    + '</div>'
-    + '<div class="setbox"><h3>1　连接云端</h3>'
-    + (hasToken ? '<p>✅ 已经沿用「主人计划」里设好的 Token，不用再填。</p>'
-                : '<p>还没检测到 Token。在 planner.html 里设置过一次，这边就自动能用；也可以直接填在下面。</p>')
-    + '<input type="password" data-set="token" placeholder="GitHub Token（Classic，需 repo 权限）">'
-    + '<div style="margin-top:10px;"><button class="btn-line" data-act="saveToken">保存 Token</button></div></div>'
-    + '<div class="setbox"><h3>2　备份</h3>'
-    + '<p>云端会自动存，但偶尔导出一份留底更踏实。换设备、清缓存前点一下。</p>'
-    + '<p style="margin-top:12px;">同步规矩：打开网页 → 以云端为准取回；你一改动 → 5 秒后自动存上去；'
-    + '存之前先看一眼云端版本，要是别的设备刚改过，会重新取回并提醒你，不偷偷覆盖。</p>'
-    + '<div style="display:flex;gap:10px;flex-wrap:wrap;">'
-    + '<button data-act="export">导出备份</button>'
-    + '<button data-act="import">导入备份</button>'
-    + '</div></div>';
-}
-
-function openEdit(id){
-  const c = id ? cardById(id) : null;
-  state.editId = id || null;
-  state.form = c ? {
-    book:c.book, author:c.author||'', move:c.move, when:c.when||'',
-    lastStep:c.lastStep||'', questions:c.questions.slice()
-  } : { book:'', author:'', move:'', when:'', lastStep:'', questions:['','',''] };
-  state.view = 'edit'; render();
-}
-
-document.addEventListener('click', function(e){
-  const el = e.target.closest('[data-act]');
-  if(!el) return;
-  const act = el.dataset.act, id = el.dataset.id;
-
-  if(act==='home'){ state.view='home'; state.result=null; state.editId=null; render(); }
-
-  else if(act==='call'){
-    state.cardId=id; state.answers={}; state.result=null; state.view='call'; render();
-  }
-  else if(act==='logs'){ state.logCardId=id; state.view='logs'; render(); }
-
-  else if(act==='reflect'){
-    const c = cardById(state.cardId); if(!c) return;
-    const a = c.questions.map((q,i)=>state.answers[i]||'');
-    if(!a.some(x=>x.trim())){ toast('先写一行，哪怕只写一句'); return; }
-    state.result = buildResult(c,a);
-    document.getElementById('result').innerHTML = state.result;
-    document.getElementById('result').scrollIntoView({behavior:'smooth',block:'nearest'});
-  }
-  else if(act==='store'){
-    const c = cardById(state.cardId); if(!c) return;
-    const a = c.questions.map((q,i)=>state.answers[i]||'');
-    if(!a.some(x=>x.trim())){ toast('先写一行再存'); return; }
-    db.logs.push({ id:uid(), cardId:c.id, at:now(), answers:a, outcome:'' });
-    save(); toast('存好了，回头能补一句「后来怎么样了」'); render();
-  }
-  else if(act==='copy'){
-    const box = document.getElementById('promptBox'); if(!box) return;
-    box.select();
-    let ok=false;
-    try{ ok = document.execCommand('copy'); }catch(err){}
-    if(!ok && navigator.clipboard){ navigator.clipboard.writeText(box.value).catch(()=>{}); ok=true; }
-    toast(ok?'已复制，粘给虾虾就行':'请手动全选复制上面这段');
-  }
-
-  else if(act==='new') openEdit(null);
-  else if(act==='edit') openEdit(id);
-  else if(act==='del'){
-    const c = cardById(id); if(!c) return;
-    if(!confirm('确定把「'+c.book+'」这一招从匣子里移除吗？它的使用记录也会一起删掉。')) return;
-    db.cards = db.cards.filter(x=>x.id!==id);
-    db.logs = db.logs.filter(l=>l.cardId!==id);
-    save(); if(state.todayId===id) state.todayId = db.cards.length?db.cards[0].id:null;
-    toast('已移除'); render();
-  }
-  else if(act==='qadd'){ state.form.questions.push(''); render(); }
-  else if(act==='qdel'){
-    if(state.form.questions.length<=1){ toast('至少留一行'); return; }
-    state.form.questions.splice(Number(id),1); render();
-  }
-  else if(act==='saveCard'){
-    const f = state.form;
-    if(!f.book.trim() || !f.move.trim()){ toast('书名和那一招得填上'); return; }
-    const qs = f.questions.map(x=>x.trim()).filter(x=>x);
-    if(!qs.length){ toast('至少留一行引导问题'); return; }
-    if(state.editId){
-      const c = cardById(state.editId);
-      Object.assign(c,{book:f.book.trim(),author:f.author.trim(),move:f.move.trim(),
-        when:f.when.trim(),lastStep:f.lastStep.trim(),questions:qs});
-    }else{
-      db.cards.push({ id:uid(), book:f.book.trim(), author:f.author.trim(), move:f.move.trim(),
-        when:f.when.trim(), lastStep:f.lastStep.trim(), questions:qs, createdAt:now().slice(0,10) });
-    }
-    save(); state.view='home'; state.editId=null; toast('进匣子了'); render();
-  }
-
-  else if(act==='export'){
-    const blob = new Blob([JSON.stringify(db,null,2)],{type:'application/json;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href=url; a.download='一书一招-备份-'+now().slice(0,10).replace(/-/g,'')+'.json';
-    document.body.appendChild(a); a.click(); document.body.removeChild(a);
-    setTimeout(()=>URL.revokeObjectURL(url),1000);
-    toast('备份已下载，收好');
-  }
-  else if(act==='import') document.getElementById('importFile').click();
-
-  else if(act==='settings'){ state.view='settings'; render(); }
-  else if(act==='saveToken'){
-    const v=(state.settings.token||'').trim();
-    if(!v){ toast('先填 Token'); return; }
-    localStorage.setItem(TOKEN_KEY, v); cloud.token=v;
-    state.settings.token=''; toast('Token 存好了，正在连云端');
-    cloudPull().then(()=>render());
-  }
-});
-
-document.addEventListener('input', function(e){
-  const t = e.target;
-  if(t.dataset.set !== undefined){ state.settings[t.dataset.set] = t.value; }
-  else if(t.dataset.q !== undefined){ state.answers[Number(t.dataset.q)] = t.value; }
-  else if(t.dataset.field !== undefined){ state.form[t.dataset.field] = t.value; }
-  else if(t.dataset.qf !== undefined){ state.form.questions[Number(t.dataset.qf)] = t.value; }
-  else if(t.dataset.outcome !== undefined){
-    const l = db.logs.find(x=>x.id===t.dataset.outcome);
-    if(l){ l.outcome = t.value; save(); }
-  }
-});
-
-document.getElementById('importFile').addEventListener('change', function(e){
-  const file = e.target.files[0]; if(!file) return;
-  const r = new FileReader();
-  r.onload = function(){
-    try{
-      const d = JSON.parse(r.result);
-      if(!d || !Array.isArray(d.cards)) throw new Error('格式不对');
-      if(!Array.isArray(d.logs)) d.logs = [];
-      if(!confirm('导入会用备份里的内容替换当前匣子（'+d.cards.length+' 本书 / '+d.logs.length+' 条记录），确定吗？')) return;
-      db = d; save();
-      state.todayId = db.cards.length?db.cards[0].id:null;
-      state.view='home'; state.result=null; render();
-      toast('导入完成，正在存到云端');
-    }catch(err){ alert('这个文件读不出来，请确认是「一书一招」导出的 JSON 备份。'); }
+  document.getElementById('closeAll').onclick = function(){
+    document.querySelectorAll('details.day').forEach(function(d){ d.open = false; });
   };
-  r.readAsText(file,'utf-8');
-  e.target.value = '';
-});
-
-boot();
+  if(location.hash.indexOf('-day') > -1){
+    var d = document.querySelector(location.hash); if(d) d.open = true;
+  }
 </script>
 </body>
 </html>
