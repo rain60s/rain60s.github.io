@@ -91,6 +91,12 @@
   .fcard-src:hover{background:var(--green);color:#fff;}
   .fcard .txt{font-size:13.5px;line-height:1.8;padding:12px 13px;flex:1;}
   .fcard.todo .txt{background:#FFF9F8;border-color:#F3DED9;color:var(--red);}
+  .ctabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;}
+  .ctab{background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:5px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;}
+  .ctab:hover{border-color:var(--green);color:var(--green);}
+  .ctab.on{background:var(--green);border-color:var(--green);color:#fff;}
+  .cpane{display:none;} .cpane.on{display:block;}
   .ctrl{display:flex;gap:10px;margin:18px 0 10px;}
   .ctrl button{background:transparent;border:1px solid var(--line);border-radius:999px;
     padding:5px 14px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit;}
@@ -161,7 +167,7 @@
 <div class="pane" data-cat="生活百科"><div class="empty-cat">「生活百科」这个大类先留着，等真读到这一类的书再往里放。不预设小类。</div></div>
 
   <div class="section-title" style="margin-top:52px">全部成果</div>
-  <p class="section-hint">每本书开头是四格卡速览，下面 Day 2 ~ Day 9 是逐课留痕（查出处用）；标红的块是还没补的真事。</p>
+  <p class="section-hint">每本书开头是四格卡速览（《应对焦虑》是卡一／卡二／卡三三张卡切换），下面 Day 2 ~ Day 9 是逐课留痕（查出处用）；标红的块是还没补的真事。</p>
   <div class="ctrl"><button id="openAll">展开全部</button><button id="closeAll">折叠全部</button></div>
   <section class="book" id="book-weixiguan"><div class="book-head"><div class="book-tags"><span class="cat-tag">个人成长</span><span class="subtag">习惯</span><span class="prog ">9 / 9 全齐</span></div><h2>《微习惯：简单到不可能失败的自我管理法则》</h2><div class="author">[美]斯蒂芬·盖斯（桂君译，江西人民出版社）</div><div class="note">微信读书分类：个人成长-人生哲学 · 电子书 · 署名：雨季 · 第 7 课只做了单节 5 页 PPT，整套 18 页按意愿跳过</div></div><div class="fourhead"><h3>四格卡 · 这一遍的压缩包</h3><span class="fh">不用点开，扫一眼就是这本书带走的全部</span></div><div class="fourgrid"><div class="fcard "><div class="fcard-t"><span class="fcard-n">1</span><span class="fcard-name">问题格</span><a class="fcard-src" href="#weixiguan-day2" data-day="weixiguan-day2">Day 2 ↓</a></div><div class="txt">我想帮现在的自己，解决读了很多书、道理都懂，却迟迟不行动、落地不了的问题。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">2</span><span class="fcard-name">方法格</span><a class="fcard-src" href="#weixiguan-day3" data-day="weixiguan-day3">Day 3 ↓</a></div><div class="txt">【换个想法】：以前以为落地靠「大目标＋意志力硬扛」，其实把目标缩到「小到不可能失败」，每天只做一点点，反而能天天做、不靠打鸡血。
 【具体动作（3步）】：① 挑1件想落地的事，缩到小到不可能失败（如「每天读1页书」），写下来——第6章第1步 ② 挂到固定场景并设提醒（如「每晚睡前读1页」）——第6章第3步 ③ 做完当天打勾打卡，还想读就自由加量，目标始终守1页——第6章第5、6步
@@ -271,13 +277,19 @@ B. 我想帮现在的自己，解决知道一堆方法却用不起来，读过�
 
 第四格·留成品（9 分钟）：翻面写 3 分钟，顺时针每人晒一句，跑题写右下角，最后拍照发群问反馈。
 🗣️「现在翻到背面，给你 3 分钟，把刚才那个办法写成你明天就能做的一步。左边写你以前怎么卡的，右边写你今天准备怎么改，最后把那条底线圈出来，别写大话，就写一个你抬脚就能够着的小动作。……好，笔停。咱们顺时针，每人一句话：我叫××，我明天准备在××之后，只做××，做完就××。……（若有人跑题）这个事重要，但它不是今天的成品，我先替你写到右下角『问题停车场』，散场再接着聊。……最后把这张四格纸举起来，我拍张照发群里，留个今天做成的样子。走之前顺手帮我一句：哪儿听着晕，哪儿你想让我改？明天谁先试出结果，也往群里扔一句，让咱们看看这半页纸到底管不管用。」</div></div></div></details></div><a class="backtop" href="#top">↑ 回到按问题找</a></section>
-<section class="book" id="book-yingdui"><div class="book-head"><div class="book-tags"><span class="cat-tag">心理</span><span class="subtag">焦虑</span><span class="prog ">9 课成品 · 全齐</span></div><h2>《应对焦虑：九种消除焦虑、恐惧和忧虑的简单方法（第2版）》</h2><div class="author">埃德蒙·伯恩、洛娜·加拉诺</div><div class="note">微信读书分类：心理-心理学研究 · epub 电子书全文在手 · 第 7 课 PPT 主动跳过 · 第 9 课卡一、卡三已补齐（卡一走纯书里动作、不硬凹实测）</div></div><div class="fourhead"><h3>四格卡 · 这一遍的压缩包</h3><span class="fh">不用点开，扫一眼就是这本书带走的全部</span></div><div class="fourgrid"><div class="fcard "><div class="fcard-t"><span class="fcard-n">1</span><span class="fcard-name">问题格</span><a class="fcard-src" href="#yingdui-day2" data-day="yingdui-day2">Day 2 ↓</a></div><div class="txt">我想帮现在的自己，解决一到晚上躺下，一件小事就一路想到最坏、越想越睡不着的问题。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">2</span><span class="fcard-name">方法格</span><a class="fcard-src" href="#yingdui-day3" data-day="yingdui-day3">Day 3 ↓</a></div><div class="txt">【换个想法】：以前以为躺下越想越睡不着是自己想不开、劝自己别想就行，其实那是「思维飞速旋转不受控制之后的自然反应」，得靠有意识的举动把注意力挪开；而「一件小事一路想到最坏」也不是理性推演，是灾难化思维——不合理地高估风险、低估自己应对的能力。
+<section class="book" id="book-yingdui"><div class="book-head"><div class="book-tags"><span class="cat-tag">心理</span><span class="subtag">焦虑</span><span class="prog ">9 课成品 · 全齐</span></div><h2>《应对焦虑：九种消除焦虑、恐惧和忧虑的简单方法（第2版）》</h2><div class="author">埃德蒙·伯恩、洛娜·加拉诺</div><div class="note">微信读书分类：心理-心理学研究 · epub 电子书全文在手 · 第 7 课 PPT 主动跳过 · 第 9 课卡一、卡三已补齐（卡一走纯书里动作、不硬凹实测）</div></div><div class="fourwrap"><div class="fourhead"><h3>本课三张卡 · 四格速览</h3><span class="fh">点标签切换；卡二就是 Day2~Day4 做出来的原版四格卡</span></div><div class="ctabs"><button class="ctab" data-card="c1">卡一 · 躺下时</button><button class="ctab on" data-card="c2">卡二 · 绕圈时</button><button class="ctab" data-card="c3">卡三 · 真摊上</button></div><div class="cpane" data-card="c1"><div class="fourgrid"><div class="fcard "><div class="fcard-t"><span class="fcard-n">1</span><span class="fcard-name">问题格</span><a class="fcard-src" href="#yingdui-day5" data-day="yingdui-day5">Day 5 ↓</a></div><div class="txt">还没开始讲道理，身体先紧、呼吸浅又急，脑子根本拉不回来。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">2</span><span class="fcard-name">方法格</span><a class="fcard-src" href="#yingdui-day5" data-day="yingdui-day5">Day 5 ↓</a></div><div class="txt">① 当场做一轮腹式呼吸：手放腹部，慢慢深吸气让手被顶起，吸和呼各从 1 数到 4、做 10 次；再从 20 倒数到 1，每数一个数完成一轮「吸气—屏住—呼气」。（第1章·练习：腹式呼吸）
+② 写张卡片：「每天两次、每次 5 分钟、固定时间」贴床头；书里要求至少坚持 2 周。（第1章·坚持很重要）</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">3</span><span class="fcard-name">实测格</span><a class="fcard-src" href="#yingdui-day9" data-day="yingdui-day9">Day 9 ↓</a></div><div class="txt">纯书里动作，未做实测——腹式呼吸主人自己没练过，不编故事。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">4</span><span class="fcard-name">边界格</span><a class="fcard-src" href="#yingdui-day9" data-day="yingdui-day9">Day 9 ↓</a></div><div class="txt">纯书里动作，未做实测；绿灯、红灯留给现场书友补。</div></div></div></div><div class="cpane on" data-card="c2"><div class="fourgrid"><div class="fcard "><div class="fcard-t"><span class="fcard-n">1</span><span class="fcard-name">问题格</span><a class="fcard-src" href="#yingdui-day2" data-day="yingdui-day2">Day 2 ↓</a></div><div class="txt">我想帮现在的自己，解决一到晚上躺下，一件小事就一路想到最坏、越想越睡不着的问题。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">2</span><span class="fcard-name">方法格</span><a class="fcard-src" href="#yingdui-day3" data-day="yingdui-day3">Day 3 ↓</a></div><div class="txt">【换个想法】：以前以为躺下越想越睡不着是自己想不开、劝自己别想就行，其实那是「思维飞速旋转不受控制之后的自然反应」，得靠有意识的举动把注意力挪开；而「一件小事一路想到最坏」也不是理性推演，是灾难化思维——不合理地高估风险、低估自己应对的能力。
 【具体动作（3 步）】：① 把「如果……怎么办」改写成一句肯定陈述写下来 ② 用「实际上，可能性有多高？」问一次，写下一句更符合现实的想法 ③ 「5 分钟后再想」，到点再延一次
 【避坑提醒】：①延迟首次只 1～5 分钟，做不到就换转移注意力，别硬扛；②停止用「糟透了、我受不了了」给自己加码，改说「我可以应付困难」。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">3</span><span class="fcard-name">实测格</span><a class="fcard-src" href="#yingdui-day4" data-day="yingdui-day4">Day 4 ↓</a></div><div class="txt">拿《应对焦虑》第 3 章的两步回头套一件已经过去的事：我是纪检组在我局的联络员，接到纪检组一个微信通知，需要另外处室配合，该处室领导想让我周一一起去跟大局长汇报；我紧张了一个周末，生怕汇报不好被局长批评，结果周一局长只是简单听了下，事情就过去了，白焦虑了一个周末。后来我合计，真被批评又能咋滴，我这么大年龄了，批评一下又掉不了肉。
 套的时候第一下最顺：把「要是汇报不好被局长批评怎么办」改成一句肯定陈述、写下一句更符合现实的想法——最坏情况也没什么大不了，后续处理受我自己控制；第二下卡住了，「实际上，可能性有多高？」我没法判断，它在对方手里。
 另一件的真实画面：上一次一件自查报告，我们向纪检组报了零报告，后续纪检组查出来说我们有很大问题、自己却报了零报告，一直追问是谁写的稿、是谁审批的；那件事让我很纠结很焦虑，因为一旦说出是谁就把同事卖了，最后的结果不控制在我手里，「最坏情况大不了」这句说不出口。后来我和纪检组、以及写报告的处室积极面对，找到局领导协调，最后这件事不了了之了，我并没装鸵鸟不管，让焦虑自然发酵。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">4</span><span class="fcard-name">边界格</span><a class="fcard-src" href="#yingdui-day4" data-day="yingdui-day4">Day 4 ↓</a></div><div class="txt">🟢 绿灯：最坏情况落在自己身上——我这么大年龄了，过去也有很多坎坷，随着时光过去，没什么大不了；小时候因为一点小事被老师叫起来训斥，觉得是天塌了，可如今回头看，当年的这点事又有什么？「发生最坏结果的后续处理受我自己控制」时，那句肯定陈述一说就顺。
 🔴 红灯：后果要落到别人身上、结果不控制在我手里时（自查报告被追问谁写的稿、谁审批的，说出是谁就把同事卖了），「最坏情况也没什么大不了」说不出口；「实际上，可能性有多高？」也没法判断，它在对方手里。
-小补丁：去真实面对，不能逃避——和纪检组、写报告的处室积极面对，找到局领导协调；不装鸵鸟不管，不让焦虑自然发酵。</div></div></div><div class="daylist"><details class="day" id="yingdui-day2"><summary><span class="daynum">Day 2</span><span class="daytitle">选书 · 情况 3，反推痛点</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">起点</div><div class="txt">直接上传 epub 全文 = 已认准 1 本书，反推最戳人的痛点。九章＝九种方法：放松身体、放松精神、思考问题从现实出发、正视恐惧、经常运动、呵护自己、简化生活、停止忧虑、即刻应对。</div></div><div class="block "><div class="block-label">反推 3 个痛点</div><div class="txt">A. 一到晚上躺下，脑子停不下来，反复琢磨明天那件事，越想越清醒（第8章、第9章）
+小补丁：去真实面对，不能逃避——和纪检组、写报告的处室积极面对，找到局领导协调；不装鸵鸟不管，不让焦虑自然发酵。</div></div></div></div><div class="cpane" data-card="c3"><div class="fourgrid"><div class="fcard "><div class="fcard-t"><span class="fcard-n">1</span><span class="fcard-name">问题格</span><a class="fcard-src" href="#yingdui-day5" data-day="yingdui-day5">Day 5 ↓</a></div><div class="txt">后果重、结果不在自己手里，光靠「想开」撑不住；书里那句「既不要与焦虑正面斗争，也不要无所作为」正好是出路。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">2</span><span class="fcard-name">方法格</span><a class="fcard-src" href="#yingdui-day5" data-day="yingdui-day5">Day 5 ↓</a></div><div class="txt">① 写一张应对陈述卡片：从书里挑一句自己顺口的抄上（如「我可以应付这些症状和感觉」「我以前能处理这个情况，现在也可以」「只是些焦虑的想法，仅此而已，没什么大不了」），放钱包或贴在固定位置，焦虑冒头时拿出来读一遍。（第9章·应对陈述）
+② 纸上画左右两栏：左边写「我不硬扛、也不躲」，右边写「今天我能做的一件小事：＿＿」——从打个电话跟人倾谈／到室外走动 10 分钟／把烦忧写成行动计划里挑一个，写上一个具体时间，当场就去做。（第9章·采取积极有益的行动）</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">3</span><span class="fcard-name">实测格</span><a class="fcard-src" href="#yingdui-day9" data-day="yingdui-day9">Day 9 ↓</a></div><div class="txt">打样：写论文那阵子，我玩了一晚上游戏。玩的时候挺投入，可玩完之后论文还在那儿，时间还消耗了，人就更焦虑了。
+实测：读研快毕业的时候，我论文做得不好，被刚回国的导师训斥要延毕，急坏了，又求人又告奶奶，后来导师同意，在正式答辩前完成就好。那时候快到春节，春节后就答辩。整整一个月，我每天睡不到两个小时改论文，困急眼了就眯一会儿，一激愣继续写。那个月我的身体精神都到了疲惫，我甚至考虑过，如果猝死了，是不是就不用经历这些了。最后论文写完了，答辩也通过了，但给我留下了很不好的创伤。后来一到冬天那个日子附近，我就做噩梦，梦见考场上一点都没复习，或者没来由地抑郁没精神。那个月里，我只想逃避，但又逃不了，因为为了考研付出太多，家人期待太多。后来是时间慢慢地让我从中走出来的，过了不知道几年，我似乎就没那么深的感受了，也许有了新的人生境遇。
+另一件：那件自查报告，我和纪检组、写报告的处室积极面对，找到局领导协调，最后不了了之，我没装鸵鸟。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">4</span><span class="fcard-name">边界格</span><a class="fcard-src" href="#yingdui-day9" data-day="yingdui-day9">Day 9 ↓</a></div><div class="txt">🟢 绿灯：事情已经发生了——可以用转移注意力的法子让自己从情绪里走出来，出去旅游、去游乐场、看电影、参加沙龙活动，经历一些新的东西；能面对的事——和纪检组、写报告的处室积极面对，找局领导协调。
+🔴 红灯：事情还没发生、还压着的时候，别拿大块时间去转移——写论文那次玩了一晚上游戏，玩的时候投入了，可玩完之后论文还在那儿，时间还消耗了，更焦虑；读研论文那种重到「想开」和「做点什么」都接不住的，最后是时间慢慢带出来的。
+小补丁（分两种情况）：① 事情已经发生的，用转移注意力让自己从情绪里走出来；② 事情还没发生的（比如下个月就要写论文），转移注意力只是为了让自己放松心情，注意不要浪费大块时间——玩游戏、长时间旅游、看电影，大量时间消耗后反而会产生更深的焦虑；建议通过冥想让心情平静下来，然后开始面对问题。正是通过去面对和解决问题，才能真正让自己轻松起来。</div></div></div></div></div><div class="daylist"><details class="day" id="yingdui-day2"><summary><span class="daynum">Day 2</span><span class="daytitle">选书 · 情况 3，反推痛点</span><span class="chev">＋</span></summary><div class="daybody"><div class="block "><div class="block-label">起点</div><div class="txt">直接上传 epub 全文 = 已认准 1 本书，反推最戳人的痛点。九章＝九种方法：放松身体、放松精神、思考问题从现实出发、正视恐惧、经常运动、呵护自己、简化生活、停止忧虑、即刻应对。</div></div><div class="block "><div class="block-label">反推 3 个痛点</div><div class="txt">A. 一到晚上躺下，脑子停不下来，反复琢磨明天那件事，越想越清醒（第8章、第9章）
 B. 一件小事还没发生，就一路想到最坏结果，越想越慌（第3章）
 C. 心慌、胸口发紧、喘不上气，一紧张身体先垮（第1章）
 主人觉得 A 和 B 都有点像 → 合并：A 卡在停不下来、B 卡在越想越坏。</div></div><div class="block "><div class="block-label">选书 3 道关</div><div class="txt">① 对不对症：过。第3章把灾难化定义成「不合理地高估风险、低估自己应对的能力」；第8章说焦虑是「思维飞速旋转不受控制的自然反应」。具体动作有第3章质疑灾难化三步、第8章延迟忧虑和制订计划 6 步练习。
@@ -404,7 +416,7 @@ C. 心慌、胸口发紧、喘不上气，一紧张身体先垮（第1章）
 <footer>
   <b>分类规矩</b>：大类名取自微信读书「分类」页的一级类目，不自己归并；小类只用一个词概括这本书解决什么（习惯、焦虑）；加新书 = 挂一个小类，不重排旧内容。两本书在微信读书里的实际分类：《微习惯》个人成长-人生哲学、《应对焦虑》心理-心理学研究。<br>
   <b>红线</b>：只用真实经历与主人原话，不代编实测、红绿灯与小补丁；不用营销词；平实短句、不喊口号。<br>
-  <b>两层内容</b>：书顶部四格卡是这一遍的压缩包，下面 Day 2 ~ Day 9 是逐课留痕；重叠是有意的——一个用来速览，一个用来查出处，格角链接可直接跳到对应课。<br>
+  <b>两层内容</b>：书顶部四格卡是这一遍的压缩包（《应对焦虑》三张卡切换：卡一走纯书里动作、卡二是 Day2~Day4 原版四格卡、卡三补齐实测与红绿灯），下面 Day 2 ~ Day 9 是逐课留痕；重叠是有意的——一个用来速览，一个用来查出处，格角链接可直接跳到对应课。<br>
   <b>内容来源</b>：李佳老师 AI 荐书 4.0，Day2 ~ Day9 逐课定稿；《应对焦虑》章节与原文据 epub 全文核对。<br>
   整理：雨季 · 更新日期：2026-12-18
 </footer>
@@ -427,6 +439,15 @@ C. 心慌、胸口发紧、喘不上气，一紧张身体先垮（第1章）
       setTimeout(function(){ el.classList.remove('flash'); }, 1600);
       var first = el.querySelector('details');
       if(first) first.open = true;
+    });
+  });
+  document.querySelectorAll('.ctab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wrap = btn.closest('.fourwrap'); if(!wrap) return;
+      wrap.querySelectorAll('.ctab').forEach(function(x){ x.classList.toggle('on', x === btn); });
+      wrap.querySelectorAll('.cpane').forEach(function(p){
+        p.classList.toggle('on', p.dataset.card === btn.dataset.card);
+      });
     });
   });
   document.querySelectorAll('.fcard-src').forEach(function(a){
