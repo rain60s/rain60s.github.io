@@ -71,7 +71,37 @@
   .problem-box span{display:block;font-size:12px;color:var(--green);
     letter-spacing:.1em;font-weight:700;margin-bottom:2px;}
   .note{font-size:12px;color:var(--muted);margin-top:12px;}
+  /* 逻辑关系图 */
+  .logic{background:var(--paper);border:1px solid var(--line);border-radius:14px;
+    padding:18px 20px 14px;margin:22px 0 4px;}
+  .logic h3{font-size:15px;letter-spacing:.1em;color:var(--green);margin:0 0 4px;font-weight:700;}
+  .logic .lsub{font-size:12.5px;color:var(--muted);margin:0 0 6px;line-height:1.7;}
+  .logic svg{display:block;width:100%;height:auto;}
+  .logic svg text{font-family:inherit;}
+  .logic svg .laxis{stroke:var(--line);stroke-width:1;fill:none;}
+  .logic svg #larrow path{stroke:var(--line);}
+  .logic svg #lrarrow path{stroke:var(--red);}
+  .logic svg .lcap{fill:var(--muted);font-size:12px;}
+  .logic svg .lnode,.logic svg .larrow{cursor:pointer;outline:none;}
+  .logic svg .nbox{fill:var(--soft);stroke:var(--line);stroke-width:1;transition:.15s;}
+  .logic svg .lnode:hover .nbox{stroke:var(--green);}
+  .logic svg .lnode:focus .nbox{stroke:var(--green);stroke-width:2;}
+  .logic svg .lnode.on .nbox{fill:var(--green);stroke:var(--green);}
+  .logic svg .lname{font-size:14px;font-weight:700;fill:var(--deep);}
+  .logic svg .lact{font-size:12px;fill:var(--green);}
+  .logic svg .ldesc{font-size:11.5px;fill:var(--muted);}
+  .logic svg .lnode.on .lname{fill:#fff;}
+  .logic svg .lnode.on .lact{fill:#CFE8DC;}
+  .logic svg .lnode.on .ldesc{fill:#E3F1EA;}
+  .logic svg .lhit{fill:transparent;}
+  .logic svg .lred{stroke:var(--red);stroke-width:1.5;fill:none;}
+  .logic svg .lred-t{fill:var(--red);font-size:11px;}
+  .logic svg .larrow:hover .lred,.logic svg .larrow:focus .lred{stroke-width:2.5;}
+  .logic .lfoot{font-size:12.5px;color:var(--deep);background:var(--soft);
+    border-radius:8px;padding:8px 12px;margin-top:6px;}
+
   /* 四格卡速览 */
+  .fourwrap{scroll-margin-top:16px;}
   .fourhead{display:flex;align-items:baseline;justify-content:space-between;
     gap:10px;flex-wrap:wrap;margin:22px 0 10px;}
   .fourhead h3{font-size:15px;letter-spacing:.12em;color:var(--green);
@@ -167,7 +197,7 @@
 <div class="pane" data-cat="生活百科"><div class="empty-cat">「生活百科」这个大类先留着，等真读到这一类的书再往里放。不预设小类。</div></div>
 
   <div class="section-title" style="margin-top:52px">全部成果</div>
-  <p class="section-hint">每本书开头是四格卡速览（《应对焦虑》是卡一／卡二／卡三三张卡切换），下面 Day 2 ~ Day 9 是逐课留痕（查出处用）；标红的块是还没补的真事。</p>
+  <p class="section-hint">每本书开头是四格卡速览（《应对焦虑》多一张可点的逻辑关系图，卡一／卡二／卡三三张卡切换），下面 Day 2 ~ Day 9 是逐课留痕（查出处用）；标红的块是还没补的真事。</p>
   <div class="ctrl"><button id="openAll">展开全部</button><button id="closeAll">折叠全部</button></div>
   <section class="book" id="book-weixiguan"><div class="book-head"><div class="book-tags"><span class="cat-tag">个人成长</span><span class="subtag">习惯</span><span class="prog ">9 / 9 全齐</span></div><h2>《微习惯：简单到不可能失败的自我管理法则》</h2><div class="author">[美]斯蒂芬·盖斯（桂君译，江西人民出版社）</div><div class="note">微信读书分类：个人成长-人生哲学 · 电子书 · 署名：雨季 · 第 7 课只做了单节 5 页 PPT，整套 18 页按意愿跳过</div></div><div class="fourhead"><h3>四格卡 · 这一遍的压缩包</h3><span class="fh">不用点开，扫一眼就是这本书带走的全部</span></div><div class="fourgrid"><div class="fcard "><div class="fcard-t"><span class="fcard-n">1</span><span class="fcard-name">问题格</span><a class="fcard-src" href="#weixiguan-day2" data-day="weixiguan-day2">Day 2 ↓</a></div><div class="txt">我想帮现在的自己，解决读了很多书、道理都懂，却迟迟不行动、落地不了的问题。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">2</span><span class="fcard-name">方法格</span><a class="fcard-src" href="#weixiguan-day3" data-day="weixiguan-day3">Day 3 ↓</a></div><div class="txt">【换个想法】：以前以为落地靠「大目标＋意志力硬扛」，其实把目标缩到「小到不可能失败」，每天只做一点点，反而能天天做、不靠打鸡血。
 【具体动作（3步）】：① 挑1件想落地的事，缩到小到不可能失败（如「每天读1页书」），写下来——第6章第1步 ② 挂到固定场景并设提醒（如「每晚睡前读1页」）——第6章第3步 ③ 做完当天打勾打卡，还想读就自由加量，目标始终守1页——第6章第5、6步
@@ -277,7 +307,7 @@ B. 我想帮现在的自己，解决知道一堆方法却用不起来，读过�
 
 第四格·留成品（9 分钟）：翻面写 3 分钟，顺时针每人晒一句，跑题写右下角，最后拍照发群问反馈。
 🗣️「现在翻到背面，给你 3 分钟，把刚才那个办法写成你明天就能做的一步。左边写你以前怎么卡的，右边写你今天准备怎么改，最后把那条底线圈出来，别写大话，就写一个你抬脚就能够着的小动作。……好，笔停。咱们顺时针，每人一句话：我叫××，我明天准备在××之后，只做××，做完就××。……（若有人跑题）这个事重要，但它不是今天的成品，我先替你写到右下角『问题停车场』，散场再接着聊。……最后把这张四格纸举起来，我拍张照发群里，留个今天做成的样子。走之前顺手帮我一句：哪儿听着晕，哪儿你想让我改？明天谁先试出结果，也往群里扔一句，让咱们看看这半页纸到底管不管用。」</div></div></div></details></div><a class="backtop" href="#top">↑ 回到按问题找</a></section>
-<section class="book" id="book-yingdui"><div class="book-head"><div class="book-tags"><span class="cat-tag">心理</span><span class="subtag">焦虑</span><span class="prog ">9 课成品 · 全齐</span></div><h2>《应对焦虑：九种消除焦虑、恐惧和忧虑的简单方法（第2版）》</h2><div class="author">埃德蒙·伯恩、洛娜·加拉诺</div><div class="note">微信读书分类：心理-心理学研究 · epub 电子书全文在手 · 第 7 课 PPT 主动跳过 · 第 9 课卡一、卡三已补齐（卡一 12-18 补测为助眠定位）</div></div><div class="fourwrap"><div class="fourhead"><h3>本课三张卡 · 四格速览</h3><span class="fh">点标签切换；卡二就是 Day2~Day4 做出来的原版四格卡</span></div><div class="ctabs"><button class="ctab" data-card="c1">卡一 · 躺下时</button><button class="ctab on" data-card="c2">卡二 · 绕圈时</button><button class="ctab" data-card="c3">卡三 · 真摊上</button></div><div class="cpane" data-card="c1"><div class="fourgrid"><div class="fcard "><div class="fcard-t"><span class="fcard-n">1</span><span class="fcard-name">问题格</span><a class="fcard-src" href="#yingdui-day5" data-day="yingdui-day5">Day 5 ↓</a></div><div class="txt">一到晚上躺下，翻来覆去睡不着，人还绷着。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">2</span><span class="fcard-name">方法格</span><a class="fcard-src" href="#yingdui-day5" data-day="yingdui-day5">Day 5 ↓</a></div><div class="txt">① 当场做一轮腹式呼吸：手放腹部，慢慢深吸气让手被顶起，吸和呼各从 1 数到 4、做 10 次；再从 20 倒数到 1，每数一个数完成一轮「吸气—屏住—呼气」。（第1章·练习：腹式呼吸）
+<section class="book" id="book-yingdui"><div class="book-head"><div class="book-tags"><span class="cat-tag">心理</span><span class="subtag">焦虑</span><span class="prog ">9 课成品 · 全齐</span></div><h2>《应对焦虑：九种消除焦虑、恐惧和忧虑的简单方法（第2版）》</h2><div class="author">埃德蒙·伯恩、洛娜·加拉诺</div><div class="note">微信读书分类：心理-心理学研究 · epub 电子书全文在手 · 第 7 课 PPT 主动跳过 · 第 9 课卡一、卡三已补齐（卡一 12-18 补测为助眠定位）</div></div><div class="logic"><h3>三张卡不是三个方法，是同一个晚上兜不住的程度在往下滑</h3><p class="lsub">点图里任一张卡，下面的标签和四格一起切过去；红箭头就是那张卡的红灯，点它进下一张。</p><svg viewBox="0 0 680 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="三张卡的逻辑关系：控制感递减，每张卡的红灯是下一张的入口"><defs><marker id="larrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="lrarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="var(--red)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><line class="laxis" x1="45" y1="34" x2="634" y2="34" marker-end="url(#larrow)"/><text class="lcap" x="45" y="24">还兜得住</text><text class="lcap" x="634" y="24" text-anchor="end">兜不住了</text><g class="lnode" data-card="c1" tabindex="0" role="button" aria-label="查看卡一 · 躺下时"><rect class="nbox" x="45" y="56" width="170" height="86" rx="10"/><text class="lname" x="60" y="82">卡一 · 躺下时</text><text class="lact" x="60" y="104">调身体 · 腹式呼吸</text><text class="ldesc" x="60" y="126">事还没进脑子，人先绷着</text></g><g class="lnode on" data-card="c2" tabindex="0" role="button" aria-label="查看卡二 · 绕圈时"><rect class="nbox" x="255" y="56" width="170" height="86" rx="10"/><text class="lname" x="270" y="82">卡二 · 绕圈时</text><text class="lact" x="270" y="104">改想法 · 质疑灾难化</text><text class="ldesc" x="270" y="126">小事一路推到最坏</text></g><g class="lnode" data-card="c3" tabindex="0" role="button" aria-label="查看卡三 · 真摊上"><rect class="nbox" x="465" y="56" width="170" height="86" rx="10"/><text class="lname" x="480" y="82">卡三 · 真摊上</text><text class="lact" x="480" y="104">去行动 · 今天能做的一件小事</text><text class="ldesc" x="480" y="126">后果重、结果不在我手里</text></g><g class="larrow" data-card="c2" tabindex="0" role="button" aria-label="红灯：进入下一张卡"><rect class="lhit" x="215" y="56" width="36" height="86"/><text class="lred-t" x="235" y="90" text-anchor="middle">红灯</text><line class="lred" x1="221" y1="102" x2="252" y2="102" marker-end="url(#lrarrow)"/></g><g class="larrow" data-card="c3" tabindex="0" role="button" aria-label="红灯：进入下一张卡"><rect class="lhit" x="425" y="56" width="36" height="86"/><text class="lred-t" x="445" y="90" text-anchor="middle">红灯</text><line class="lred" x1="431" y1="102" x2="462" y2="102" marker-end="url(#lrarrow)"/></g></svg><div class="lfoot">每张卡的红灯，正是下一张卡的入口 —— 调身体 → 改想法 → 去行动</div></div><div class="fourwrap"><div class="fourhead"><h3>本课三张卡 · 四格速览</h3><span class="fh">点标签切换；卡二就是 Day2~Day4 做出来的原版四格卡</span></div><div class="ctabs"><button class="ctab" data-card="c1">卡一 · 躺下时</button><button class="ctab on" data-card="c2">卡二 · 绕圈时</button><button class="ctab" data-card="c3">卡三 · 真摊上</button></div><div class="cpane" data-card="c1"><div class="fourgrid"><div class="fcard "><div class="fcard-t"><span class="fcard-n">1</span><span class="fcard-name">问题格</span><a class="fcard-src" href="#yingdui-day5" data-day="yingdui-day5">Day 5 ↓</a></div><div class="txt">一到晚上躺下，翻来覆去睡不着，人还绷着。</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">2</span><span class="fcard-name">方法格</span><a class="fcard-src" href="#yingdui-day5" data-day="yingdui-day5">Day 5 ↓</a></div><div class="txt">① 当场做一轮腹式呼吸：手放腹部，慢慢深吸气让手被顶起，吸和呼各从 1 数到 4、做 10 次；再从 20 倒数到 1，每数一个数完成一轮「吸气—屏住—呼气」。（第1章·练习：腹式呼吸）
 ② 写张卡片：「每天两次、每次 5 分钟、固定时间」贴床头；书里要求至少坚持 2 周。（第1章·坚持很重要）</div></div><div class="fcard "><div class="fcard-t"><span class="fcard-n">3</span><span class="fcard-name">实测格</span><a class="fcard-src" href="#yingdui-day9" data-day="yingdui-day9">Day 9 ↓</a></div><div class="txt">照书里第 1 章做腹式呼吸，试了两次，都没做完：
 第 1 次躺着做——刚开始还好，到后面就恍惚睡着了，10 次没做完。
 第 2 次换靠坐、睁眼做——手确实被顶起来了，可做到后面还是困、眼睛睁不开；身体相对来说轻松一些。
@@ -422,8 +452,9 @@ C. 心慌、胸口发紧、喘不上气，一紧张身体先垮（第1章）
   <b>分类规矩</b>：大类名取自微信读书「分类」页的一级类目，不自己归并；小类只用一个词概括这本书解决什么（习惯、焦虑）；加新书 = 挂一个小类，不重排旧内容。两本书在微信读书里的实际分类：《微习惯》个人成长-人生哲学、《应对焦虑》心理-心理学研究。<br>
   <b>红线</b>：只用真实经历与主人原话，不代编实测、红绿灯与小补丁；不用营销词；平实短句、不喊口号。<br>
   <b>两层内容</b>：书顶部四格卡是这一遍的压缩包（《应对焦虑》三张卡切换：卡一已补测——助眠定位、卡二是 Day2~Day4 原版四格卡、卡三补齐实测与红绿灯），下面 Day 2 ~ Day 9 是逐课留痕；重叠是有意的——一个用来速览，一个用来查出处，格角链接可直接跳到对应课。<br>
+  <b>三张卡的逻辑</b>：《应对焦虑》顶部那张图是关系层——「我还能兜住多少」递减，调身体 → 改想法 → 去行动，每张卡的红灯正是下一张的入口；图与标签、四格是同一套状态，点图任一节点或红箭头即切换并滚到四格区，不是第二套导航。<br>
   <b>内容来源</b>：李佳老师 AI 荐书 4.0，Day2 ~ Day9 逐课定稿；《应对焦虑》章节与原文据 epub 全文核对。<br>
-  整理：雨季 · 更新日期：2026-12-18
+  整理：雨季 · 更新日期：2026-12-19
 </footer>
 </div>
 <script>
@@ -446,13 +477,28 @@ C. 心慌、胸口发紧、喘不上气，一紧张身体先垮（第1章）
       if(first) first.open = true;
     });
   });
+  function switchCard(wrap, key){
+    if(!wrap) return;
+    wrap.querySelectorAll('.ctab').forEach(function(x){ x.classList.toggle('on', x.dataset.card === key); });
+    wrap.querySelectorAll('.cpane').forEach(function(p){ p.classList.toggle('on', p.dataset.card === key); });
+    var book = wrap.closest('.book');
+    if(book) book.querySelectorAll('.logic .lnode').forEach(function(n){
+      n.classList.toggle('on', n.dataset.card === key);
+    });
+  }
   document.querySelectorAll('.ctab').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var wrap = btn.closest('.fourwrap'); if(!wrap) return;
-      wrap.querySelectorAll('.ctab').forEach(function(x){ x.classList.toggle('on', x === btn); });
-      wrap.querySelectorAll('.cpane').forEach(function(p){
-        p.classList.toggle('on', p.dataset.card === btn.dataset.card);
-      });
+    btn.addEventListener('click', function(){ switchCard(btn.closest('.fourwrap'), btn.dataset.card); });
+  });
+  document.querySelectorAll('.logic [data-card]').forEach(function(el){
+    function go(){
+      var book = el.closest('.book'); if(!book) return;
+      var wrap = book.querySelector('.fourwrap');
+      switchCard(wrap, el.dataset.card);
+      if(wrap) wrap.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); go(); }
     });
   });
   document.querySelectorAll('.fcard-src').forEach(function(a){
