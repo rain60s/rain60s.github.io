@@ -1717,6 +1717,17 @@ body {
 .mi-box-foot button { border:1.5px solid var(--border); background:none; border-radius:12px; padding:2px 10px; font-size:12px; color:var(--text-dim); cursor:pointer; font-family:inherit; }
 .mi-box-foot button:hover { border-color:var(--accent); color:var(--accent); }
 
+.mi-switch.mi-upload { color:var(--accent); font-weight:600; }
+.mi-up-box { width:min(420px,94vw); }
+.mi-up-body { padding:16px; overflow-y:auto; }
+.mi-up-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; font-size:12.5px; color:var(--text-dim); }
+.mi-up-row input[type=month] { font-family:inherit; font-size:13px; padding:5px 8px; border:1.5px solid var(--border); border-radius:8px; color:var(--text); background:var(--card); }
+.mi-up-preview { display:block; width:100%; max-height:170px; object-fit:contain; background:var(--bg); border-radius:8px; border:1px solid var(--border); }
+.mi-up-status { font-size:12px; margin-top:10px; color:var(--text-dim); line-height:1.6; }
+.mi-up-status.err { color:var(--red); } .mi-up-status.ok { color:var(--green); }
+.mi-up-actions { display:flex; justify-content:flex-end; gap:8px; padding:12px 16px; border-top:1px solid var(--border); flex-shrink:0; }
+.mi-up-actions button:disabled { opacity:.5; cursor:not-allowed; }
+
 </style>
 
 </head>
@@ -1880,17 +1891,7 @@ body {
 
     <div id="tomorrowSection"></div>
 
-    <div class="section seed-section" id="seedSection" style="display:none;">
-
-      <div class="section-title">🌱 种子库 <span style="font-weight:400;color:var(--text-dim)" id="seedCount"></span></div>
-
-      <div id="seedList"></div>
-
-      <button class="btn-add" onclick="openSeedModal()" style="margin-top:8px;">＋ 添加种子</button>
-
-    </div>
-
-    <!-- 月度激励图：右栏「明天任务」之下，图片自动读 monthly/YYYY-MM.jpg -->
+    <!-- 月度激励图：右栏「明天任务」与「种子库」之间，图片自动读 monthly/YYYY-MM.jpg -->
     <div class="side-section" id="monthlySection">
       <div class="mi-head" style="display:flex;justify-content:space-between;align-items:center;">
         <span>✨ 本月激励</span>
@@ -1903,9 +1904,20 @@ body {
       </div>
       <div class="mi-foot" id="miFoot" style="display:none;">
         <span class="mi-quote">写给这个月的你</span>
-        <span class="mi-switch" onclick="openPoster()">看大图 ›</span>
+        <span class="mi-switch mi-upload" onclick="document.getElementById('miFile').click()">📤 上传图片</span>
       </div>
-      <div class="mi-empty" id="miEmpty" style="display:none;">本月激励图还没上传</div>
+      <div class="mi-empty" id="miEmpty" style="display:none;">本月激励图还没上传<br><span class="mi-switch mi-upload" onclick="document.getElementById('miFile').click()">📤 去上传</span></div>
+      <input type="file" id="miFile" accept="image/*" style="display:none" onchange="miFileChosen(event)">
+    </div>
+
+    <div class="section seed-section" id="seedSection" style="display:none;">
+
+      <div class="section-title">🌱 种子库 <span style="font-weight:400;color:var(--text-dim)" id="seedCount"></span></div>
+
+      <div id="seedList"></div>
+
+      <button class="btn-add" onclick="openSeedModal()" style="margin-top:8px;">＋ 添加种子</button>
+
     </div>
 
   </div>
@@ -8682,10 +8694,29 @@ setInterval(function() { checkCloudFreshness(); }, CLOUD_CHECK_INTERVAL);
   </div>
 </div>
 
+
+<!-- 月度激励图 · 上传弹窗 -->
+<div class="mi-overlay" id="miUpOverlay" onclick="if(event.target===this)closeUpload()">
+  <div class="mi-box mi-up-box">
+    <div class="mi-box-bar"><span>📤 上传激励图</span><button class="mi-close" onclick="closeUpload()">✕</button></div>
+    <div class="mi-up-body">
+      <div class="mi-up-row"><span>归属月份</span><input type="month" id="miUpMonth" onchange="miMonthChanged()"></div>
+      <div class="mi-up-row"><span id="miUpFile"></span><span id="miUpSize"></span></div>
+      <img class="mi-up-preview" id="miUpPreview" alt="上传预览">
+      <div class="mi-up-status" id="miUpStatus"></div>
+    </div>
+    <div class="mi-up-actions">
+      <button class="btn btn-cancel" style="padding:7px 16px;font-size:13px;" onclick="closeUpload()">取消</button>
+      <button class="btn btn-primary" id="miUpConfirm" style="padding:7px 16px;font-size:13px;" onclick="doUpload()">确认上传</button>
+    </div>
+  </div>
+</div>
+
 <script>
-/* 月度激励图：只认 monthly/YYYY-MM.jpg，新增月份只需上传图片，页面无需改动 */
+/* 月度激励图：只认 monthly/YYYY-MM.jpg；页面内可直接上传，复用本地 Token 写 GitHub */
 (function(){
-  var MAXTRY = 24, current = '', loaded = {};
+  var MAXTRY = 24, current = '', loaded = {}, override = {}, pendingFile = null;
+  var API = 'https://api.github.com/repos/rain60s/rain60s.github.io/contents/monthly/';
   function ym(off){
     var d = new Date(); d.setDate(1); d.setMonth(d.getMonth()+off);
     return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
@@ -8706,12 +8737,12 @@ setInterval(function() { checkCloudFreshness(); }, CLOUD_CHECK_INTERVAL);
   }
   function show(key){
     current = key;
-    var label = key.replace('-','.');
+    var label = key.replace('-','.'), u = override[key] || src(key);
     document.getElementById('miMonthLabel').textContent = label;
     document.getElementById('miBoxMonth').textContent = label;
     document.getElementById('miFootMonth').textContent = label + ' · 写给这个月的你';
-    document.getElementById('miThumb').src = src(key);
-    document.getElementById('miFull').src = src(key);
+    document.getElementById('miThumb').src = u;
+    document.getElementById('miFull').src = u;
     document.getElementById('miCard').style.display = '';
     document.getElementById('miFoot').style.display = '';
     document.getElementById('miEmpty').style.display = 'none';
@@ -8743,12 +8774,111 @@ setInterval(function() { checkCloudFreshness(); }, CLOUD_CHECK_INTERVAL);
     probe(target).then(function(ok){
       if (ok) { show(target); document.getElementById('miHint').classList.remove('show'); }
       else {
-        document.getElementById('miHint').textContent = target.replace('-','.') + ' 还没有激励图；把 ' + target + '.jpg 放进 monthly 文件夹即可。';
+        document.getElementById('miHint').textContent = target.replace('-','.') + ' 还没有激励图；点卡片下方「📤 上传图片」即可补上。';
         document.getElementById('miHint').classList.add('show');
       }
     });
   };
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePoster(); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { closePoster(); closeUpload(); }
+  });
+
+  /* ===== 页面内上传 ===== */
+  function setStatus(msg, cls){
+    var el = document.getElementById('miUpStatus');
+    el.textContent = msg; el.className = 'mi-up-status' + (cls ? ' ' + cls : '');
+  }
+  function upKey(){ return document.getElementById('miUpMonth').value; }
+  window.miMonthChanged = function(){ setStatus('将保存为 monthly/' + upKey() + '.jpg，同名会覆盖。'); };
+  window.closeUpload = function(){
+    document.getElementById('miUpOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+  };
+  window.miFileChosen = function(e){
+    var f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    if (!/^image\//.test(f.type)) { alert('请选择图片文件'); return; }
+    pendingFile = f;
+    document.getElementById('miUpMonth').value = ym(0);
+    document.getElementById('miUpFile').textContent = f.name;
+    document.getElementById('miUpSize').textContent = (f.size/1024).toFixed(0) + ' KB';
+    document.getElementById('miUpConfirm').disabled = false;
+    setStatus('将保存为 monthly/' + ym(0) + '.jpg，同名会覆盖。');
+    var r = new FileReader();
+    r.onload = function(){ document.getElementById('miUpPreview').src = r.result; };
+    r.readAsDataURL(f);
+    document.getElementById('miUpOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+  };
+  // 统一转成 jpeg，保证文件名规则唯一（YYYY-MM.jpg）；本来就是 jpg 则原样上传，不二次压缩
+  function toDataUrl(file, cb){
+    var r = new FileReader();
+    r.onload = function(){
+      if (file.type === 'image/jpeg') return cb(null, r.result);
+      var img = new Image();
+      img.onload = function(){
+        var c = document.createElement('canvas');
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        var x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0);
+        cb(null, c.toDataURL('image/jpeg', 0.92));
+      };
+      img.onerror = function(){ cb('图片无法解析，请换一张'); };
+      img.src = r.result;
+    };
+    r.onerror = function(){ cb('文件读取失败'); };
+    r.readAsDataURL(file);
+  }
+  window.doUpload = function(){
+    var key = upKey();
+    if (!/^\d{4}-\d{2}$/.test(key)) { setStatus('请选择正确的归属月份', 'err'); return; }
+    if (!pendingFile) { setStatus('请先选择图片', 'err'); return; }
+    if (!localStorage.getItem('xx_github_token')) {
+      setStatus('❌ 未设置Token，请先点左侧「🔑 设置Token」', 'err'); return;
+    }
+    var btn = document.getElementById('miUpConfirm');
+    btn.disabled = true; setStatus('正在处理图片...');
+    toDataUrl(pendingFile, function(err, dataUrl){
+      if (err) { setStatus('❌ ' + err, 'err'); btn.disabled = false; return; }
+      var b64 = dataUrl.split(',')[1];
+      setStatus('正在检查云端同名文件...');
+      _fetchWithRetry(API + key + '.jpg?t=' + Date.now(), { headers: _getHeaders(true), cache: 'no-store' })
+        .then(function(r){
+          if (r.status === 404) return null;
+          if (!r.ok) throw new Error('读取云端状态失败: ' + r.status);
+          return r.json();
+        })
+        .then(function(info){
+          var body = { message: 'monthly: upload ' + key, content: b64 };
+          if (info && info.sha) body.sha = info.sha;
+          setStatus('正在上传到 GitHub...');
+          return _fetchWithRetry(API + key + '.jpg', {
+            method: 'PUT', headers: _getHeaders(true), body: JSON.stringify(body)
+          });
+        })
+        .then(function(r){
+          return r.json().then(function(j){ return { ok: r.ok, status: r.status, j: j }; });
+        })
+        .then(function(res){
+          btn.disabled = false;
+          if (!res.ok) {
+            var m = res.j.message || ('HTTP ' + res.status);
+            if (res.status === 401) m = 'Token 已失效，请到「🔑 设置Token」重新填写';
+            if (res.status === 403) m = 'Token 没有写入权限，需要仓库 contents:write';
+            if (res.status === 422) m = '同名文件冲突，刷新页面后重试';
+            setStatus('❌ ' + m, 'err'); return;
+          }
+          override[key] = dataUrl; loaded[key] = 'ok';
+          show(key);
+          setStatus('✅ 上传成功，页面已更新；GitHub Pages 约 1~2 分钟后全网生效', 'ok');
+          setTimeout(closeUpload, 2000);
+        })
+        .catch(function(e){
+          btn.disabled = false;
+          setStatus('❌ ' + (e.message || '网络错误，稍后重试'), 'err');
+        });
+    });
+  };
   findFrom(ym(0));
 })();
 </script>
