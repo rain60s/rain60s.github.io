@@ -1688,6 +1688,35 @@ body {
 
 .remind-toast-btn:hover { background:#d35400; }
 
+
+/* ===== 月度激励图（2026-12-23 新增，图片按 monthly/YYYY-MM.jpg 自动识别） ===== */
+.mi-head { font-size:14px; color:var(--text-dim); font-weight:700; letter-spacing:.5px; margin-bottom:10px; }
+.mi-card { position:relative; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); background:var(--card); cursor:pointer; transition:.18s; }
+.mi-card:hover { box-shadow:0 6px 18px rgba(0,0,0,.12); transform:translateY(-1px); }
+.mi-thumb { display:block; width:100%; height:196px; object-fit:cover; object-position:top center; }
+.mi-fade { position:absolute; left:0; right:0; bottom:0; height:56px; background:linear-gradient(transparent,rgba(0,0,0,.42)); pointer-events:none; }
+.mi-open { position:absolute; left:0; right:0; bottom:8px; text-align:center; color:#fff; font-size:12px; font-weight:600; text-shadow:0 1px 4px rgba(0,0,0,.5); pointer-events:none; }
+.mi-foot { display:flex; justify-content:space-between; align-items:center; margin-top:7px; font-size:11.5px; color:var(--text-dim); }
+.mi-quote { color:var(--accent); font-weight:600; }
+.mi-switch { cursor:pointer; user-select:none; }
+.mi-switch:hover { color:var(--accent); }
+.mi-empty { padding:24px 10px; text-align:center; font-size:12.5px; color:var(--text-dim); background:var(--card); border:1px dashed var(--border); border-radius:var(--radius); }
+.mi-overlay { position:fixed; inset:0; background:rgba(30,28,25,.72); z-index:9999; display:none; align-items:center; justify-content:center; padding:20px; }
+.mi-overlay.show { display:flex; }
+.mi-box { background:var(--card); border-radius:16px; width:min(560px,94vw); max-height:90vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,.35); }
+.mi-box-bar { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border); font-size:14px; font-weight:700; flex-shrink:0; }
+.mi-box-bar .mi-month { font-size:12px; font-weight:400; color:var(--text-dim); margin-left:6px; }
+.mi-close { border:none; background:var(--bg); width:28px; height:28px; border-radius:50%; cursor:pointer; color:var(--text-dim); font-size:15px; line-height:1; }
+.mi-close:hover { color:var(--accent); }
+.mi-box-body { overflow-y:auto; flex:1; min-height:0; background:#f0eee9; }
+.mi-box-body img { display:block; width:100%; height:auto; }
+.mi-box-nopic { padding:60px 20px; text-align:center; font-size:13px; color:var(--text-dim); }
+.mi-hint { padding:6px 16px; background:var(--accent-light); font-size:11.5px; color:#8a5a20; display:none; }
+.mi-hint.show { display:block; }
+.mi-box-foot { padding:9px 16px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--text-dim); flex-shrink:0; }
+.mi-box-foot button { border:1.5px solid var(--border); background:none; border-radius:12px; padding:2px 10px; font-size:12px; color:var(--text-dim); cursor:pointer; font-family:inherit; }
+.mi-box-foot button:hover { border-color:var(--accent); color:var(--accent); }
+
 </style>
 
 </head>
@@ -1859,6 +1888,24 @@ body {
 
       <button class="btn-add" onclick="openSeedModal()" style="margin-top:8px;">＋ 添加种子</button>
 
+    </div>
+
+    <!-- 月度激励图：右栏「明天任务」之下，图片自动读 monthly/YYYY-MM.jpg -->
+    <div class="side-section" id="monthlySection">
+      <div class="mi-head" style="display:flex;justify-content:space-between;align-items:center;">
+        <span>✨ 本月激励</span>
+        <span id="miMonthLabel" style="font-size:12px;font-weight:400;color:var(--text-dim);"></span>
+      </div>
+      <div class="mi-card" id="miCard" onclick="openPoster()" style="display:none;">
+        <img class="mi-thumb" id="miThumb" alt="本月自我激励图">
+        <div class="mi-fade"></div>
+        <div class="mi-open">🔍 点开看整张</div>
+      </div>
+      <div class="mi-foot" id="miFoot" style="display:none;">
+        <span class="mi-quote">写给这个月的你</span>
+        <span class="mi-switch" onclick="openPoster()">看大图 ›</span>
+      </div>
+      <div class="mi-empty" id="miEmpty" style="display:none;">本月激励图还没上传</div>
     </div>
 
   </div>
@@ -8619,6 +8666,91 @@ setInterval(function() { checkCloudFreshness(); }, CLOUD_CHECK_INTERVAL);
 
 
 
+</script>
+
+<!-- 月度激励图 · 大图灯箱 -->
+<div class="mi-overlay" id="miOverlay" onclick="if(event.target===this)closePoster()">
+  <div class="mi-box">
+    <div class="mi-box-bar"><span>✨ 月度激励 <span class="mi-month" id="miBoxMonth"></span></span><button class="mi-close" onclick="closePoster()">✕</button></div>
+    <div class="mi-box-body" id="miBoxBody"><img id="miFull" alt="月度激励图"></div>
+    <div class="mi-hint" id="miHint"></div>
+    <div class="mi-box-foot">
+      <button onclick="flipMonth(-1)">← 上个月</button>
+      <span id="miFootMonth"></span>
+      <button onclick="flipMonth(1)">下个月 →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 月度激励图：只认 monthly/YYYY-MM.jpg，新增月份只需上传图片，页面无需改动 */
+(function(){
+  var MAXTRY = 24, current = '', loaded = {};
+  function ym(off){
+    var d = new Date(); d.setDate(1); d.setMonth(d.getMonth()+off);
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  }
+  function shift(key, delta){
+    var p = key.split('-'), d = new Date(+p[0], +p[1]-1+delta, 1);
+    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+  }
+  function src(key){ return './monthly/'+key+'.jpg'; }
+  function probe(key){
+    return new Promise(function(res){
+      if (loaded[key]) return res(loaded[key]==='ok');
+      var im = new Image();
+      im.onload = function(){ loaded[key]='ok'; res(true); };
+      im.onerror = function(){ loaded[key]='no'; res(false); };
+      im.src = src(key);
+    });
+  }
+  function show(key){
+    current = key;
+    var label = key.replace('-','.');
+    document.getElementById('miMonthLabel').textContent = label;
+    document.getElementById('miBoxMonth').textContent = label;
+    document.getElementById('miFootMonth').textContent = label + ' · 写给这个月的你';
+    document.getElementById('miThumb').src = src(key);
+    document.getElementById('miFull').src = src(key);
+    document.getElementById('miCard').style.display = '';
+    document.getElementById('miFoot').style.display = '';
+    document.getElementById('miEmpty').style.display = 'none';
+    document.getElementById('miFull').style.display = '';
+    var np = document.getElementById('miBoxNopic'); if (np) np.remove();
+  }
+  function findFrom(start){
+    var k = start, n = 0;
+    function step(){
+      if (n++ >= MAXTRY) { document.getElementById('miEmpty').style.display=''; return; }
+      return probe(k).then(function(ok){
+        if (ok) { show(k); return; }
+        k = shift(k,-1); return step();
+      });
+    }
+    return step();
+  }
+  window.openPoster = function(){
+    document.getElementById('miOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('miHint').classList.remove('show');
+  };
+  window.closePoster = function(){
+    document.getElementById('miOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+  };
+  window.flipMonth = function(delta){
+    var target = shift(current, delta);
+    probe(target).then(function(ok){
+      if (ok) { show(target); document.getElementById('miHint').classList.remove('show'); }
+      else {
+        document.getElementById('miHint').textContent = target.replace('-','.') + ' 还没有激励图；把 ' + target + '.jpg 放进 monthly 文件夹即可。';
+        document.getElementById('miHint').classList.add('show');
+      }
+    });
+  };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closePoster(); });
+  findFrom(ym(0));
+})();
 </script>
 
 </body>
