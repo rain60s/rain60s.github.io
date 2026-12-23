@@ -5373,6 +5373,8 @@ function orActiveNow(){
 
 function orCardHtml(){
 
+  return ''; // 空闲手术室功能已停用（2026-12-23）；删除本行即可恢复
+
   var n = orPool().length, t = orTime(), live = orActiveNow(), used = orGetOccupied();
 
   var timeSpan = '<span class="or-time" onclick="orTimeOpen()" title="点我设置固定时段">' + t.s + '–' + t.e + '</span>';
@@ -5567,7 +5569,7 @@ function orScheduleNext(){
 
 }
 
-orScheduleNext();
+// orScheduleNext(); // 空闲手术室功能已停用（2026-12-23）
 
 
 
@@ -8618,96 +8620,6 @@ setInterval(function() { checkCloudFreshness(); }, CLOUD_CHECK_INTERVAL);
 
 
 </script>
-
-<!-- 取一件活 · 选择弹窗 -->
-
-<div class="or-pick-overlay" id="orPickOverlay" onclick="if(event.target===this)orPickClose()">
-
-  <div class="or-pick-modal">
-
-    <div class="or-pick-head">🌱 挑一件提前做 <span style="cursor:pointer;color:var(--text-dim);" onclick="orPickClose()">✕</span></div>
-
-    <div class="or-pick-list" id="orPickList"></div>
-
-  </div>
-
-</div>
-
-<!-- 意外分诊 -->
-
-<div class="or-pick-overlay" id="orTriageOverlay" onclick="if(event.target===this)orTriageClose()">
-
-  <div class="or-pick-modal">
-
-    <div class="or-pick-head">🚨 意外分诊 <span style="cursor:pointer;color:var(--text-dim);" onclick="orTriageClose()">✕</span></div>
-
-    <div class="or-body">
-
-      <div class="or-warn" id="orTriageWarn"></div>
-
-      <input class="or-input" id="orTriageName" placeholder="意外任务是什么？" style="margin-bottom:10px;">
-
-      <div style="display:flex;gap:8px;margin-bottom:10px;">
-
-        <button class="or-mini-btn" onclick="orTriageSet('urgent')">🚨 急诊 = 今天</button>
-
-        <button class="or-mini-btn" onclick="orTriageSet('later')">🕐 能等 = 以后再说</button>
-
-      </div>
-
-      <div class="or-row" style="margin-top:0;">
-
-        <input class="or-input" id="orTriageDate" type="date" style="flex:1;">
-
-        <select class="or-input" id="orTriageCategory" style="flex:1;"><option value="工作">工作</option><option value="生活">生活</option></select>
-
-      </div>
-
-      <div class="or-row">
-
-        <select class="or-input" id="orTriageRecurrence">
-
-          <option value="">不循环</option><option value="每天">🔄 每天</option><option value="每周">🔄 每周</option><option value="每月">🔄 每月</option><option value="每季">🔄 每季</option><option value="每年">🔄 每年</option>
-
-        </select>
-
-      </div>
-
-      <div class="or-row"><input class="or-input" id="orTriageNote" placeholder="备注（选填）"></div>
-
-      <div class="or-row"><button class="or-btn or-btn-triage" id="orTriageSave" onclick="orTriageSave()">保存</button></div>
-
-    </div>
-
-  </div>
-
-</div>
-
-<!-- 时段设置 -->
-
-<div class="or-pick-overlay" id="orTimeOverlay" onclick="if(event.target===this)orTimeClose()">
-
-  <div class="or-pick-modal">
-
-    <div class="or-pick-head">🛏️ 设置固定时段 <span style="cursor:pointer;color:var(--text-dim);" onclick="orTimeClose()">✕</span></div>
-
-    <div class="or-body">
-
-      <div class="or-mini">每天这个时间留白，雷打不动。建议下午（意外多来自上午）。</div>
-
-      <div class="or-row" style="align-items:center;margin-top:0;">
-
-        <input class="or-time-input" id="orStart" type="time"> <span>–</span> <input class="or-time-input" id="orEnd" type="time">
-
-      </div>
-
-      <div class="or-row"><button class="or-btn" onclick="orTimeSave()">保存</button></div>
-
-    </div>
-
-  </div>
-
-</div>
 
 </body>
 
