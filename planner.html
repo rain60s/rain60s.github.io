@@ -5786,53 +5786,41 @@ function renderAnchors() {
 
   var s = loadStrategy();
 
-  var box = 'border:1.5px solid var(--border);border-radius:10px;background:var(--card);padding:8px 12px;';
+  var GOLD = '#d9b36c', MUTED = '#8a8069', BODY = '#c9c2b1';
 
-  var det = 'border-top:1px dashed var(--border);padding-top:8px;margin-top:8px;font-size:12px;color:var(--text-dim);line-height:1.75;';
+  // 宣言原句提取（只用原文，不编造；取不到就退回原文首句）
+  var parts = String(s.year.manifesto || '').split(/[。！？]/)
+    .map(function(x){ return x.trim(); }).filter(function(x){ return x; });
 
-  var ttl = 'font-size:13px;font-weight:700;color:var(--text);cursor:pointer;padding:3px 0;';
+  var main = '', sub = '';
 
-  function items(arr) {
+  for (var i = 0; i < parts.length; i++) {
 
-    return arr.length ? arr.map(function(x){ return '· ' + esc(x); }).join('<br>')
+    if (!main && /不再等|警报/.test(parts[i])) main = parts[i];
 
-      : '<span style="color:var(--text-dim)">（未填）</span>';
+    else if (!sub && /拿回来|把笑带进/.test(parts[i])) sub = parts[i];
 
   }
 
-  var html = '<div style="' + box + '">';
+  if (!main) main = parts[0] || '';
 
-  html += '<details><summary style="' + ttl + '">🎯 年度锚 · ' + esc((s.year.sentence||'未设置战略句').slice(0,42)) + '</summary>'
+  if (!sub) sub = parts.filter(function(x){ return x !== main; })[0] || '';
 
-    + '<div style="' + det + '">'
+  var yr = (String(s.year.title || '').match(/\d{4}/) || [new Date().getFullYear()])[0];
 
-    + '<div>核心突破目标：' + esc(s.year.coreGoal||'—') + '</div>'
+  var card = 'background:#1b1a19;color:#e8e2d3;border:1px solid #3a352c;border-radius:11px;padding:16px 20px;box-shadow:inset 0 0 0 1px rgba(217,179,108,.18);';
 
-    + '<div>宣言：' + esc((s.year.manifesto||'—').slice(0,110)) + '</div>'
+  var col = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;font-size:12px;color:' + BODY + ';line-height:1.8;';
 
-    + '<textarea id="strategySentenceEdit" style="width:100%;min-height:54px;margin-top:6px;padding:8px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:13px;">' + esc(s.year.sentence||'') + '</textarea>'
+  var lb = 'color:' + GOLD + ';display:block;margin-bottom:5px;font-size:11.5px;letter-spacing:1px;font-weight:700;';
 
-    + '<button style="margin-top:6px;font-size:13px;padding:6px 14px;border:1.5px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;" onclick="saveStrategyText()">保存战略句</button>'
+  function lines(arr) {
 
-    + '<span style="margin-left:8px;">保存后随主人计划既有自动同步上传，无需额外确认</span>'
+    return arr && arr.length ? arr.map(function(x){ return esc(x); }).join('<br>')
 
-    + '</div></details>';
+      : '<span style="color:' + MUTED + '">（未填）</span>';
 
-  html += '<details><summary style="' + ttl + '">🗓 月度锚 · ' + esc(s.month.label||'—') + '</summary>'
-
-    + '<div style="' + det + '">' + items(s.month.items)
-
-    + (s.month.verify ? '<div style="margin-top:5px;color:var(--accent)">本季验证：' + esc(s.month.verify) + '</div>' : '')
-
-    + '</div></details>';
-
-  html += '<details open><summary style="' + ttl + '">📌 本周锚</summary>'
-
-    + '<div style="' + det + '">' + items(s.week.items)
-
-    + (s.week.lever ? '<div style="margin-top:5px;color:var(--accent)">撬动点（AI 初判，非本人原话）：' + esc(s.week.lever) + '</div>' : '')
-
-    + '</div></details>';
+  }
 
   var t0 = loadTasks().filter(function(x){ return x.date===today() && !x.done; })[0];
 
@@ -5842,17 +5830,64 @@ function renderAnchors() {
 
   var h2 = isHabitDoneToday('H2') ? '✓' : '○';
 
-  html += '<details open><summary style="' + ttl + '">☀️ 今日锚</summary>'
+  var html = '<div style="' + card + '">';
 
-    + '<div style="' + det + '">今天这一步：' + esc(step)
+  html += '<div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:2px;color:' + MUTED + ';">'
 
-    + '<div style="margin-top:4px">状态底座　H1 下班就走 ' + h1 + '　H2 12点前上床 ' + h2 + '</div>'
+    + '<span>' + esc(String(yr)) + '　·　年 度 宣 言</span>'
 
-    + '</div></details>';
+    + '<span style="cursor:pointer;letter-spacing:0;color:' + GOLD + ';" onclick="toggleStrategyEdit()">✎ 改战略句</span>'
+
+    + '</div>';
+
+  html += '<div style="font-size:18px;font-weight:700;letter-spacing:1.5px;text-align:center;line-height:1.7;margin-top:6px;">'
+
+    + (main ? esc(main) + '<span style="color:' + GOLD + '">。</span>' : '<span style="color:' + MUTED + '">（宣言未填）</span>')
+
+    + (sub ? '<div style="font-size:12.5px;font-weight:400;letter-spacing:.5px;color:' + BODY + ';">' + esc(sub) + '。</div>' : '')
+
+    + '</div>';
+
+  // 编辑区默认隐藏（低频动作），保存仍走既有 saveStrategyText → 自动同步
+  html += '<div id="strategyEditBox" style="display:none;margin-top:10px;padding:10px;border:1px solid #4a4032;border-radius:8px;background:#242220;">'
+
+    + '<textarea id="strategySentenceEdit" style="width:100%;min-height:54px;padding:8px;border:1px solid #4a4032;border-radius:7px;background:#1b1a19;color:#e8e2d3;font-size:12.5px;">' + esc(s.year.sentence||'') + '</textarea>'
+
+    + '<button style="margin-top:6px;font-size:12.5px;padding:5px 13px;border:1px solid ' + GOLD + ';border-radius:7px;background:' + GOLD + ';color:#1b1a19;cursor:pointer;font-weight:700;" onclick="saveStrategyText()">保存战略句</button>'
+
+    + '<span style="margin-left:8px;font-size:11.5px;color:' + MUTED + ';">保存后随主人计划既有自动同步上传，无需额外确认</span>'
+
+    + '</div>';
+
+  html += '<div style="height:1px;background:linear-gradient(90deg,transparent,#8a7343,transparent);margin:14px 0;"></div>';
+
+  html += '<div style="' + col + '">'
+
+    + '<div><span style="' + lb + '">' + esc(s.month.label || '本 月') + '</span>' + lines(s.month.items)
+
+    + (s.month.verify ? '<div style="margin-top:5px;font-size:11px;color:' + MUTED + ';">' + esc(s.month.verify) + '</div>' : '') + '</div>'
+
+    + '<div><span style="' + lb + '">本 周</span>' + lines(s.week.items)
+
+    + (s.week.lever ? '<div style="margin-top:5px;font-size:11px;color:' + MUTED + ';">撬动点（AI 初判）：' + esc(s.week.lever) + '</div>' : '') + '</div>'
+
+    + '<div><span style="' + lb + '">今 日</span><span style="font-size:14px;font-weight:700;color:' + GOLD + ';">' + esc(step) + '</span>'
+
+    + '<div style="font-size:11px;color:' + MUTED + ';margin-top:4px;">H1 下班就走 ' + h1 + '　H2 12点前上床 ' + h2 + '</div></div>'
+
+    + '</div>';
 
   html += '</div>';
 
   el.innerHTML = html;
+
+}
+
+function toggleStrategyEdit() {
+
+  var b = document.getElementById('strategyEditBox');
+
+  if (b) b.style.display = (b.style.display === 'none' ? 'block' : 'none');
 
 }
 
