@@ -1879,6 +1879,8 @@ body {
 
     <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
 
+    <div id="anchorBar" style="margin-bottom:14px;"></div>
+
     <div class="filter-bar" id="filterBar"></div>
 
     <div id="taskSections"></div>
@@ -3124,6 +3126,104 @@ function saveDeletedTasks(d) {
 
 }
 
+// ===== 战略锚数据（权威：planner-data.json 的 strategy 字段；随既有自动同步走，不改同步逻辑） =====
+
+var _strategyCache = null;
+
+// 出厂引导值：仅当本机 localStorage 与云端都没有 strategy 时使用；权威仍是 planner-data.json
+
+var DEFAULT_STRATEGY = {
+
+  year: {
+
+    sentence:'为了实现「幽默型演讲进入正轨、不再靠深夜补偿换精力」，当前最大的障碍是「晚上时间被循环占满且启动门槛高」，所以我决定优先「把下班就走+12点前睡+每周10分钟日历回顾固化成不依赖每天重新决定的动作，并把脱口秀拆到两三分钟能启动、用花钱买时间降低摩擦力」，为此放弃「假装加班、深夜补偿性刷短剧游戏、训练营低性价比部分、单次豁免」。',
+
+    coreGoal:'幽默型演讲进入正轨（以参加脱口秀锻炼为突破口，形成差异化的幽默表达能力；兼有职业发展与娱乐休闲）',
+
+    manifesto:'2026 年，父亲走后我才真的知道：时间是有限的。所以 2027 年，我不再等下一次警报。我不再假装加班，也不再把十二点之后当成唯一属于自己的时间。我要把下班之后的生活拿回来，把笑带进演讲里——用脱口秀练出幽默，用早睡养出精力。别人看这是两件事，我知道是一件事：让发展和快乐，不再抢同一个晚上。利益最大化就是杠杆。今天先做那一件能撬动其他的事，剩下的，交给日历。'
+
+  },
+
+  month: {
+
+    label:'1月',
+
+    items:['只验日历触发','幽默型演讲开局','12点前上床'],
+
+    verify:'Q1 验证：日历触发是否成立；启动摩擦力是否降下来'
+
+  },
+
+  week: {
+
+    items:['1/2 15:00 开放麦到场','断舍离','112期训练营开始'],
+
+    lever:''
+
+  },
+
+  _note:'年度层来自已确认的《我的2027个人年度战略报告》；月度／本周层为 AI 初判（2027-01-02），非本人原话，可删改。'
+
+};
+
+function loadStrategy() {
+
+  if (_strategyCache) return _strategyCache;
+
+  var raw = localStorage.getItem('xx_strategy_v1');
+
+  var d;
+
+  try { d = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_STRATEGY)); }
+
+  catch(e) { d = JSON.parse(JSON.stringify(DEFAULT_STRATEGY)); }
+
+  if (!d || typeof d !== 'object') d = JSON.parse(JSON.stringify(DEFAULT_STRATEGY));
+
+  if (!d.year) d.year = {}; if (!d.month) d.month = {}; if (!d.week) d.week = {};
+
+  if (!Array.isArray(d.month.items)) d.month.items = [];
+
+  if (!Array.isArray(d.week.items)) d.week.items = [];
+
+  return _strategyCache = d;
+
+}
+
+function saveStrategy(d) {
+
+  _strategyCache = d;
+
+  localStorage.setItem('xx_strategy_v1', JSON.stringify(d));
+
+  localStorage.setItem('xx_local_modified', String(Date.now()));
+
+  updateSyncTime();
+
+}
+
+// 触发点：约定写在 detail 的「触发：」行，零字段新增
+
+function habitTrigger(h) {
+
+  var s = String((h && h.detail) || '');
+
+  var m = s.match(/触发[：:]\s*([^\n]*)/);
+
+  return m ? m[1].trim() : '';
+
+}
+
+function setHabitTrigger(h, t) {
+
+  var s = String((h && h.detail) || '');
+
+  var lines = s.split('\n').filter(function(x){ return !/^\s*触发[：:]/.test(x); });
+
+  h.detail = '触发：' + t + (lines.length ? '\n' + lines.join('\n') : '');
+
+}
+
 function loadHabits() {
 
   if (_habitsCache) return _habitsCache;
@@ -3840,7 +3940,9 @@ function _buildCloudData() {
 
     mood: loadMood(),
 
-    deletedTasks: loadDeletedTasks()
+    deletedTasks: loadDeletedTasks(),
+
+    strategy: loadStrategy()
 
   };
 
@@ -4192,7 +4294,9 @@ function cloudPull() {
 
         if (cloud.deletedTasks) saveDeletedTasks(cloud.deletedTasks);
 
-        _tasksCache = null; _habitsCache = null; _backlogCache = null; _campsCache = null; _habitsDoneCache = null; _habitRecordsCache = null; _habitValuesCache = null; _moodCache = null; _deletedTasksCache = null;
+        if (cloud.strategy) saveStrategy(cloud.strategy);
+
+        _tasksCache = null; _habitsCache = null; _backlogCache = null; _campsCache = null; _habitsDoneCache = null; _habitRecordsCache = null; _habitValuesCache = null; _moodCache = null; _deletedTasksCache = null; _strategyCache = null;
 
         localStorage.setItem('xx_local_modified', String(new Date(cloud.updatedAt || 0).getTime()));
 
@@ -4252,7 +4356,9 @@ function cloudPull() {
 
           if (cloud.deletedTasks) saveDeletedTasks(cloud.deletedTasks);
 
-          _tasksCache = null; _habitsCache = null; _backlogCache = null; _campsCache = null; _habitsDoneCache = null; _habitRecordsCache = null; _habitValuesCache = null; _moodCache = null; _deletedTasksCache = null;
+          if (cloud.strategy) saveStrategy(cloud.strategy);
+
+          _tasksCache = null; _habitsCache = null; _backlogCache = null; _campsCache = null; _habitsDoneCache = null; _habitRecordsCache = null; _habitValuesCache = null; _moodCache = null; _deletedTasksCache = null; _strategyCache = null;
 
           localStorage.setItem('xx_local_modified', String(_cloudUpdatedAt));
 
@@ -5670,7 +5776,109 @@ function orScheduleNext(){
 
 
 
+// ===== 四级战略锚：年度 → 月度 → 本周 → 今日；默认只展开本周 + 今日 =====
+
+function renderAnchors() {
+
+  var el = document.getElementById('anchorBar');
+
+  if (!el) return;
+
+  var s = loadStrategy();
+
+  var box = 'border:1.5px solid var(--border);border-radius:10px;background:var(--card);padding:8px 12px;';
+
+  var det = 'border-top:1px dashed var(--border);padding-top:8px;margin-top:8px;font-size:12px;color:var(--text-dim);line-height:1.75;';
+
+  var ttl = 'font-size:13px;font-weight:700;color:var(--text);cursor:pointer;padding:3px 0;';
+
+  function items(arr) {
+
+    return arr.length ? arr.map(function(x){ return '· ' + esc(x); }).join('<br>')
+
+      : '<span style="color:var(--text-dim)">（未填）</span>';
+
+  }
+
+  var html = '<div style="' + box + '">';
+
+  html += '<details><summary style="' + ttl + '">🎯 年度锚 · ' + esc((s.year.sentence||'未设置战略句').slice(0,42)) + '</summary>'
+
+    + '<div style="' + det + '">'
+
+    + '<div>核心突破目标：' + esc(s.year.coreGoal||'—') + '</div>'
+
+    + '<div>宣言：' + esc((s.year.manifesto||'—').slice(0,110)) + '</div>'
+
+    + '<textarea id="strategySentenceEdit" style="width:100%;min-height:54px;margin-top:6px;padding:8px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font-size:13px;">' + esc(s.year.sentence||'') + '</textarea>'
+
+    + '<button style="margin-top:6px;font-size:13px;padding:6px 14px;border:1.5px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;" onclick="saveStrategyText()">保存战略句</button>'
+
+    + '<span style="margin-left:8px;">保存后随主人计划既有自动同步上传，无需额外确认</span>'
+
+    + '</div></details>';
+
+  html += '<details><summary style="' + ttl + '">🗓 月度锚 · ' + esc(s.month.label||'—') + '</summary>'
+
+    + '<div style="' + det + '">' + items(s.month.items)
+
+    + (s.month.verify ? '<div style="margin-top:5px;color:var(--accent)">本季验证：' + esc(s.month.verify) + '</div>' : '')
+
+    + '</div></details>';
+
+  html += '<details open><summary style="' + ttl + '">📌 本周锚</summary>'
+
+    + '<div style="' + det + '">' + items(s.week.items)
+
+    + (s.week.lever ? '<div style="margin-top:5px;color:var(--accent)">撬动点（AI 初判，非本人原话）：' + esc(s.week.lever) + '</div>' : '')
+
+    + '</div></details>';
+
+  var t0 = loadTasks().filter(function(x){ return x.date===today() && !x.done; })[0];
+
+  var step = t0 ? t0.title : '今天没有待办，照日历走';
+
+  var h1 = isHabitDoneToday('H1') ? '✓' : '○';
+
+  var h2 = isHabitDoneToday('H2') ? '✓' : '○';
+
+  html += '<details open><summary style="' + ttl + '">☀️ 今日锚</summary>'
+
+    + '<div style="' + det + '">今天这一步：' + esc(step)
+
+    + '<div style="margin-top:4px">状态底座　H1 下班就走 ' + h1 + '　H2 12点前上床 ' + h2 + '</div>'
+
+    + '</div></details>';
+
+  html += '</div>';
+
+  el.innerHTML = html;
+
+}
+
+function saveStrategyText() {
+
+  var v = ((document.getElementById('strategySentenceEdit')||{}).value || '').trim();
+
+  if (!v) { alert('战略句不能为空'); return; }
+
+  if (!confirm('保存战略句到主人计划？')) return;
+
+  var s = loadStrategy();
+
+  s.year.sentence = v;
+
+  saveStrategy(s);
+
+  renderAnchors();
+
+  _setSyncStatus('✅ 战略句已保存，随自动同步上传', 'var(--green)');
+
+}
+
 function render() {
+
+  renderAnchors();
 
   const tasks = loadTasks(), habits = loadHabits();
 
@@ -6000,6 +6208,14 @@ function renderHabitChip(h, realIdx) {
 
   var stHtml = st > 0 ? '<span class="chip-streak">' + st + '天</span>' : '';
 
+  var _tr = habitTrigger(h);
+
+  var trigHtml = _tr
+
+    ? '<span title="触发：' + esc(_tr) + '" style="font-size:11px;opacity:.6;margin-left:3px;">⚡</span>'
+
+    : '<span title="待补触发点" style="font-size:11px;color:var(--red);margin-left:3px;">待补</span>';
+
   if (h.type === 'count' || h.type === 'duration') {
 
     var v = getHabitValue(h.id, today());
@@ -6022,13 +6238,15 @@ function renderHabitChip(h, realIdx) {
 
       + stHtml
 
+      + trigHtml
+
       + '</div>';
 
   }
 
   var done = isHabitDoneToday(h.id);
 
-  return '<div class="side-habit-chip ' + (done?'active':'') + '" ' + drag + ' onclick="toggleHabit(\'' + h.id + '\')" title="连续坚持 ' + st + ' 天">' + h.icon + ' ' + esc(h.name) + stHtml + '</div>';
+  return '<div class="side-habit-chip ' + (done?'active':'') + '" ' + drag + ' onclick="toggleHabit(\'' + h.id + '\')" title="连续坚持 ' + st + ' 天 · ' + (_tr ? '触发：' + esc(_tr) : '待补触发点') + '">' + h.icon + ' ' + esc(h.name) + stHtml + trigHtml + '</div>';
 
 }
 
@@ -7830,6 +8048,14 @@ function renderHabitModal() {
 
     + '<input type="text" value="' + esc(h.detail||'') + '" onchange="tempHabits[' + i + '].detail=this.value" placeholder="补充说明 / 时间段" style="font-size:12px;color:var(--text-dim);border:none;background:none;outline:none;width:100%;padding:2px 0;">'
 
+    + '<div style="display:flex;align-items:center;gap:6px;margin-top:3px;">'
+
+    + '<span style="font-size:12px;color:var(--red);white-space:nowrap;font-weight:700;">触发点*</span>'
+
+    + '<input type="text" value="' + esc(habitTrigger(h)) + '" onchange="tempHabits[' + i + ']._trigger=this.value" placeholder="什么时候／什么之后做（必填，未填不能保存）" style="font-size:12px;border:1.5px solid var(--border);border-radius:6px;background:var(--bg);color:var(--text);padding:3px 6px;flex:1;">'
+
+    + '</div>'
+
     + '<div class="habit-row-type">'
 
     + '<select onchange="tempHabits[' + i + '].type=this.value;renderHabitModal()" style="font-size:12px;border:1px solid var(--border);border-radius:6px;background:var(--card);color:var(--text);padding:2px 4px;">'
@@ -8020,9 +8246,39 @@ function toggleHabitsDone() {
 
 function saveHabitChanges() {
 
-  _guardLocalChange(function() {
+  const valid = tempHabits.filter(h => h.name.trim());
 
-    const valid = tempHabits.filter(h => h.name.trim());
+  // 硬性规定：触发点未填不能保存（零字段新增，触发点写在 detail 的「触发：」行）
+
+  var missing = valid.filter(function(h) {
+
+    var t = (h._trigger !== undefined) ? h._trigger : habitTrigger(h);
+
+    return !String(t || '').trim();
+
+  });
+
+  if (missing.length) {
+
+    alert('以下习惯还没填触发点，不能保存：\n\n' + missing.map(function(h){ return '· ' + h.name; }).join('\n')
+
+      + '\n\n请写清「什么时候／什么之后」做，例如：工作收尾、到下班时间；每次玩游戏之后。');
+
+    return;
+
+  }
+
+  valid.forEach(function(h) {
+
+    var t = String((h._trigger !== undefined) ? h._trigger : habitTrigger(h)).trim();
+
+    setHabitTrigger(h, t);
+
+    delete h._trigger;
+
+  });
+
+  _guardLocalChange(function() {
 
     saveHabits(valid);
 
